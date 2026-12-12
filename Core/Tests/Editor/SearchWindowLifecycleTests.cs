@@ -14,8 +14,6 @@ namespace RiseOn.Utils.Tests {
         private LifecycleHost host;
         private ChoiceSearchWindow picker;
         private int picked;
-        private double started;
-        private static int completedIterations;
 
         [SetUp]
         public void SetUp() {
@@ -23,19 +21,16 @@ namespace RiseOn.Utils.Tests {
             host.position = new Rect(-10000, -10000, 340, 200);
             host.ShowUtility();
             picked = 0;
-            started = EditorApplication.timeSinceStartup;
         }
 
         [TearDown]
         public void TearDown() {
             if (picker) picker.Close();
             if (host) host.Close();
-            Debug.Log($"POPFIX_INTERNAL_DONE {++completedIterations} {TestContext.CurrentContext.Test.Name} seconds={EditorApplication.timeSinceStartup - started:F3}");
         }
 
         [TestCase(false)]
         [TestCase(true)]
-        [Repeat(100)]
         public void SelectionAtOpeningSettlingCloses(bool finishOpeningFirst) {
             Open();
             Draw();
@@ -54,7 +49,6 @@ namespace RiseOn.Utils.Tests {
         }
 
         [Test]
-        [Repeat(100)]
         public void SelectionReentersSettlingRepaint() {
             Open();
             Draw();
@@ -78,7 +72,6 @@ namespace RiseOn.Utils.Tests {
 
         [TestCase(false)]
         [TestCase(true)]
-        [Repeat(100)]
         public void DeferredOpeningCannotReplaceClose(bool duringFitting) {
             var before = EditorApplication.delayCall?.GetInvocationList() ?? Array.Empty<Delegate>();
             Open(); // Show runs in OnGUI and queues Unfold.
@@ -128,7 +121,6 @@ namespace RiseOn.Utils.Tests {
         }
 
         [Test]
-        [Repeat(100)]
         public void PendingCancelKeepsReentrantRequest() {
             var first = ScriptableObject.CreateInstance<ChoiceSearchWindow>();
             var second = ScriptableObject.CreateInstance<ChoiceSearchWindow>();

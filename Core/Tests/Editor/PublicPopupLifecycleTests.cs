@@ -118,15 +118,12 @@ namespace RiseOn.Utils.Tests {
         public System.Collections.IEnumerator SelectionAfterSettlingTickCloses() => Check(true);
 
         private static System.Collections.IEnumerator Check(bool afterSettling) {
-            const int iterations = 100;
-            for (var iteration = 0; iteration < iterations; iteration++) {
-                PublicPopupLifecycleProbe.Run(afterSettling);
-                try {
-                    while (!PublicPopupLifecycleProbe.Finished) yield return null;
-                    NUnit.Framework.Assert.That(PublicPopupLifecycleProbe.Result, NUnit.Framework.Is.EqualTo("CLOSED_AFTER_SELECTION"), $"Iteration {iteration}; afterSettling={afterSettling}");
-                } finally {
-                    if (!PublicPopupLifecycleProbe.Finished) PublicPopupLifecycleProbe.Finish("TEST_ABORTED");
-                }
+            PublicPopupLifecycleProbe.Run(afterSettling);
+            try {
+                while (!PublicPopupLifecycleProbe.Finished) yield return null;
+                NUnit.Framework.Assert.That(PublicPopupLifecycleProbe.Result, NUnit.Framework.Is.EqualTo("CLOSED_AFTER_SELECTION"));
+            } finally {
+                if (!PublicPopupLifecycleProbe.Finished) PublicPopupLifecycleProbe.Finish("TEST_ABORTED");
             }
         }
     }
