@@ -6,6 +6,8 @@
 
 ### Changed
 
+- Preserve ordinary AI action plans across Unity JSON roundtrips while requiring a live, single-use token for secret inputs.
+
 - Preserve the caller icon size after script field rendering, including failed draws.
 
 - Breaking migration: replace manifest dependency `com.riseon.utils` with `com.riseon.utility@7.0.0`, and change `RiseOn.Utils` namespace and assembly references to `RiseOn.Utility` (including Editor, Generator, Tests and TestSupport references). Rename utility types such as `LogUtils`, `TransformUtils` and `HelpBoxUtils` to `LogUtility`, `TransformUtility` and `HelpBoxUtility`. No compatibility aliases are provided.

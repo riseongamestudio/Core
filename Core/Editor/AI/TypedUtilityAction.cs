@@ -36,7 +36,7 @@ namespace RiseOn.Utility.Editor {
             } catch (Exception) when (ActionInput.HasSecretFields(typeof(T))) { throw new ArgumentException("Secret input could not be previewed. Its value was redacted."); }
         }
         ActionPlan Unmask(ActionPlan plan, out T input) {
-            input = plan.secretToken == null ? Parse(plan.inputJson) : SecretInputStore.Get<T>(plan.secretToken) ?? throw new ArgumentException("Secret preview expired or the Editor reloaded. Preview the secret input again.");
+            input = !ActionInput.HasSecretFields(typeof(T)) ? Parse(plan.inputJson) : SecretInputStore.Get<T>(plan.secretToken) ?? throw new ArgumentException("Secret preview expired or the Editor reloaded. Preview the secret input again.");
             return new ActionPlan { actionId = plan.actionId, inputJson = ActionInput.Serialize(input), revision = plan.revision, changes = plan.changes, requiresRecompile = plan.requiresRecompile, warnings = plan.warnings };
         }
         static ActionResult SafeResult(ActionResult result, T input) {
