@@ -8,7 +8,7 @@ Installer and upgrader log, according to Keep a Changelog.
 
 - Show the unique custom pause handler as a script field supporting ping and open; retain default and ambiguous-handler diagnostics.
 
-- Breaking rename for `com.riseon.utility.pause@2.0.0`: use `com.riseon.utility.pause`, `RiseOn.Utility.Pause`, and the package-segment Sdk name (`UtilityPauseSdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.
+- Breaking migration: replace `com.riseon.utils.pause` with `com.riseon.utility.pause@2.0.0`, change `RiseOn.Utils.Pause` namespace and assembly references to `RiseOn.Utility.Pause`, and upgrade the Core dependency to `com.riseon.utility@7.0.0`. Regenerate pause-handler registration after updating handler references; no compatibility aliases are provided.
 
 
 ## [1.0.5] - 2026-12-11

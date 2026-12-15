@@ -4,7 +4,7 @@
 
 ### Changed
 
-- Breaking rename for `com.riseon.utility.platformkit@2.0.0`: use `com.riseon.utility.platformkit`, `RiseOn.Utility.PlatformKit`, and the package-segment Sdk name (`UtilityPlatformKitSdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.
+- Use `com.riseon.utility.platformkit@2.0.0` and the `RiseOn.Utility.PlatformKit` namespace and assembly references. The public entry points are `PlatformAlert`, `PlatformBanner`, `PlatformMaterial`, `PlatformMotion` and `PlatformFeedback`; there is no Boot SDK. Create settings explicitly at `Assets/RiseOn/PlatformKit/Resources/PlatformKitSettings.asset`; older locations are not discovered or migrated.
 
 
 ### Added

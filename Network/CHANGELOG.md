@@ -6,7 +6,7 @@ Any significant changes to `com.riseon.utility.network` are noted here. Format a
 
 ### Changed
 
-- Breaking rename for `com.riseon.utility.network@4.0.0`: use `com.riseon.utility.network`, `RiseOn.Utility.Network`, and the package-segment Sdk name (`UtilityNetworkSdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.
+- Breaking migration: replace `com.riseon.utils.network` with `com.riseon.utility.network@4.0.0`, change `RiseOn.Utils.Network` namespace and assembly references to `RiseOn.Utility.Network`, and upgrade the Core dependency to `com.riseon.utility@7.0.0`. Keep the existing connectivity and network-time APIs; no Boot SDK or compatibility alias is added.
 
 
 

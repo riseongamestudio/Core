@@ -6,7 +6,7 @@ Any significant changes to `com.riseon.utility.renderers` are noted here. Format
 
 ### Changed
 
-- Breaking rename for `com.riseon.utility.renderers@2.0.0`: use `com.riseon.utility.renderers`, `RiseOn.Utility.Renderers`, and the package-segment Sdk name (`UtilityRenderersSdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.
+- Breaking migration: replace `com.riseon.utils.renderers` with `com.riseon.utility.renderers@2.0.0`, change `RiseOn.Utils.Renderers` namespace and assembly references to `RiseOn.Utility.Renderers`, and upgrade the Core dependency to `com.riseon.utility@7.0.0`. Rename `SpriteRendererUtils` calls to `SpriteRendererUtility`; no compatibility aliases are provided.
 
 
 

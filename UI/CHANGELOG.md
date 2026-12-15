@@ -10,7 +10,7 @@ Any significant changes to `com.riseon.utility.ui` are noted here. Format accord
 
 ### Changed
 
-- Breaking rename for `com.riseon.utility.ui@3.0.0`: use `com.riseon.utility.ui`, `RiseOn.Utility.UI`, and the package-segment Sdk name (`UtilityUISdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.
+- Breaking migration: replace `com.riseon.utils.ui` with `com.riseon.utility.ui@3.0.0`, change `RiseOn.Utils.UI` namespace and assembly references to `RiseOn.Utility.UI`, and upgrade the Core dependency to `com.riseon.utility@7.0.0`. Rename `ImageUtils` calls to `ImageUtility`; register animated surfaces through the dedicated ancestor-mask ownership API so global visibility does not overwrite owner alpha or interaction state. No compatibility aliases are provided.
 
 
 

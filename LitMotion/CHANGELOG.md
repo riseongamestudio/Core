@@ -6,7 +6,7 @@ Any significant changes to `com.riseon.utility.litmotion` are noted here. Format
 
 ### Changed
 
-- Breaking rename for `com.riseon.utility.litmotion@3.0.0`: use `com.riseon.utility.litmotion`, `RiseOn.Utility.LitMotion`, and the package-segment Sdk name (`UtilityLitMotionSdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.
+- Breaking migration: replace `com.riseon.utils.litmotion` with `com.riseon.utility.litmotion@3.0.0`, change `RiseOn.Utils.LitMotion` namespace and assembly references to `RiseOn.Utility.LitMotion`, and upgrade the Core dependency to `com.riseon.utility@7.0.0`. `EaseExt` remains the module entry point; no Boot SDK or compatibility alias is added.
 
 
 

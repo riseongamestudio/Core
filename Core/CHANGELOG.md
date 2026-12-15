@@ -6,7 +6,7 @@
 
 - Preserve the caller icon size after script field rendering, including failed draws.
 
-- Breaking rename for `com.riseon.utility@7.0.0`: use `com.riseon.utility`, `RiseOn.Utility`, and the package-segment Sdk name (`UtilitySdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.
+- Breaking migration: replace manifest dependency `com.riseon.utils` with `com.riseon.utility@7.0.0`, and change `RiseOn.Utils` namespace and assembly references to `RiseOn.Utility` (including Editor, Generator, Tests and TestSupport references). Rename utility types such as `LogUtils`, `TransformUtils` and `HelpBoxUtils` to `LogUtility`, `TransformUtility` and `HelpBoxUtility`. No compatibility aliases are provided.
 
 
 ### AI CLI P1 root rewrite
