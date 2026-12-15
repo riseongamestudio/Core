@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Utility {
     [Serializable]
     public struct DirectionExt {
         [SerializeField]

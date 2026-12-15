@@ -1,10 +1,10 @@
 ﻿using System;
 using System.IO;
 using NUnit.Framework;
-using RiseOn.Utils.TestSupport;
+using RiseOn.Utility.TestSupport;
 using UnityEditor;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Utility.Tests {
     public sealed class FileGuardTests {
         [Test]
         public void MissingFilesFoldersAndMetasAreRemovedAfterFailure() {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utils.Renderers {
+namespace RiseOn.Utility.Renderers {
     public class SpriteRendererExt : RendererExt<SpriteRenderer> {
         #region RENDERER PROPERTIES
 
@@ -16,13 +16,13 @@ namespace RiseOn.Utils.Renderers {
             set {
                 if (Rdr.drawMode == value) return;
 
-                UndoUtils.RecordForUndo(transform, Rdr, Rdr.transform);
+                UndoUtility.RecordForUndo(transform, Rdr, Rdr.transform);
 
                 Rdr.drawMode = value;
 
                 TryApplyRdrLocScaleToThis();
 
-                UndoUtils.MarkDirty(transform, Rdr, Rdr.transform);
+                UndoUtility.MarkDirty(transform, Rdr, Rdr.transform);
 
                 UpdateRdrPosFromPivot();
             }

@@ -1,9 +1,0 @@
-{
-  "name": "RiseOn.Utils.Renderers.Tests",
-  "rootNamespace": "RiseOn.Utils.Renderers.Tests",
-  "references": ["RiseOn.Utils.Renderers", "UnityEngine.UI"],
-  "includePlatforms": ["Editor"],
-  "defineConstraints": ["ODIN_INSPECTOR", "UNITY_INCLUDE_TESTS"],
-  "optionalUnityReferences": ["TestAssemblies"],
-  "autoReferenced": false
-}

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections;
 using NUnit.Framework;
-using RiseOn.Utils.Editor;
+using RiseOn.Utility.Editor;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.Utilities.Editor;
 using UnityEditor;
@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Utility.Tests {
     public sealed class SectionLayoutTests {
         private static readonly int[] widths = { 340, 700 };
 

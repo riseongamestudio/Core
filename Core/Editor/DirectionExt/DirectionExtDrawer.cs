@@ -3,7 +3,7 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     /// <summary>
     /// Draws a <see cref="DirectionExt"/> on one row after its label: the direction, then, for a custom one, its angle.<br/>
     /// While the direction is <see cref="Direction.Custom"/>, an arrow sets the angle by dragging around it, next to a field for exact degrees.
@@ -26,7 +26,7 @@ namespace RiseOn.Utils.Editor {
             GUIHelper.PushIndentLevel(0);
             try {
                 using (new EditorGUI.MixedValueScope(direction.ValueEntry.ValueState is PropertyValueState.PrimitiveValueConflict)) {
-                    ChoiceFieldUtils.Enum(EditorGUILayout.GetControlRect(false), ValueEntry.SmartValue.direction, picked => Property.Tree.DelayActionUntilRepaint(() => {
+                    ChoiceFieldUtility.Enum(EditorGUILayout.GetControlRect(false), ValueEntry.SmartValue.direction, picked => Property.Tree.DelayActionUntilRepaint(() => {
                         for (var i = 0; i < ValueEntry.Values.Count; i++) ValueEntry.Values[i] = Pick(ValueEntry.Values[i], (Direction)picked);
                     }));
                 }

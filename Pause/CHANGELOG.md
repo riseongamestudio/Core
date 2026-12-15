@@ -1,8 +1,15 @@
 # Changelog
 
-Release documentation records the current behavior and migration facts for this version.
+Installer and upgrader log, according to Keep a Changelog.
 
 ## [Unreleased]
+
+### Changed
+
+- Show the unique custom pause handler as a script field supporting ping and open; retain default and ambiguous-handler diagnostics.
+
+- Breaking rename for `com.riseon.utility.pause@2.0.0`: use `com.riseon.utility.pause`, `RiseOn.Utility.Pause`, and the package-segment Sdk name (`UtilityPauseSdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.
+
 
 ## [1.0.5] - 2026-12-11
 
@@ -10,36 +17,38 @@ Release documentation records the current behavior and migration facts for this 
 - Consumers do not need to declare `AlwaysLinkAssembly`; remove any temporary consumer declaration after upgrading to this version.
 - Pause generator and analyzer contracts now use Roslyn symbol identity for seams, framework types, and required members instead of rendered type names.
 
+
+
 ## [1.0.3] - 2026-12-09
 
-- Release documentation records the current behavior and migration facts for this version.
+- Dev installs Utility at least 5.1.3 for extensions used in the module.
 
 ## [1.0.2] - 2026-12-06
 
-### Changes
+### Fix
 
-- Release documentation records the current behavior and migration facts for this version.
-- Release documentation records the current behavior and migration facts for this version.
-- Release documentation records the current behavior and migration facts for this version.
+- Dev installs with Audio using existing AudioPauseHandler and handler template, does not add second handler causing PAUSE002; Developers only use Utility.Pause to write their own audio adapter.
+- Reviewer runs the default PlayMode test with isolated state, even if the project has Audio installed and an audio adapter is registered.
+- Installer using Utility 5.1.1 has been tested with the same package; The pause and PAUSE004 APIs remain the same.
 
 ## [1.0.1] - 2026-12-05
 
-### Changes
+### Fix
 
-- Release documentation records the current behavior and migration facts for this version.
+- Maintainer running fixture ScriptReload checks both default and custom output paths with deprecated getter `#else`; File names and gameplay/audio recovery checks remain the same.
 
 ## [1.0.0] - 2026-12-04
 
-### Thêm
+### Added
 
-- Release documentation records the current behavior and migration facts for this version.
-- Release documentation records the current behavior and migration facts for this version.
-- Release documentation records the current behavior and migration facts for this version.
-- Release documentation records the current behavior and migration facts for this version.
+- Provides two independent seam pauses for gameplay and audio; Pause works on all platforms, EditorPause only takes effect in Editor.
+- Hold request with IDisposable, restore after last handle and disable old Play session handle, even when disabling domain reload.
+- Register one realization per seam using source generator; Block invalid or duplicate implementations before Play/build, warn about direct recording of timeScale/listener.
+- Provide Project Settings > RiseOn > Pause page to see implementation and try pausing in Play.
 
 
-### Changes
+### Fix
 
-- Release documentation records the current behavior and migration facts for this version.
-- Release documentation records the current behavior and migration facts for this version.
-- Release documentation records the current behavior and migration facts for this version.
+- Dev fixes script in Play to restore gameplay/audio state before assembly reload and reuse pre-generated handler registration after reload; The owner needs to pause to get a new handle.
+- Dev catches OnResume error can safely take new request: Disposing consumed handle does not drop new request. Error checking status before release can still be corrected and then try Dispose again.
+- Dev browsing the repo found Pause with dependencies and separate tags in the original README.

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utils.Renderers {
+namespace RiseOn.Utility.Renderers {
     public class SpriteRendererAnchorer : RendererAnchorer<SpriteRenderer> {
         protected override Matrix4x4 GetTargetL2WMatrix() {
             if (Target == null) return Matrix4x4.identity;

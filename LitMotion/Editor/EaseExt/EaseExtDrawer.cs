@@ -1,11 +1,11 @@
 ﻿using LitMotion;
-using RiseOn.Utils.Editor;
+using RiseOn.Utility.Editor;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.LitMotion.Editor {
+namespace RiseOn.Utility.LitMotion.Editor {
     /// <summary>
     /// Draws an <see cref="EaseExt"/> on one row after its label, in rects worked out here rather than by the layout, so both fields line up to the pixel.<br/>
     /// The curve shares the row only while the ease is <see cref="Ease.CustomAnimationCurve"/>: the value column split in two halves, as a block holding one field splits it.
@@ -27,11 +27,11 @@ namespace RiseOn.Utils.LitMotion.Editor {
             GUIHelper.PushIndentLevel(0);
             try {
                 if (ValueEntry.SmartValue.IsCustom) {
-                    RectFieldUtils.Split(value, out var left, out var right);
-                    RectFieldUtils.Draw(ease, left);
-                    RectFieldUtils.Draw(curve, right);
+                    RectFieldUtility.Split(value, out var left, out var right);
+                    RectFieldUtility.Draw(ease, left);
+                    RectFieldUtility.Draw(curve, right);
                 } else {
-                    RectFieldUtils.Draw(ease, value);
+                    RectFieldUtility.Draw(ease, value);
                 }
             } finally {
                 GUIHelper.PopIndentLevel();

@@ -5,7 +5,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-namespace RiseOn.Utils.Pause.Tests {
+namespace RiseOn.Utility.Pause.Tests {
     public class PausePlayTests {
         [SetUp]
         public void SetUp() {

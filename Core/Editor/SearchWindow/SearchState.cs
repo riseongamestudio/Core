@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor.SearchWindow {
+namespace RiseOn.Utility.Editor.SearchWindow {
     internal class LevelState {
         public float ScrollOffset;
         public int   SelectedIndex = -1;

@@ -7,7 +7,7 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-namespace RiseOn.Utils.Pause.Editor {
+namespace RiseOn.Utility.Pause.Editor {
     [InitializeOnLoad]
     internal sealed class HandlerValidation : IPreprocessBuildWithReport {
         static HandlerValidation() {
@@ -57,6 +57,13 @@ namespace RiseOn.Utils.Pause.Editor {
         internal static string HandlerName<T>() {
             var types = TypeCache.GetTypesDerivedFrom<T>();
             return types.Count is 0 ? "Default" : string.Join(", ", types.Select(type => type.FullName));
+        }
+
+        internal static Type HandlerType<T>() => SingleHandler(TypeCache.GetTypesDerivedFrom<T>());
+
+        internal static Type SingleHandler(IEnumerable<Type> candidates) {
+            var types = candidates.Take(2).ToArray();
+            return types.Length is 1 ? types[0] : null;
         }
     }
 }

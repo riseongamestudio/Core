@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace RiseOn.Utils.UI {
+namespace RiseOn.Utility.UI {
     [RequireComponent(typeof(RectTransform))]
     public class AspectRatioFitterElement : UIBehaviour, ILayoutElement {
         public enum AspectModeId {
@@ -36,6 +36,10 @@ namespace RiseOn.Utils.UI {
         float ILayoutElement.flexibleWidth => -1;
         float ILayoutElement.preferredHeight => -1;
         float ILayoutElement.flexibleHeight => -1;
+#if UNITY_6000_7_OR_NEWER
+        float ILayoutElement.maxWidth => -1;
+        float ILayoutElement.maxHeight => -1;
+#endif
         int ILayoutElement.layoutPriority => 0;
 
         void ILayoutElement.CalculateLayoutInputHorizontal() {

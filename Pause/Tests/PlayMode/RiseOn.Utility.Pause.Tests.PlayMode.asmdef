@@ -1,0 +1,16 @@
+{
+  "name": "RiseOn.Utility.Pause.Tests.PlayMode",
+  "rootNamespace": "RiseOn.Utility.Pause.Tests.PlayMode",
+  "references": [
+    "RiseOn.Utility.Pause"
+  ],
+  "includePlatforms": [],
+  "defineConstraints": [
+    "ODIN_INSPECTOR",
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "autoReferenced": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

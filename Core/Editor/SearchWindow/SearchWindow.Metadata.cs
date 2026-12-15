@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utils.Editor.SearchWindow {
+namespace RiseOn.Utility.Editor.SearchWindow {
     public abstract partial class SearchWindow {
         private const int ColumnRetryLimit = 3;
         private const float MainMinimum = 48f;

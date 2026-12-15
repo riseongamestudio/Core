@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Sirenix.OdinInspector;
 
-namespace RiseOn.Utils.Renderers {
+namespace RiseOn.Utility.Renderers {
     [ExecuteAlways]
     [HideMonoScript]
     public abstract class RendererAnchorer<TRenderer> : MonoBehaviour where TRenderer : Renderer {

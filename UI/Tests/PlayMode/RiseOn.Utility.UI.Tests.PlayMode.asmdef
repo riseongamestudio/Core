@@ -1,0 +1,19 @@
+{
+  "name": "RiseOn.Utility.UI.Tests.PlayMode",
+  "rootNamespace": "RiseOn.Utility.UI.Tests.PlayMode",
+  "references": [
+    "RiseOn.Utility.UI",
+    "RiseOn.Utility",
+    "RiseOn.Utility.UI.Tests.Shared",
+    "Unity.ugui"
+  ],
+  "includePlatforms": [],
+  "defineConstraints": [
+    "ODIN_INSPECTOR",
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

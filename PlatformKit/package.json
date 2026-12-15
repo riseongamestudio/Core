@@ -1,0 +1,26 @@
+{
+  "name": "com.riseon.utility.platformkit",
+  "version": "2.0.0",
+  "displayName": "RiseOn Utility PlatformKit",
+  "description": "Platform-faithful UI stand-ins and system feedback for RiseOn packs.",
+  "unity": "6000.3",
+  "author": {
+    "name": "RiseOn"
+  },
+  "dependencies": {
+    "com.riseon.utility": "7.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.androidjni": "1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/riseongamestudio/Utility.git",
+    "directory": "PlatformKit"
+  },
+  "documentationUrl": "https://github.com/riseongamestudio/Utility/blob/com.riseon.utility.platformkit/2.0.0/PlatformKit/README.md",
+  "keywords": [
+    "platform-ui",
+    "ui-toolkit",
+    "haptics"
+  ]
+}

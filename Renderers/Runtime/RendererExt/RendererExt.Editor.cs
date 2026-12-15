@@ -2,13 +2,13 @@
 
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
-using RiseOn.Utils.Editor;
+using RiseOn.Utility.Editor;
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Renderers {
+namespace RiseOn.Utility.Renderers {
     public partial class RendererExt<TRenderer> where TRenderer : Renderer {
         private UnityEditor.Editor rdrEditor;
         private TRenderer blockedRenderer;
@@ -47,7 +47,7 @@ namespace RiseOn.Utils.Renderers {
 
             if (invalidTargets.Count > 0) {
                 var message = isSingle ? $"No {nameof(Renderer)} is set." : $"{invalidTargets.Count} objects have no {nameof(Renderer)}.";
-                if (HelpBoxUtils.Draw(message, MessageType.Error, new GUIContent(isSingle ? "Create" : $"Create {invalidTargets.Count}"))) {
+                if (HelpBoxUtility.Draw(message, MessageType.Error, new GUIContent(isSingle ? "Create" : $"Create {invalidTargets.Count}"))) {
                     foreach (var invalidTarget in invalidTargets) invalidTarget.CreateRenderer();
                 }
             }
@@ -56,7 +56,7 @@ namespace RiseOn.Utils.Renderers {
                 var message = isSingle
                     ? $"The {nameof(Renderer)} is not a direct child of this object, which it needs to be to work."
                     : $"{indirectTargets.Count} {nameof(Renderer)}s are not direct children of their objects, which they need to be to work.";
-                if (HelpBoxUtils.Draw(message, MessageType.Warning, new GUIContent(isSingle ? "Make it a child" : $"Fix {indirectTargets.Count}"))) {
+                if (HelpBoxUtility.Draw(message, MessageType.Warning, new GUIContent(isSingle ? "Make it a child" : $"Fix {indirectTargets.Count}"))) {
                     foreach (var indirectTarget in indirectTargets) indirectTarget.SetParentRdrThenUpdate(resetScale: false);
                 }
             }

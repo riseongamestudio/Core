@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Utility.Editor.SearchWindow;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.OdinInspector.Editor.Drawers;
 using Sirenix.Utilities.Editor;
@@ -10,12 +10,12 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     internal sealed class EnumLabelAttributeDrawer : OdinAttributeDrawer<EnumLabelAttribute> {
         private const string ClearEnumTypeUndoName   = "Clear Enum Type";
         private const string ChangeEnumTypeUndoName  = "Change Enum Type";
-        private const string ContextKeyPrefix        = "RiseOn.Utils.EnumLabel";
-        private const string ElementLabelsContextKey = "RiseOn.Utils.EnumLabel.ElementLabels";
+        private const string ContextKeyPrefix        = "RiseOn.Utility.EnumLabel";
+        private const string ElementLabelsContextKey = "RiseOn.Utility.EnumLabel.ElementLabels";
         private const string EnumTypeLabel           = "Enum Type";
         private const string MixedValueLabel         = "Mixed";
         private const string NoneLabel               = "None";
@@ -97,7 +97,7 @@ namespace RiseOn.Utils.Editor {
             static string GetContextKey(EnumLabelAttributeDrawer context, Object target) {
                 var globalObjectId = GlobalObjectId.GetGlobalObjectIdSlow(target);
                 var targetKey = globalObjectId.targetObjectId is 0
-                    ? target.GetInstanceID().ToString()
+                    ? target.GetEntityId().ToString()
                     : globalObjectId.ToString();
 
                 return $"{ContextKeyPrefix}|{targetKey}|{context.Property.UnityPropertyPath}";
@@ -204,7 +204,7 @@ namespace RiseOn.Utils.Editor {
                         GUIUtility.hotControl = controlId;
 
                         currentEvent.Use();
-                        RepaintUtils.Request();
+                        RepaintUtility.Request();
                         return;
                     }
 
@@ -270,7 +270,7 @@ namespace RiseOn.Utils.Editor {
 
                         static void ClearSelectedEnumType(EnumLabelAttributeDrawer context) {
                             if (SetSelectedEnumTypeName(context, string.Empty, ClearEnumTypeUndoName)) {
-                                RepaintUtils.Request();
+                                RepaintUtility.Request();
                             }
                         }
 
@@ -279,7 +279,7 @@ namespace RiseOn.Utils.Editor {
                             if (defaultEnumTypeName == null) return;
 
                             if (SetSelectedEnumTypeName(context, defaultEnumTypeName, ResetEnumTypeUndoName)) {
-                                RepaintUtils.Request();
+                                RepaintUtility.Request();
                             }
                         }
                     }
@@ -290,7 +290,7 @@ namespace RiseOn.Utils.Editor {
 
                     var selectedTypeName = selectedType.AssemblyQualifiedName;
                     if (SetSelectedEnumTypeName(context, selectedTypeName, ChangeEnumTypeUndoName)) {
-                        RepaintUtils.Request();
+                        RepaintUtility.Request();
                     }
                 }
             }
@@ -322,11 +322,11 @@ namespace RiseOn.Utils.Editor {
 
                 var enumNames = Enum.GetNames(enumType);
                 if (context.Property.Children.Count != enumNames.Length) {
-                    HelpBoxUtils.Draw($"Array size ({context.Property.Children.Count}) does not match {enumType.Name} value count ({enumNames.Length}).", MessageType.Warning);
+                    HelpBoxUtility.Draw($"Array size ({context.Property.Children.Count}) does not match {enumType.Name} value count ({enumNames.Length}).", MessageType.Warning);
                 }
 
                 if (!HasSequentialValues(enumType)) {
-                    HelpBoxUtils.Draw($"{enumType.Name} values must start at 0 and be sequential to match array indexes.", MessageType.Warning);
+                    HelpBoxUtility.Draw($"{enumType.Name} values must start at 0 and be sequential to match array indexes.", MessageType.Warning);
                 }
 
                 static bool HasSequentialValues(Type enumType) {

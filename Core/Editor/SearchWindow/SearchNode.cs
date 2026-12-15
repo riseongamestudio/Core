@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using FuzzySearch = UnityEditor.Search.FuzzySearch;
 
-namespace RiseOn.Utils.Editor.SearchWindow {
+namespace RiseOn.Utility.Editor.SearchWindow {
     public class SearchNode {
         // A term found in the name always outranks one found only elsewhere in the label.
         private const long NameBonus = 1_000_000;
@@ -45,7 +45,7 @@ namespace RiseOn.Utils.Editor.SearchWindow {
             }
         }
 
-        /// <summary>Optional plain text in the shared badge column, styled by Utils.</summary>
+        /// <summary>Optional plain text in the shared badge column, styled by Utility.</summary>
         public string BadgeLabel {
             get => badgeLabel;
             set {

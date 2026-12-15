@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace RiseOn.Utils.UI {
+namespace RiseOn.Utility.UI {
     [RequireComponent(typeof(RectTransform))]
     public class RebuildLayoutFixer : MonoBehaviour {
         protected virtual void Update() {

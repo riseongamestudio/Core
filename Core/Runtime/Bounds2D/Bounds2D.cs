@@ -2,7 +2,7 @@
 using System.Globalization;
 using UnityEngine;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Utility {
     [Serializable]
     public struct Bounds2D : IEquatable<Bounds2D>, IFormattable {
         [field: SerializeField] public Vector2 center { get; private set; }

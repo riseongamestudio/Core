@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Utility {
     /// <summary>A scalable vector mark tinted by style.color, with an optional circular background.</summary>
     [UxmlElement]
     public partial class IconElement : VisualElement {

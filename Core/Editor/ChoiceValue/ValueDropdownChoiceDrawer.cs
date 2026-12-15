@@ -6,9 +6,9 @@ using Sirenix.OdinInspector.Editor.ValueResolvers;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     /// <summary>
-    /// Odin's [ValueDropdown] on a single value opens the pick window of <see cref="ChoiceFieldUtils"/>, as every enum field does, rather than Odin's selector: the attribute and its values member stay Odin's.<br/>
+    /// Odin's [ValueDropdown] on a single value opens the pick window of <see cref="ChoiceFieldUtility"/>, as every enum field does, rather than Odin's selector: the attribute and its values member stay Odin's.<br/>
     /// Just above Odin's own drawer (2002); a list carrying it is still Odin's, which also adds its items.
     /// </summary>
     [DrawerPriority(0, 0, 2003)]
@@ -33,7 +33,7 @@ namespace RiseOn.Utils.Editor {
             var rect = EditorGUILayout.GetControlRect(label != null);
             if (label != null) rect = EditorGUI.PrefixLabel(rect, label);
             using var mixed = new EditorGUI.MixedValueScope(ValueEntry.ValueState is PropertyValueState.PrimitiveValueConflict or PropertyValueState.ReferenceValueConflict);
-            ChoiceFieldUtils.Value(rect, Choices(this), ValueEntry.SmartValue, picked => Property.Tree.DelayActionUntilRepaint(() => ValueEntry.SmartValue = picked));
+            ChoiceFieldUtility.Value(rect, Choices(this), ValueEntry.SmartValue, picked => Property.Tree.DelayActionUntilRepaint(() => ValueEntry.SmartValue = picked));
 
             // An item named by the member, else by its value.
             static List<(string Name, T Value)> Choices(ValueDropdownChoiceDrawer<T> context) {

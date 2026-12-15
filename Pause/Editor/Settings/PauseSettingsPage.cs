@@ -1,9 +1,9 @@
 ﻿using System;
-using RiseOn.Utils.Editor;
+using RiseOn.Utility.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Pause.Editor {
+namespace RiseOn.Utility.Pause.Editor {
     internal static class PauseSettingsPage {
         private static IDisposable gameplayPreview;
         private static IDisposable audioPreview;
@@ -36,10 +36,10 @@ namespace RiseOn.Utils.Pause.Editor {
             }
             EditorGUILayout.HelpBox("Keep each pause handle until its owner finishes. Gameplay and audio requests are independent.", MessageType.Info);
 
-            DrawSeam("Gameplay", HandlerValidation.HandlerName<IGameplayPauseHandler>(),
+            DrawSeam("Gameplay", HandlerValidation.HandlerType<IGameplayPauseHandler>(), HandlerValidation.HandlerName<IGameplayPauseHandler>(),
                 "Default: saves Time.timeScale, sets it to 0, then restores it.",
                 IGameplayPauseHandler.IsPaused, ref gameplayPreview, IGameplayPauseHandler.EditorPause);
-            DrawSeam("Audio", HandlerValidation.HandlerName<IAudioPauseHandler>(),
+            DrawSeam("Audio", HandlerValidation.HandlerType<IAudioPauseHandler>(), HandlerValidation.HandlerName<IAudioPauseHandler>(),
                 "Default: saves AudioListener.pause, sets it to true, then restores it.",
                 IAudioPauseHandler.IsPaused, ref audioPreview, IAudioPauseHandler.EditorPause);
             if (!EditorApplication.isPlaying) {
@@ -47,11 +47,10 @@ namespace RiseOn.Utils.Pause.Editor {
                 EditorGUILayout.HelpBox("Enter Play mode to preview pause requests. No settings asset is needed.", MessageType.None);
             }
 
-            static void DrawSeam(string title, string handler, string description, bool paused, ref IDisposable preview, Func<IDisposable> acquire) {
+            static void DrawSeam(string title, Type handlerType, string handler, string description, bool paused, ref IDisposable preview, Func<IDisposable> acquire) {
                 using var section = new Section(title, "Generated handler and independent pause lifetime.");
-                float width = Mathf.Max(1, EditorGUIUtility.currentViewWidth - 2 * SettingsPage.Margin - 2 * Section.Inset);
-                EditorGUILayout.SelectableLabel(handler, EditorStyles.wordWrappedLabel,
-                    GUILayout.Height(EditorStyles.wordWrappedLabel.CalcHeight(new GUIContent(handler), width)));
+                if (handlerType != null) ScriptUtility.Field(new GUIContent("Custom"), handlerType);
+                else EditorGUILayout.LabelField("Handler", handler, EditorStyles.wordWrappedLabel);
                 EditorGUILayout.LabelField(description, EditorStyles.wordWrappedLabel);
                 if (!EditorApplication.isPlaying) return;
                 EditorGUILayout.LabelField(paused ? "Paused by live requests" : "No live requests");

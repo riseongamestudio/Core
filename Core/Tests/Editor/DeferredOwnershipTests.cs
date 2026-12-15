@@ -2,12 +2,12 @@
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
-using RiseOn.Utils.Editor;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Utility.Editor;
+using RiseOn.Utility.Editor.SearchWindow;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Utility.Tests {
     internal sealed class DeferredOwnershipTests {
         [Test]
         public void ReplacedPackageCompletionCannotEndNewJob() {
@@ -19,10 +19,11 @@ namespace RiseOn.Utils.Tests {
             try {
                 PackageJobs.Begin("First");
                 var first = token.GetValue(null);
+                PackageJobs.End();
                 PackageJobs.Begin("Second");
                 EditorApplication.update += callback;
                 // A stale request must be ignored even before its result is read.
-                wait.Invoke(null, new object[] { null, null, "First", (Action<bool>)(_ => done++), callback, first });
+                wait.Invoke(null, new object[] { null, null, null, "First", (Action<bool>)(_ => done++), callback, first });
                 Assert.That(PackageJobs.Running, Is.EqualTo("Second"));
                 Assert.That(done, Is.Zero);
                 Assert.That(EditorApplication.update.GetInvocationList().Contains(callback), Is.False);

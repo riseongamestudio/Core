@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Utility.Tests {
     public class SingletonTests {
         public interface IFirst : ISingleton<IFirst> { }
         public interface ISecond : ISingleton<ISecond> { }

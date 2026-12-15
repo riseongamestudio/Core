@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     /// <summary>
     /// The native side of a search window opened as a drop-down, a borderless window, on Windows: <see cref="Show"/> opens it rounded by <see cref="Section.Radius"/>, as the fields and boxes in it round, <see cref="Square"/> squares the corners along the edge where its controls and its list meet, and <see cref="KeepOnTop"/> keeps it over the other windows.<br/>
     /// The window is cut to the shape, and its root's background and border follow the curve.<br/>

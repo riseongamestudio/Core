@@ -6,7 +6,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     /// <summary>
     /// Leaves a <see cref="AllowGenericsAttribute"/> field to Odin's own drawer, so it looks and behaves as any polymorphic field.<br/>
     /// When Odin opens its type selector for it, from its arrow button or the keyboard, the selector is closed at once and <see cref="GenericTypePicker"/> opens in its place, at the place and width Odin gave it.<br/>

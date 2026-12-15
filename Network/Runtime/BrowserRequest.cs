@@ -5,7 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine.Networking;
 
-namespace RiseOn.Utils.Network {
+namespace RiseOn.Utility.Network {
     /// <summary>
     /// Requests for WebGL, where <see cref="HttpClient"/> cannot run: <see cref="UnityWebRequest"/> goes through the browser's own fetch.<br/>
     /// Kept apart from <see cref="NetworkHttp"/> so a WebGL build never creates its <see cref="HttpClient"/>.

@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Utility.Editor.SearchWindow;
 using Sirenix.OdinInspector.Editor;
 using UnityEngine;
 using UnityEditor;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     internal static class ReplaceComponentTool {
         private static bool isHandlingCommand;
         private static int totalCommandAmount;

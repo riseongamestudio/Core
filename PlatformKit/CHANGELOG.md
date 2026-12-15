@@ -1,0 +1,24 @@
+# Changelog
+
+## [Unreleased]
+
+### Changed
+
+- Breaking rename for `com.riseon.utility.platformkit@2.0.0`: use `com.riseon.utility.platformkit`, `RiseOn.Utility.PlatformKit`, and the package-segment Sdk name (`UtilityPlatformKitSdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.
+
+
+### Added
+
+- Initial PlatformKit alerts, sheets, banners, scoped lists, approximate material, motion, feedback, Editor settings and native Android/iOS bridges.
+- Regression tests for navigation-entry ownership, list snapshot/selection transitions, runtime settings and UI completion.
+
+### Changed
+
+- Document Android device validation for native-owned alert phases and separate pack-owned feedback, including Redmi service observations and their output limitations.
+
+### Fixed
+
+- Keep Android dark alert actions text-only by limiting filled dark buttons to sheet toolbars; preserve the selected list scope color.
+- Keep the initial sheet content as a real root and retain separate content for repeated page names. Closed sheets remain terminal.
+- Publish immutable list snapshots and synchronize both selected and empty selection states with UI Toolkit.
+- Create settings only by explicit action at `Assets/RiseOn/PlatformKit/Resources/PlatformKitSettings.asset`; do not discover or migrate older locations.

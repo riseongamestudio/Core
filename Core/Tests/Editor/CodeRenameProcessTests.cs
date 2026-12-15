@@ -5,11 +5,11 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using NUnit.Framework;
-using RiseOn.Utils.Editor;
-using RiseOn.Utils.TestSupport;
+using RiseOn.Utility.Editor;
+using RiseOn.Utility.TestSupport;
 using UnityEditor;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Utility.Tests {
     public class CodeRenameProcessTests {
         private string folder;
         private string dotnet;
@@ -20,11 +20,10 @@ namespace RiseOn.Utils.Tests {
         public void CompileChild() {
             folder = Path.Combine(Path.GetTempPath(), "RiseOn.CodeRename.Tests", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
-            var data = EditorApplication.applicationContentsPath;
-            var runtime = Path.Combine(data, "NetCoreRuntime");
-            dotnet = Path.Combine(runtime, UnityEngine.Application.platform is UnityEngine.RuntimePlatform.WindowsEditor ? "dotnet.exe" : "dotnet");
-            var compiler = Path.Combine(data, "DotNetSdkRoslyn");
-            var framework = Directory.GetDirectories(Path.Combine(runtime, "shared/Microsoft.NETCore.App")).Single();
+            var scripting = UnityScriptingTools.Resolve();
+            dotnet = scripting.Dotnet;
+            var compiler = scripting.Compiler;
+            var framework = scripting.Framework;
             child = Path.Combine(folder, "Child.dll");
             var source = Path.Combine(folder, "Child.cs");
             File.WriteAllText(source, @"using System;
@@ -241,9 +240,9 @@ internal static class Child {
             AssetDatabase.StartAssetEditing();
             try {
                 var documentation = cref ? "/// <summary><see cref=\"CodeRenameCountFixture.Original\"/> <see cref=\"CodeRenameCountFixture.Original\"/></summary>\n" : "";
-                var source = "using RiseOn.Utils.Tests;\n" + documentation + "internal static class First { const CodeRenameCountFixture A = CodeRenameCountFixture.Original; const CodeRenameCountFixture B = CodeRenameCountFixture.Original; const string Comment = \"CodeRenameCountFixture.Original\"; }";
+                var source = "using RiseOn.Utility.Tests;\n" + documentation + "internal static class First { const CodeRenameCountFixture A = CodeRenameCountFixture.Original; const CodeRenameCountFixture B = CodeRenameCountFixture.Original; const string Comment = \"CodeRenameCountFixture.Original\"; }";
                 File.WriteAllText(first, source);
-                File.WriteAllText(second, "using RiseOn.Utils.Tests; internal static class Second { const CodeRenameCountFixture A = CodeRenameCountFixture.Original; }");
+                File.WriteAllText(second, "using RiseOn.Utility.Tests; internal static class Second { const CodeRenameCountFixture A = CodeRenameCountFixture.Original; }");
                 foreach (var path in new[] { first, second }) File.WriteAllText(path + ".meta", "fileFormatVersion: 2\nguid: " + Guid.NewGuid().ToString("N") + "\n");
                 var paths = new[] { first, second }.Select(Path.GetFullPath).ToArray();
                 var before = paths.ToDictionary(path => path, File.ReadAllBytes);

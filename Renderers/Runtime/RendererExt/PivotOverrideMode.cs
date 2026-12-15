@@ -1,4 +1,4 @@
-﻿namespace RiseOn.Utils.Renderers {
+﻿namespace RiseOn.Utility.Renderers {
     public enum PivotOverrideMode {
         Unchanged
       , Center

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 
-namespace RiseOn.Utils.Renderers {
+namespace RiseOn.Utility.Renderers {
     /// <summary>
     /// Replaces Physics2DRaycaster (remove the built-in one when attaching this, or hits get duplicated).<br/>
     /// Sorts hits by actual render order via the same core as <see cref="Compare"/>.<br/>

@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor.SearchWindow {
+namespace RiseOn.Utility.Editor.SearchWindow {
     /// <summary>
     /// Picks one of a list of <see cref="SearchChoice{T}"/> made in code, each at a path whose <c>/</c> make folders, such as <c>Transform/localScale</c>.<br/>
     /// Folders and choices keep the order they are given in.<br/>

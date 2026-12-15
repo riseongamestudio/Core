@@ -1,42 +1,38 @@
-# RiseOn.Utils.UI
+# RiseOn.Utility.UI
 
-Utilities for UGUI: container safe area, keep aspect ratio in layout group, force layout
-Nested and reconstructed correctly, raycast blocking area and extension for `Image` .
+Utility for UGUI: container safe area, keep aspect ratio in layout group, force layout Nested reconstructs properly, raycast blocking area and extension for `Image`.
 
-Package `com.riseon.utils.ui` , namespace `RiseOn.Utils.UI` . Build on
-[RiseOn.Utils]( https://github.com/riseongamestudio/Utils/blob/main/Core/README.md ).
+Package `com.riseon.utility.ui`, namespace `RiseOn.Utility.UI`. Built on [RiseOn.Utility](https://github.com/riseongamestudio/Utility/blob/main/Core/README.md).
 
 ## Contents
-- [Request](#requirements)
-- [Settings](#installation)
+
+- [Requirements](#requirements)
+- [Installation](#installation)
 - [Overview](#overview)
-- [Quick Guide](#quick-start)
-- [Ingredients](#components)
-- [Change history](#change-log)
+- [Quick start](#quick-start)
+- [Icon vector](#icon-vector)
+- [Components](#components)
+- [Change log](#change-log)
 - [License](#license)
 
 ## Requirements
-| Depends | How to have | Used for |
+
+| Dependency | Installation | Purpose |
 |---|---|---|
 | Unity 6000.3 | | Version being used for development |
-| [Odin Inspector]( https://odininspector.com ) | Handset from Asset Store | Attribute Inspector of components |
-| [ `com.riseon.utils` ]( https://github.com/riseongamestudio/Utils/blob/main/Core/README.md ) 5.1.3 | Self-installed by `package.json`, from RiseOn | registry Undo, extensions and Inspector tools |
-|  `com.unity.ugui` 2.0.0 | Self-install according to `package.json` | UGUI |
-| [ `com.cysharp.unitask` ]( https://github.com/Cysharp/UniTask ) 2.5.11 | Self-installed according to `package.json`, from OpenUPM | Wait for frame in `AspectRatioFitterElement` |
+| [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute Inspector of components |
+| [`com.riseon.utility`](https://github.com/riseongamestudio/Utility/blob/main/Core/README.md) 5.1.3 | Resolved automatically from `package.json` , from the RiseOn registry | Undo, extension and Inspector tool |
+| `com.unity.ugui` 2.0.0 | Resolved automatically from `package.json`  | UGUI |
+| [`com.cysharp.unitask`](https://github.com/Cysharp/UniTask) 2.5.11 | Resolved automatically from `package.json` , from OpenUPM | Waiting for frame in `AspectRatioFitterElement` |
 
-"Auto-install" means the Package Manager automatically gets the version from the Unity Registry and declared registry entries
-in the manifest, even when installing the package using git URL. The project has installed UniTask using git URL
-That version can be used immediately, no need for scope `com.cysharp`. Odin is not on UPM so yes
-Install it into the project first. If Odin is missing, the project reports a word error
- `RiseOn.Utils.UI.Requirements` .
+"Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. The project has installed UniTask using git URL can be used immediately, no additional `com.cysharp` scope is required. Install licensed Odin in the project first because it is not available through UPM. Without Odin, the project reports an error from `RiseOn.Utility.UI.Requirements`.
 
 ## Installation
-**Registry RiseOn** (recommended): add Registry RiseOn with scope `com.riseon` , and
-OpenUPM registry with scope `com.cysharp` to `Packages/manifest.json` , then add package.
- `com.riseon.utils` and UniTask are pulled back automatically:
 
- <!-- riseon:self-install --> 
- ```json
+**Registry RiseOn** (recommended): add RiseOn registry with scope `com.riseon`, and OpenUPM registry with scope `com.cysharp` into `Packages/manifest.json`, then add package. `com.riseon.utility` and UniTask are resolved automatically:
+
+<!-- riseon:self-install -->
+```json
 {
   "scopedRegistries": [
     {
@@ -51,95 +47,73 @@ OpenUPM registry with scope `com.cysharp` to `Packages/manifest.json` , then add
     }
   ],
   "dependencies": {
-    "com.riseon.utils.ui": "2.1.2"
+    "com.riseon.utility.ui": "3.0.0"
   }
 }
-``` 
- <!-- /riseon:self-install --> 
+```
+<!-- /riseon:self-install -->
 
-**Git URL**: dependencies are still taken by version from the registry, so the manifest needs OpenUPM as an example
-above example;  `com.riseon.utils` taken from RiseOn registry, or installed using git URL first. Okay
-*Package Manager → + → Add package from git URL*:
+**Git URL**: dependencies are still taken by version from the registry, so the manifest needs OpenUPM like for example above example; `com.riseon.utility` is resolved from the RiseOn registry, or installed using git URL first. Okay *Package Manager → + → Add package from git URL*:
 
- ```
-https://github.com/riseongamestudio/Utils.git?path=/UI
-``` 
+```
+https://github.com/riseongamestudio/Utility.git?path=/UI
+```
 
-**Local directory**: `"com.riseon.utils.ui": "file:D:/path/to/Utils/UI"` .
+**Local directory**: `"com.riseon.utility.ui": "file:D:/path/to/Utility/UI"`.
 
 ## Overview
 
-Dev uses UI components for nested layouts, imageless raycast blocks, and RectTransform widgets.
- `SafeArea` is a **temporary component for Unity 6000.3**. When projecting to Unity 6.7,
-dev switched to uGUI 2.6's `UnityEngine.UI.SafeArea` accordingly
-[migration instructions](Runtime/SafeArea/README.md#switch-to-unity-67--ugui-26).
+Dev uses UI components for nested layouts, imageless raycast blocks, and RectTransform widgets. `SafeArea` is a temporary ** component for Unity 6000.3**. When projecting to Unity 6.7, dev moved to `UnityEngine.UI.SafeArea` of uGUI 2.6 according [migration instructions](Runtime/SafeArea/README.md#switch-to-unity-67--ugui-26).
 
 ## Quick start
-**Content to avoid rabbit ears**: attach `RiseOn.Utils.UI.SafeArea` to the towing container
-Expand the parent, select Reference Orientation and turn on the edges in Edges. Keep the background and
-The dark layer in the sibling overflows the screen. For example, the Widget bar only turns on Top for content;
-The background still covers the notch area. The parent SafeArea consumes each edge so that the child does not apply it twice;
-CanvasScaler can be used in all three modes. [Configuration and limitations](Runtime/SafeArea/README.md).
 
-**Keep aspect ratio in layout group**: add `AspectRatioFitterElement`
-child element, set *Aspect Ratio*, enable *Control Child Size* for the controlled axis
-in the parent layout group. Other `AspectRatioFitter` available, it does not compete with
-layout group.
+**Content to avoid rabbit ears**: attach `RiseOn.Utility.UI.SafeArea` to towed container stretch the parent, select Reference Orientation and turn on edges in Edges. Keep the background and dark layer in sibling overflows the screen. For example, the Widget bar only turns on Top for content; background still covers the notch area. The parent SafeArea consumes each edge so that the child does not apply it twice; CanvasScaler can be used in all three modes. [Configuration and limits](Runtime/SafeArea/README.md).
 
-**Nested layout has wrong size when enabled**: add `RebuildLayoutFixer`
-Original RectTransform of layout assembly; It rebuilds the layout once on the first frame and then repeats itself
-off.
+**Keep aspect ratio in layout group**: add `AspectRatioFitterElement` child element, set *Aspect Ratio*, enable *Control Child Size* for controlled axis in the parent layout group. Other `AspectRatioFitter` available, it does not compete with layout group.
 
-**Suppress back element clickdown**: add `RaycastBlocker` to a RectTransform
-cover the area to be blocked. It receives raycast but doesn't draw anything.
+** Nested layout has wrong size when enabled**: add `RebuildLayoutFixer` Layout cluster root RectTransform; It rebuilds the layout once on the first frame and then repeats itself off.
 
-**Change image alpha**:
+**Suppress rear element clickdown**: add `RaycastBlocker` to a RectTransform covers the area to be blocked. It receives raycast but doesn't draw anything.
 
- ```csharp
-using RiseOn.Utils.UI;
+**Alpha conversion of Image**:
+
+```csharp
+using RiseOn.Utility.UI;
 
 icon.SetColorA(0.5f);
-``` 
+```
 
-## Vector icons
+## Icon vector
 
-Dev writes uGUI and attaches `RiseOn.Utils.UI.IconGraphic` to RectTransform, selects `Shape` 
-and set `color` for sharpness. Dev set `DiskColor` to add round disk background; transparent color
-just draw lines. The icon stays circular when the RectTransform width/height is different.
+Dev writes uGUI and attaches `RiseOn.Utility.UI.IconGraphic` to RectTransform, selects `Shape` and set `color` for sharpness. Dev set `DiskColor` to add circular disk background; transparent color only draws strokes. The icon stays circular when the RectTransform width/height is different.
 
- ```csharp
+```csharp
 var icon = gameObject.AddComponent<IconGraphic>();
 icon.Shape = IconShape.Close;
 icon.color = Color.white;
 icon.DiskColor = Color.red;
 icon.raycastTarget = false;
-``` 
+```
 
-Dev uses `using RiseOn.Utils; using RiseOn.Utils.UI;` for the above example. Dev sets the icon
-in Button when interaction is needed; pack does not create an EventSystem. Dev has available Mask or
-RectMask2D continues to use them. Icon self-leveling material/shader; each component has
-separate material to change the image/background color independently, so the dev should consider the number of icons when
-Optimize batching Canvas. Shaders are packaged in Resources to be included in the build.
+Dev uses `using RiseOn.Utility; using RiseOn.Utility.UI;` for the above example. Dev sets the icon in Button when interaction is needed; pack does not create an EventSystem. Dev has available Mask or RectMask2D continues to use them. Icon self-leveling material/shader; each component has separate material to change background image/color independently, so devs should consider the number of icons when optimizes batching Canvas. Shaders are packaged in Resources to be included in the build.
 
-Dev writes UI Toolkit using `IconElement` from Core
-([Core instructions]( https://github.com/riseongamestudio/Utils/blob/main/Core/README.md#icon-vector ));
-dev writes IMGUI using the available Section.Icon/IconButton. The maintainer keeps the definition
-path in Core, so that the two renderers have the same geometry. Dev local uses Core dependency
- `file:` in this checkout; The publisher changes to the Core version containing the icon API.
+Dev writes UI Toolkit using `IconElement` from Core ([instruction Core](https://github.com/riseongamestudio/Utility/blob/main/Core/README.md#icon-vector)); dev writes IMGUI using existing Section.Icon/IconButton. The maintainer keeps the definition path at Core, so that the two renderers have the same geometry. Dev local uses Core dependency `file:` in this checkout; The publisher changes to the Core version containing the icon API.
 
 ## Components
-| Ingredients | Jobs | Details |
+
+| Component | Job | Detail |
 |---|---|---|
-|  `IconGraphic` | Generic vector icon with Core, stroke color and optional circular disc | [Icon vector](#vector-icons) |
-|  `SafeArea` (temporary) | Container by safe area, each edge, rotate, center and consume inset parent | [Runtime/SafeArea](Runtime/SafeArea/README.md) |
-|  `AspectRatioFitterElement` | Layout element keeps aspect ratio | [Runtime/AspectRatioFitterElement](Runtime/AspectRatioFitterElement/README.md) |
-|  `RebuildLayoutFixer` | Force layout to rebuild when | is enabled [Runtime/RebuildLayoutFixer](Runtime/RebuildLayoutFixer/README.md) |
-|  `RaycastBlocker` | Transparent area blocks raycast | [Runtime/RaycastBlocker](Runtime/RaycastBlocker/README.md) |
-|  `ImageUtils` | Change a color channel of `Image` | [Runtime/Utils](Runtime/Utils/README.md) |
+| `IconGraphic` | Generic vector icon with Core, stroke color and optional round disk | [Icon vector](#icon-vector) |
+| `SafeArea` (temporary) | Container by safe area, each edge, rotate, center and consume parent inset | [Runtime/SafeArea](Runtime/SafeArea/README.md) |
+| `AspectRatioFitterElement` | Layout element keeps aspect ratio | [Runtime/AspectRatioFitterElement](Runtime/AspectRatioFitterElement/README.md) |
+| `RebuildLayoutFixer` | Force layout rebuild when enabled | [Runtime/RebuildLayoutFixer](Runtime/RebuildLayoutFixer/README.md) |
+| `RaycastBlocker` | Raycast blocking transparent area | [Runtime/RaycastBlocker](Runtime/RaycastBlocker/README.md) |
+| `ImageUtility` | Change a color channel of `Image` | [Runtime/Utility](Runtime/Utility/README.md) |
 
 ## Change log
+
 See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
-MIT, see [LICENSE.md](LICENSE.md).
+MIT; see [LICENSE.md](LICENSE.md).

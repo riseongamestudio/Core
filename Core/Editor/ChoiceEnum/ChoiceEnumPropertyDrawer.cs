@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     /// <summary>
-    /// Every enum field Unity draws, in an Inspector without Odin or by <see cref="EditorGUILayout.PropertyField(SerializedProperty)"/>, opens the pick window of <see cref="ChoiceFieldUtils"/> rather than the system menu, [Flags] ones as toggles.
+    /// Every enum field Unity draws, in an Inspector without Odin or by <see cref="EditorGUILayout.PropertyField(SerializedProperty)"/>, opens the pick window of <see cref="ChoiceFieldUtility"/> rather than the system menu, [Flags] ones as toggles.
     /// </summary>
     [CustomPropertyDrawer(typeof(Enum), true)]
     internal sealed class ChoiceEnumPropertyDrawer : PropertyDrawer {
@@ -22,7 +22,7 @@ namespace RiseOn.Utils.Editor {
             // The pick comes after this draw, so it reads and writes the object on its own.
             var serialized = property.serializedObject;
             var path       = property.propertyPath;
-            ChoiceFieldUtils.Enum(rect, (Enum) Enum.ToObject(type, property.longValue), picked => {
+            ChoiceFieldUtility.Enum(rect, (Enum) Enum.ToObject(type, property.longValue), picked => {
                 if (serialized.targetObject == null) return;
 
                 serialized.Update();

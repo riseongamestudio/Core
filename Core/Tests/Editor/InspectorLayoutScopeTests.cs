@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections;
 using NUnit.Framework;
-using RiseOn.Utils.Editor;
+using RiseOn.Utility.Editor;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.Utilities.Editor;
@@ -11,7 +11,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Utility.Tests {
     public sealed class InspectorLayoutScopeTests {
         private static readonly (float width, string exit)[] cases = {
             (0, "return"), (0, "exception"), (0, "ExitGUI"),
@@ -111,7 +111,7 @@ namespace RiseOn.Utils.Tests {
                 bool? after = null;
                 window.draw = () => {
                     using var mixed = new EditorGUI.MixedValueScope(true);
-                    RectFieldUtils.Draw(field, EditorGUILayout.GetControlRect());
+                    RectFieldUtility.Draw(field, EditorGUILayout.GetControlRect());
                     if (Event.current.type is EventType.Repaint) after = EditorGUI.showMixedValue;
                 };
                 window.position = new Rect(-30000, -30000, 340, 180);

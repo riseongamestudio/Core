@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utils.UI.Tests {
+namespace RiseOn.Utility.UI.Tests {
     public class SimulatedSafeArea : SafeArea {
         public Rect Safe = new Rect(0, 100, 1200, 2350);
         public Vector2Int Size = new Vector2Int(1200, 2600);

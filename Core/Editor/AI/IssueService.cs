@@ -1,0 +1,109 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using UnityEditor;
+using UnityEngine;
+
+namespace RiseOn.Utility.Editor {
+    public interface IAsyncUtilityAction : IUtilityAction {
+        Task<ActionResult> ApplyAsync(ActionPlan plan, string expectedRevision);
+    }
+    public static class IssueService {
+        static bool applying;
+        public static void RequireMutation() { if (!applying) throw new InvalidOperationException("Settings writes must run through IssueService.Apply."); }
+        public static IssueSnapshot Collect(BuildTarget target = BuildTarget.NoTarget, string pack = null, string scope = "all", bool includeInfo = false) {
+            scope = (scope ?? "all").Trim().ToLowerInvariant();
+            if (scope is not ("all" or "settings" or "build")) throw new ArgumentException("scope must be settings, build or all.");
+            var result = new IssueSnapshot(); var context = new IssueCollectContext(target, pack, scope, includeInfo);
+            foreach (var provider in ProviderRegistry.Providers) {
+                if (!string.IsNullOrEmpty(pack) && !string.Equals(pack, provider.Id, StringComparison.OrdinalIgnoreCase)) continue;
+                result.providers.Add(new ProviderSnapshot(provider.Id, provider.DisplayName));
+                try {
+                    foreach (var issue in provider.Collect(context) ?? Array.Empty<IssueDescriptor>()) {
+                        if (issue == null || !includeInfo && issue.severity == IssueSeverity.Info || target != BuildTarget.NoTarget && !issue.Concerns(target) || scope != "all" && !string.Equals(issue.scope, scope, StringComparison.OrdinalIgnoreCase)) continue;
+                        result.issues.Add(issue);
+                    }
+                } catch (Exception error) { result.complete = false; result.providerErrors.Add(provider.Id + ": " + error.GetType().Name + ": " + error.Message); }
+            }
+            result.issues = result.issues.OrderBy(issue => issue.id, StringComparer.Ordinal).ToList(); return result;
+        }
+        public static IReadOnlyList<ActionDescriptor> DescribeActions(string pack = null) => ProviderRegistry.Actions.Select(action => action.Descriptor).Where(action => string.IsNullOrEmpty(pack) || action.id.StartsWith(pack + ".", StringComparison.OrdinalIgnoreCase)).OrderBy(action => action.id, StringComparer.Ordinal).ToArray();
+        public static ActionPlan Preview(string actionId, string inputJson) {
+            if (!ProviderRegistry.TryGetAction(actionId, out var action)) throw new ArgumentException("Unknown action: " + actionId);
+            var plan = action.Preview(inputJson ?? "{}");
+            plan.actionId = actionId; plan.revision = Revision.Current(); plan.inputHash = PlanHash(plan);
+            return plan;
+        }
+        static string PlanHash(ActionPlan plan) => UtilityActions.HashText(plan.actionId + "\n" + plan.inputJson + "\n" + plan.revision + "\n" + plan.secretToken);
+        static ActionResult Error(string code, string message = null) => new() { status = code, errorCode = code, message = message };
+        static ActionResult Validate(ActionPlan plan, string expectedRevision, out IUtilityAction action) {
+            action = null;
+            if (plan == null || string.IsNullOrWhiteSpace(expectedRevision)) return Error("invalidInput", "A preview plan and expected revision are required.");
+            if (!ProviderRegistry.TryGetAction(plan.actionId, out action)) return Error("notFound", plan.actionId);
+            if (plan.inputHash != PlanHash(plan)) return Error("invalidInput", "Plan input changed after preview.");
+            if (plan.revision != expectedRevision || plan.revision != Revision.Current()) return Error("stalePlan", "The project changed after preview.");
+            if (applying || PackageJobs.IsRunning) return Error("busy");
+            if (Application.isBatchMode && !action.Descriptor.headless) return Error("externalStepRequired", action.Descriptor.description);
+            return null;
+        }
+        public static ActionResult ApplyPlan(ActionPlan plan, string expectedRevision) {
+            var error = Validate(plan, expectedRevision, out var action); if (error != null) return error;
+            if (action is IAsyncUtilityAction && action.Descriptor.asynchronous) return Error("unsupportedMode", "This action requires ApplyPlanAsync.");
+            applying = true;
+            try { return action.Apply(plan, expectedRevision); }
+            catch (ArgumentException failure) { return Error("invalidInput", failure.Message); }
+            catch (Exception failure) { return Error("partialFailure", failure.Message); }
+            finally { applying = false; }
+        }
+        public static async Task<ActionResult> ApplyPlanAsync(ActionPlan plan, string expectedRevision) {
+            var error = Validate(plan, expectedRevision, out var action); if (error != null) return error;
+            applying = true;
+            try { return action is IAsyncUtilityAction asynchronous ? await asynchronous.ApplyAsync(plan, expectedRevision) : action.Apply(plan, expectedRevision); }
+            catch (ArgumentException failure) { return Error("invalidInput", failure.Message); }
+            catch (Exception failure) { return Error("partialFailure", failure.Message); }
+            finally { applying = false; }
+        }
+        /// <summary>Editor workflows use one asynchronous entry point for synchronous and asynchronous actions.</summary>
+        public static async Task<ActionResult> RunFromEditorAsync(string id, string inputJson = "{}") {
+            ActionResult result;
+            try { var plan = Preview(id, inputJson); result = await ApplyPlanAsync(plan, plan.revision); }
+            catch (ArgumentException error) { result = Error("invalidInput", error.Message); }
+            catch (Exception error) { result = Error("partialFailure", error.Message); }
+            if (result.errorCode != null) Debug.LogError(result.message ?? result.status);
+            return result;
+        }
+        static ActionResult ReadPlan(string id, string json, string requestId, out ActionPlan plan) {
+            plan = null;
+            if (!ProviderRegistry.TryGetAction(id, out var action)) return Error("notFound", id);
+            if (action.Descriptor.requiresRequestId && string.IsNullOrWhiteSpace(requestId)) return Error("invalidInput", "requestId is required for this action.");
+            try { plan = JsonUtility.FromJson<ActionPlan>(json ?? "{}"); } catch { }
+            return plan == null || plan.actionId != id ? Error("invalidInput", "Apply requires the unmodified preview plan.") : null;
+        }
+        public static ActionResult Apply(string actionId, string inputJson, string expectedRevision, string requestId = null) {
+            var error = ReadPlan(actionId, inputJson, requestId, out var plan); return error ?? ApplyPlan(plan, expectedRevision);
+        }
+        public static async Task<ActionResult> ApplyAsync(string actionId, string inputJson, string expectedRevision, string requestId = null) {
+            var error = ReadPlan(actionId, inputJson, requestId, out var plan); return error ?? await ApplyPlanAsync(plan, expectedRevision);
+        }
+        static ActionResult FindFix(string issueId, string actionId, out IssueFix fix) {
+            fix = null;
+            var issue = Collect(includeInfo: true).issues.FirstOrDefault(value => value.id == issueId);
+            if (issue == null) return Error("notFound", issueId);
+            fix = actionId == null ? issue.fixes.FirstOrDefault() : issue.fixes.FirstOrDefault(value => value.actionId == actionId);
+            if (fix == null) return Error("needsInput", "Select an available fix.");
+            return fix.kind != IssueFixKind.Mutation ? Error(fix.kind == IssueFixKind.EditRequired ? "needsInput" : "externalStepRequired", "Use the issue edit locator or external setup step.") : null;
+        }
+        public static object PreviewFix(string issueId, string actionId, string inputJson) {
+            var error = FindFix(issueId, actionId, out var fix); if (error != null) return error;
+            try { return Preview(fix.actionId, inputJson == "{}" ? fix.inputJson ?? inputJson : inputJson); }
+            catch (ArgumentException failure) { return Error("invalidInput", failure.Message); }
+        }
+        public static ActionResult Fix(string issueId, string actionId, string inputJson, string expectedRevision, string requestId = null) {
+            var error = FindFix(issueId, actionId, out var fix); return error ?? Apply(fix.actionId, inputJson, expectedRevision, requestId);
+        }
+        public static async Task<ActionResult> FixAsync(string issueId, string actionId, string inputJson, string expectedRevision, string requestId = null) {
+            var error = FindFix(issueId, actionId, out var fix); return error ?? await ApplyAsync(fix.actionId, inputJson, expectedRevision, requestId);
+        }
+    }
+}

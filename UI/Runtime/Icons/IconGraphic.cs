@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace RiseOn.Utils.UI {
+namespace RiseOn.Utility.UI {
     /// <summary>A uGUI vector mark using Core icon paths and derivative antialiasing.</summary>
     [AddComponentMenu("RiseOn/UI/Icon"), DisallowMultipleComponent]
     public class IconGraphic : MaskableGraphic {

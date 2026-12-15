@@ -4,7 +4,7 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     internal static class FindReferencesTool {
         [MenuItem("CONTEXT/Component/Find References In Scene BETTER")]
         private static void FindReferences(MenuCommand command) {

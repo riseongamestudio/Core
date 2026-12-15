@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Linq;
 using NUnit.Framework;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Utility.Editor.SearchWindow;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Utility.Tests {
     // Run on a hidden desktop with a graphics device: these assertions use a real editor panel.
     [Category("SearchWindowUI")]
     public class SearchWindowLayoutTests {
@@ -179,7 +179,7 @@ namespace RiseOn.Utils.Tests {
                     SecondaryLabel = metadata ? "Vector3" : null, BadgeLabel = metadata ? "private" : null
                 }
             }, _ => { }, SearchWindowMode.DropDown, width);
-            var bounds = RiseOn.Utils.Editor.BorderlessWindow.WorkAreaAtPoint(window.position.center,
+            var bounds = RiseOn.Utility.Editor.BorderlessWindow.WorkAreaAtPoint(window.position.center,
                 UnityEditorInternal.InternalEditorUtility.GetBoundsOfDesktopAtPoint(window.position.center));
             var cap = Mathf.Min(width * 2f, bounds.width);
             Check(window, cap, bounds, metadata);

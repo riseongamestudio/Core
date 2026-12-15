@@ -7,7 +7,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     /// <summary>
     /// Adds Replace Type to the context menu of every <c>[SerializeReference]</c> field, a <c>SerRef</c> value or a list element among them: the new type is picked with <see cref="GenericTypePicker"/>, among what Odin offers, plus generic types when the field has <see cref="AllowGenericsAttribute"/>, then <see cref="ReplaceTypeTool"/> carries over what the types share.<br/>
     /// The item is disabled while every target's value is None, as there is nothing to replace; the field's own picker sets a first type.<br/>

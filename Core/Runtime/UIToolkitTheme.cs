@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Utility {
     /// <summary>Applies light/dark styling to built-in controls in a pack-owned runtime view.</summary>
     public static class UIToolkitTheme {
         private static readonly ConditionalWeakTable<VisualElement, PopupTheme> popupThemes = new();

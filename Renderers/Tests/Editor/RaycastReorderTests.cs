@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace RiseOn.Utils.Renderers.Tests {
+namespace RiseOn.Utility.Renderers.Tests {
     internal sealed class RaycastReorderTests {
         [TestCase(false, false)]
         [TestCase(true, false)]

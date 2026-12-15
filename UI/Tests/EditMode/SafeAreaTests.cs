@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace RiseOn.Utils.UI.Tests.EditMode {
+namespace RiseOn.Utility.UI.Tests.EditMode {
     public class SafeAreaTests {
         public static IEnumerable<TestCaseData> Devices() {
             // Synthetic rectangular insets, not vendor device measurements.
@@ -107,7 +107,7 @@ namespace RiseOn.Utils.UI.Tests.EditMode {
             UnityEditor.Editor editor = null;
             try {
                 editor = UnityEditor.Editor.CreateEditor(obj.GetComponent<RaycastBlocker>());
-                Assert.That(editor.GetType().FullName, Is.EqualTo("RiseOn.Utils.UI.Editor.RaycastBlockerEditor"));
+                Assert.That(editor.GetType().FullName, Is.EqualTo("RiseOn.Utility.UI.Editor.RaycastBlockerEditor"));
                 Assert.That(editor.GetType().IsPublic, Is.False);
             }
             finally {

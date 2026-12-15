@@ -7,7 +7,7 @@ using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Utility.Editor {
     /// <summary>
     /// Moves the attributes a <see cref="ForwardAttributesToAttribute"/> wrapper's field carries onto the wrapped member.<br/>
     /// Only attributes about the value itself that name no member move by default: a label, group or order stays with the field, and an expression naming the owner's members (ValidateInput, ValueDropdown, OnValueChanged...) would lose its owner.

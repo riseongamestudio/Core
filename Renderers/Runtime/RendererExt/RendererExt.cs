@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
-using RiseOn.Utils;
+using RiseOn.Utility;
 using Sirenix.OdinInspector;
 using Debug = UnityEngine.Debug;
 
-namespace RiseOn.Utils.Renderers {
+namespace RiseOn.Utility.Renderers {
     [ExecuteAlways]
     [HideMonoScript]
     public abstract partial class RendererExt<TRenderer> : MonoBehaviour where TRenderer : Renderer {
@@ -15,7 +15,7 @@ namespace RiseOn.Utils.Renderers {
         protected virtual Vector3 RdrNomLocScale => Vector3.one;
 
         private void CreateRenderer() {
-            Rdr = UndoUtils.CreateGameObjectUndo(nameof(Renderer)).AddComponentUndo<TRenderer>();
+            Rdr = UndoUtility.CreateGameObjectUndo(nameof(Renderer)).AddComponentUndo<TRenderer>();
 
             SetParentRdrThenUpdate(resetScale: true);
         }
@@ -39,12 +39,12 @@ namespace RiseOn.Utils.Renderers {
 
         protected void TryApplyRdrLocScaleToThis() {
             if (IsNeedApplyRdrLocScaleToThis()) {
-                UndoUtils.RecordForUndo(transform, Rdr.transform);
+                UndoUtility.RecordForUndo(transform, Rdr.transform);
 
                 transform.localScale     = Vector3.Scale(transform.localScale, Rdr.transform.localScale.Div(RdrNomLocScale));
                 Rdr.transform.localScale = RdrNomLocScale;
 
-                UndoUtils.MarkDirty(transform, Rdr.transform);
+                UndoUtility.MarkDirty(transform, Rdr.transform);
             }
         }
 
