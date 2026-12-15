@@ -4,6 +4,10 @@ Any significant changes to `com.riseon.utility.ui` are noted here. Format accord
 
 ## [Unreleased]
 
+### Added
+
+- A dedicated ancestor-mask registration for animated or pooled surfaces. Owner alpha and interaction state stay separate from the global visibility gate; unsupported ancestry and ignore-parent paths are rejected before registration.
+
 ### Changed
 
 - Breaking rename for `com.riseon.utility.ui@3.0.0`: use `com.riseon.utility.ui`, `RiseOn.Utility.UI`, and the package-segment Sdk name (`UtilityUISdk` when the pack exposes Boot). Replace XxxUtility with XxxUtility; update assembly references and singular RiseOn settings/resource paths together. No compatibility aliases are provided.

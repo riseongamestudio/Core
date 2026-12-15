@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 namespace RiseOn.Utility.UI {
-    /// <summary>How a registered surface responds when the global UI is hidden.</summary>
+    /// <summary>How a registered surface responds when the global UI is hidden.
+    /// Show exempts only this registration; it cannot override a hidden ancestor.</summary>
     public enum UIVisibilityMode { Show, Hide, HideAndInteractable }
 
     /// <summary>Coordinates caller-owned surfaces without enabling controls their owners disabled.</summary>
@@ -81,6 +82,11 @@ namespace RiseOn.Utility.UI {
             if (mode < UIVisibilityMode.Show || mode > UIVisibilityMode.HideAndInteractable) throw new ArgumentOutOfRangeException(nameof(mode));
         }
 
+        /// <summary>Registers a policy-owned CanvasGroup. Animate child groups, not this mask.</summary>
+        /// <remarks>The group is reserved for the policy until disposal. Concurrent writes to this
+        /// same group cannot be preserved reliably (including writes matching the imposed state).
+        /// Use RegisterWithMask for a separate owner-controlled group. Show does not escape parent
+        /// alpha or interaction gates, including other registered surfaces.</remarks>
         public static IDisposable Register(string id, CanvasGroup group, UIVisibilityMode mode = UIVisibilityMode.HideAndInteractable) {
             ValidateMode(mode);
             if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("A UI surface needs a stable id.", nameof(id));
@@ -92,6 +98,28 @@ namespace RiseOn.Utility.UI {
             targets.Add(id, entry);
             if (hidden) entry.Apply();
             return new Registration(entry);
+        }
+
+        /// <summary>Registers an existing dedicated ancestor mask without modifying owner state or hierarchy.</summary>
+        /// <remarks>The owner and mask must be distinct objects. The mask is exclusively policy-owned;
+        /// animations and disabled flags belong to owner or its descendants. Keep this ancestry stable
+        /// until disposal. No parent override is provided: Show removes only this mask's policy gate.
+        /// Validation occurs once, without a per-frame hierarchy scan.</remarks>
+        public static IDisposable RegisterWithMask(string id, CanvasGroup owner, CanvasGroup mask,
+            UIVisibilityMode mode = UIVisibilityMode.HideAndInteractable) {
+            ValidateMode(mode);
+            if (owner == null) throw new ArgumentNullException(nameof(owner));
+            if (mask == null) throw new ArgumentNullException(nameof(mask));
+            if (owner.transform == mask.transform || !owner.transform.IsChildOf(mask.transform))
+                throw new ArgumentException("The visibility mask must be on a distinct ancestor of the owner.", nameof(mask));
+            // An ignoreParentGroups boundary can bypass interaction gates on the supplied mask.
+            // Inspect only the registered path; no unrelated descendants are visited.
+            for (var current = owner.transform; current != mask.transform; current = current.parent) {
+                foreach (var group in current.GetComponents<CanvasGroup>())
+                    if (group.ignoreParentGroups)
+                        throw new ArgumentException("The owner-to-mask path must not ignore parent CanvasGroups.", nameof(owner));
+            }
+            return Register(id, mask, mode);
         }
 
         public static void SetMode(string id, UIVisibilityMode mode) {

@@ -4,6 +4,14 @@ Utility for UGUI: container safe area, keep aspect ratio in layout group, force 
 
 Package `com.riseon.utility.ui`, namespace `RiseOn.Utility.UI`. Built on [RiseOn.Utility](https://github.com/riseongamestudio/Utility/blob/main/Core/README.md).
 
+## Global visibility policy
+
+`UIVisibilityPolicy.Register(id, group, mode)` owns the supplied CanvasGroup until its registration is disposed. Keep animation and application state on child groups. The policy cannot reliably preserve concurrent writes to the same group, especially writes equal to its imposed hidden values.
+
+For an animated or pooled surface, author a dedicated CanvasGroup on a distinct ancestor and call `UIVisibilityPolicy.RegisterWithMask(id, owner, mask, mode)`. The method validates ancestry once and never reparents the surface. Do not set `ignoreParentGroups` along the owner-to-mask path or change that ancestry while registered. Animate `owner` and its descendants; reserve `mask` for the policy. Dispose the registration when the surface is released.
+
+`SetHidden(true)` applies each registered gate. `Hide` hides and disables interaction; `HideAndInteractable` hides while retaining the mask's prior interaction flags. Owner-disabled controls remain disabled. `Show` removes only this registration's gate and does not override a hidden ancestor. Registering the same mask under another ID is rejected.
+
 ## Contents
 
 - [Requirements](#requirements)
@@ -21,7 +29,7 @@ Package `com.riseon.utility.ui`, namespace `RiseOn.Utility.UI`. Built on [RiseOn
 |---|---|---|
 | Unity 6000.3 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute Inspector of components |
-| [`com.riseon.utility`](https://github.com/riseongamestudio/Utility/blob/main/Core/README.md) 5.1.3 | Resolved automatically from `package.json` , from the RiseOn registry | Undo, extension and Inspector tool |
+| [`com.riseon.utility`](https://github.com/riseongamestudio/Utility/blob/main/Core/README.md) 7.0.0 | Resolved automatically from `package.json` , from the RiseOn registry | Undo, extension and Inspector tool |
 | `com.unity.ugui` 2.0.0 | Resolved automatically from `package.json`  | UGUI |
 | [`com.cysharp.unitask`](https://github.com/Cysharp/UniTask) 2.5.11 | Resolved automatically from `package.json` , from OpenUPM | Waiting for frame in `AspectRatioFitterElement` |
 
