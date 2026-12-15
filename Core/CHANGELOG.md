@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [7.0.0] - 2026-12-16
+
 ### Changed
 
 - Preserve the caller icon size after script field rendering, including failed draws.
