@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Project explicitly tagged settings diagnostics into AI results without exposing private UI text, object references or fix callbacks. Preserve existing settings UI and build validation behavior.
+
 - Collect imported dependency revisions within a stable dependency generation. Tolerate unrelated artifact processing only after two matching complete snapshots; invalidate stale caches and bound failed collection attempts.
 
 - Break AI command identities over to the Core prefix; migrate Core, Data and Data.Cloud consumers together. See [Core AI migration](Docs/AI/CoreMigration.md).

@@ -16,6 +16,17 @@ namespace RiseOn.Core.Editor {
         /// <summary>It stops the build; otherwise it only shows on the settings page.</summary>
         public readonly bool Blocking;
 
+        /// <summary>Opt-in serializable diagnostic identity; UI callbacks and authoring messages remain private to this issue.</summary>
+        public SettingsIssueIdentity Identity { get; private set; }
+
+        /// <summary>Opt in to AI projection with explicit, non-sensitive text. Does not run or change UI behavior.</summary>
+        public SettingsIssue WithIdentity(string rule, string subject, string safeMessage, BuildTarget? descriptorTarget = null) {
+            if (Identity != null) throw new InvalidOperationException("The diagnostic identity is already assigned.");
+            if (descriptorTarget.HasValue && (!IsInfo || Target != BuildTarget.NoTarget)) throw new ArgumentException("A descriptor target override is only valid for an all-target informational UI note.", nameof(descriptorTarget));
+            Identity = new SettingsIssueIdentity(rule, subject, safeMessage, descriptorTarget);
+            return this;
+        }
+
         public readonly string Message;
         public readonly string FixLabel;
         public readonly Action Fix;
