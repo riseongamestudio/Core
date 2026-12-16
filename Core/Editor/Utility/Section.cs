@@ -627,11 +627,16 @@ namespace RiseOn.Core.Editor {
         // its rect by the style's padding, past the bar's edge; a settings page has it off.
         private static bool Fold(Rect rect, bool open, GUIContent title) {
             var hierarchy = EditorGUIUtility.hierarchyMode;
+            var indent = EditorGUI.indentLevel;
+            // The header rect already owns its inset. A caller's body indent must
+            // not move the arrow or make a narrow editable-title arrow unhittable.
             EditorGUIUtility.hierarchyMode = false;
+            EditorGUI.indentLevel = 0;
             try {
                 return EditorGUI.Foldout(rect, open, SettingsLabels.Fit(title, rect.width, EditorStyles.foldout), true);
             } finally {
                 EditorGUIUtility.hierarchyMode = hierarchy;
+                EditorGUI.indentLevel = indent;
             }
         }
 

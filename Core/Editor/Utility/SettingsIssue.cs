@@ -27,6 +27,16 @@ namespace RiseOn.Core.Editor {
             return this;
         }
 
+        internal bool PrivateSubject { get; private set; }
+
+        /// <summary>Tag a diagnostic whose only distinguishing value is private authoring text.
+        /// Use DescribeAll so distinct diagnostics get independent collection-local identities.</summary>
+        public SettingsIssue WithPrivateIdentity(string rule, string safeMessage, BuildTarget? descriptorTarget = null) {
+            WithIdentity(rule, "diagnostic", safeMessage, descriptorTarget);
+            PrivateSubject = true;
+            return this;
+        }
+
         public readonly string Message;
         public readonly string FixLabel;
         public readonly Action Fix;

@@ -23,13 +23,13 @@ namespace RiseOn.Core.PlatformKit.Editor
                     using var page = SettingsPage.Begin();
                     if (asset == null)
                     {
-                        EditorGUILayout.HelpBox("Create project settings to customize PlatformKit. Defaults work without an asset.", MessageType.Info);
+                        EditorGUILayout.HelpBox(PlatformKitValidation.DefaultsMessage, MessageType.Info);
                         if (GUILayout.Button("Create settings asset")) asset = CreateAsset();
                         return;
                     }
                     var prefab = asset.CustomizationPrefab;
-                    if (prefab != null && prefab.GetComponent<UnityEngine.UIElements.UIDocument>() == null)
-                        EditorGUILayout.HelpBox("Choose a prefab with a UIDocument.", MessageType.Error);
+                    if (PlatformKitValidation.InvalidPrefab(prefab))
+                        EditorGUILayout.HelpBox(PlatformKitValidation.PrefabMessage, MessageType.Error);
                     tree.Draw(asset);
                     PlatformKitSettings.Reload();
                     if (GUILayout.Button("Open component preview")) PlatformKitPreviewWindow.Open();

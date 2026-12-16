@@ -4,14 +4,13 @@ Any significant changes to `com.riseon.core.network` are noted here. Format acco
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-16
+
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
 
 ### Changed
 
-- Breaking migration: replace `com.riseon.utils.network` with `com.riseon.core.network@4.0.0`, change `RiseOn.Utils.Network` namespace and assembly references to `RiseOn.Core.Network`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Keep the existing connectivity and network-time APIs; no Boot SDK or compatibility alias is added.
-
-
-
+- Breaking migration: replace `com.riseon.utils.network` with `com.riseon.core.network@4.0.0`, change `RiseOn.Utils.Network` namespace and assembly references to `RiseOn.Core.Network`. Keep the existing connectivity and network-time APIs; no Boot SDK or compatibility alias is added.
 
 ## [2.0.3] - 2026-12-03
 

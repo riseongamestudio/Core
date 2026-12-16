@@ -4,6 +4,8 @@ Any significant changes to `com.riseon.core.ui` are noted here. Format according
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-16
+
 - Resolve the renamed Core UI test assemblies in both Edit Mode and Play Mode.
 
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
@@ -15,9 +17,6 @@ Any significant changes to `com.riseon.core.ui` are noted here. Format according
 ### Changed
 
 - Breaking migration: replace `com.riseon.utils.ui` with `com.riseon.core.ui@3.0.0`, change `RiseOn.Utils.UI` namespace and assembly references to `RiseOn.Core.UI`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Rename `ImageUtils` calls to `ImageUtility`; register animated surfaces through the dedicated ancestor-mask ownership API so global visibility does not overwrite owner alpha or interaction state. No compatibility aliases are provided.
-
-
-
 
 ## [2.1.2] - 2026-12-09
 

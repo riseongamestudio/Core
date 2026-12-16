@@ -22,7 +22,7 @@ UniTask (`com.cysharp.unitask`) and LitMotion (`com.annulusgames.lit-motion`) ar
 
 Use the RiseOn registry with scope `com.riseon`, or a Git URL with the package folder suffix, such as `https://github.com/riseongamestudio/Core.git?path=/Core`. A local checkout can be installed with `file:D:/path/to/Core/Core`. Read the selected package's README for the complete manifest and dependency setup.
 
-The singular Core repository identity is the source candidate's proposed release binding. Its supported repository rename and the new package versions must be verified by the release flow; this README does not establish registry or remote availability.
+The repository is now `riseongamestudio/Core` (repository ID `1380851246`), renamed from `riseongamestudio/Utils`. The repository identity is unchanged. Update local Git URLs through the owner's normal integration flow. Package versions still require their own release and consumer verification; the repository rename does not publish them.
 
 ## Release
 

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-16
+
+- Report optional settings and invalid custom document prefabs through the shared issue service without changing build requirements.
+
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
 
 ### Changed
@@ -9,14 +13,13 @@
 - Use `com.riseon.core.platformkit@2.0.0` and the `RiseOn.Core.PlatformKit` namespace and assembly references. The public entry points are `PlatformAlert`, `PlatformBanner`, `PlatformMaterial`, `PlatformMotion` and `PlatformFeedback`; there is no Boot SDK. Create settings explicitly at `Assets/RiseOn/PlatformKit/Resources/PlatformKitSettings.asset`; older locations are not discovered or migrated.
 
 
+
+- Document Android device validation for native-owned alert phases and separate pack-owned feedback, including Redmi service observations and their output limitations.
+
 ### Added
 
 - Initial PlatformKit alerts, sheets, banners, scoped lists, approximate material, motion, feedback, Editor settings and native Android/iOS bridges.
 - Regression tests for navigation-entry ownership, list snapshot/selection transitions, runtime settings and UI completion.
-
-### Changed
-
-- Document Android device validation for native-owned alert phases and separate pack-owned feedback, including Redmi service observations and their output limitations.
 
 ### Fixed
 

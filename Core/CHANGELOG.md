@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [7.0.0] - 2026-12-16
+
+- Distinguish missing issue providers from successful empty results. Discard partial diagnostics on provider failure and keep exception details local.
+
 - Project explicitly tagged settings diagnostics into AI results without exposing private UI text, object references or fix callbacks. Preserve existing settings UI and build validation behavior.
 
 - Collect imported dependency revisions within a stable dependency generation. Tolerate unrelated artifact processing only after two matching complete snapshots; invalidate stale caches and bound failed collection attempts.
@@ -14,8 +18,6 @@
 
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
 
-## [7.0.0] - 2026-12-16
-
 ### Changed
 
 - Preserve ordinary AI action plans across Unity JSON roundtrips while requiring a live, single-use token for secret inputs.
@@ -23,7 +25,6 @@
 - Preserve the caller icon size after script field rendering, including failed draws.
 
 - Breaking migration: replace manifest dependency `com.riseon.utils` with `com.riseon.core@7.0.0`, and change `RiseOn.Utils` namespace and assembly references to `RiseOn.Core` (including Editor, Generator, Tests and TestSupport references). Rename utility types such as `LogUtils`, `TransformUtils` and `HelpBoxUtils` to `LogUtility`, `TransformUtility` and `HelpBoxUtility`. No compatibility aliases are provided.
-
 
 ### AI CLI P1 root rewrite
 
@@ -35,7 +36,6 @@
 
 
 Any significant changes to `com.riseon.core` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
-
 
 ## [6.1.3] - 2026-12-11
 

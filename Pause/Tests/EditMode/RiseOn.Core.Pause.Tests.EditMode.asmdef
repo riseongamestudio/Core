@@ -3,7 +3,8 @@
   "rootNamespace": "RiseOn.Core.Pause.Tests.EditMode",
   "references": [
     "RiseOn.Core.Pause",
-    "RiseOn.Core.Pause.Editor"
+    "RiseOn.Core.Pause.Editor",
+    "RiseOn.Core.Editor"
   ],
   "includePlatforms": [
     "Editor"

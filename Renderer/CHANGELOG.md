@@ -4,6 +4,8 @@ Any significant changes to `com.riseon.core.renderer` are noted here. Format acc
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-16
+
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
 
 ### Changed
@@ -11,9 +13,6 @@ Any significant changes to `com.riseon.core.renderer` are noted here. Format acc
 - The package folder, package ID, namespace and assemblies use the singular `Renderer`: `Renderer`, `com.riseon.core.renderer`, and `RiseOn.Core.Renderer`. Update manifests, Git subfolder URLs and assembly references; no plural compatibility package or namespace is provided.
 
 - Breaking migration: replace `com.riseon.utils.renderers` with `com.riseon.core.renderer@2.0.0`, change `RiseOn.Utils.Renderers` namespace and assembly references to `RiseOn.Core.Renderer`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Rename `SpriteRendererUtils` calls to `SpriteRendererUtility`; no compatibility aliases are provided.
-
-
-
 
 ## [1.1.3] - 2026-12-09
 

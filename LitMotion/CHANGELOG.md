@@ -4,14 +4,13 @@ Any significant changes to `com.riseon.core.litmotion` are noted here. Format ac
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-16
+
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
 
 ### Changed
 
 - Breaking migration: replace `com.riseon.utils.litmotion` with `com.riseon.core.litmotion@3.0.0`, change `RiseOn.Utils.LitMotion` namespace and assembly references to `RiseOn.Core.LitMotion`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. `EaseExt` remains the module entry point; no Boot SDK or compatibility alias is added.
-
-
-
 
 ### Fix
 
@@ -19,7 +18,7 @@ Any significant changes to `com.riseon.core.litmotion` are noted here. Format ac
 
 ### Dependency
 
-- Dev installs minimum Utility `6.1.0` when using LitMotion module.
+- Install `com.riseon.core@7.0.0` when using this module.
 
 ## [2.0.2] - 2026-12-09
 

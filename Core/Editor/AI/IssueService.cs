@@ -16,18 +16,33 @@ namespace RiseOn.Core.Editor {
         static bool applying;
         public static void RequireMutation() { if (!applying) throw new InvalidOperationException("Settings writes must run through IssueService.Apply."); }
         public static IssueSnapshot Collect(BuildTarget target = BuildTarget.NoTarget, string pack = null, string scope = "all", bool includeInfo = false) {
+            return CollectProviders(ProviderRegistry.Providers, target, pack, scope, includeInfo);
+        }
+        internal static IssueSnapshot CollectProviders(IEnumerable<IIssueProvider> providers, BuildTarget target,
+            string pack, string scope, bool includeInfo) {
             scope = (scope ?? "all").Trim().ToLowerInvariant();
             if (scope is not ("all" or "settings" or "build")) throw new ArgumentException("scope must be settings, build or all.");
             var result = new IssueSnapshot(); var context = new IssueCollectContext(target, pack, scope, includeInfo);
-            foreach (var provider in ProviderRegistry.Providers) {
+            foreach (var provider in providers) {
                 if (!string.IsNullOrEmpty(pack) && !string.Equals(pack, provider.Id, StringComparison.OrdinalIgnoreCase)) continue;
                 result.providers.Add(new ProviderSnapshot(provider.Id, provider.DisplayName));
+                int start = result.issues.Count;
                 try {
                     foreach (var issue in provider.Collect(context) ?? Array.Empty<IssueDescriptor>()) {
                         if (issue == null || !includeInfo && issue.severity == IssueSeverity.Info || target != BuildTarget.NoTarget && !issue.Concerns(target) || scope != "all" && !string.Equals(issue.scope, scope, StringComparison.OrdinalIgnoreCase)) continue;
                         result.issues.Add(issue);
                     }
-                } catch (Exception error) { result.complete = false; result.providerErrors.Add(provider.Id + ": " + error.GetType().Name + ": " + error.Message); }
+                } catch (Exception) {
+                    // Lazy providers can fail after yielding a fix. Never publish that partial set or private exception text.
+                    result.issues.RemoveRange(start, result.issues.Count - start);
+                    result.complete = false;
+                    result.unavailableProviders.Add(provider.Id);
+                    result.providerErrors.Add(provider.Id + ": Validation could not complete. Inspect the pack settings locally.");
+                }
+            }
+            if (!string.IsNullOrEmpty(pack) && result.providers.Count == 0) {
+                result.complete = false;
+                result.unavailableProviders.Add(pack);
             }
             result.issues = result.issues.OrderBy(issue => issue.id, StringComparer.Ordinal).ToList(); return result;
         }

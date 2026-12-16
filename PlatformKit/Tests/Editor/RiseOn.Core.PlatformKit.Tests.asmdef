@@ -2,7 +2,8 @@
   "name": "RiseOn.Core.PlatformKit.Tests",
   "references": [
     "GUID:38881d0a88c34a8aac22d88b1d6bf2ee",
-    "GUID:a32d6070e2c743e8ba7328b1683e7cab"
+    "GUID:a32d6070e2c743e8ba7328b1683e7cab",
+    "RiseOn.Core.Editor"
   ],
   "includePlatforms": [
     "Editor"

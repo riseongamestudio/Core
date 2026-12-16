@@ -20,6 +20,13 @@ namespace RiseOn.Core.Tests {
             Assert.That(new UnityCliInstallAction().Descriptor.id, Is.EqualTo("core.unity.install"));
             Assert.That(PackAdapterActions.ChangeId, Is.EqualTo("core.pack.change"));
             Assert.That(AiInstallAction.GuideContent, Does.Contain("--pack core").And.Contain("core.pack.result"));
+            Assert.That(AiInstallAction.GuideContent, Does.Not.Contain("](CoreMigration.md)"));
+            var priorGuide = AiInstallAction.Managed(AiInstallAction.GuideContent.Replace(
+                "When upgrading from the previous provider, use the `core` prefix for pack filters, action IDs and issue IDs. Finish pending operations first, discard old previews and rediscover actions. Check `complete` and `unavailableProviders` before relying on an empty issue list.",
+                "See [Core AI migration](CoreMigration.md) for the breaking ID mapping."));
+            var currentGuide = AiInstallAction.Managed(AiInstallAction.GuideContent);
+            Assert.That(AiInstallAction.CanReplace(priorGuide, currentGuide), Is.True);
+            Assert.That(AiInstallAction.CanReplace(priorGuide + "User edit", currentGuide), Is.False);
             var previous = AiInstallAction.GuideContent.Replace("core.pack.result", "utils" + ".pack.result")
                 .Replace("provider ID is `core`", "provider ID remains `" + "utils" + "`");
             var start = previous.IndexOf("Discover `unity command riseon actions --pack core`", StringComparison.Ordinal);

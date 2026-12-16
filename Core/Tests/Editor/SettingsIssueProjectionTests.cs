@@ -22,6 +22,31 @@ namespace RiseOn.Core.Tests {
             Assert.AreEqual(BuildTarget.NoTarget, issue.Target); Assert.IsTrue(issue.IsInfo); Assert.AreEqual("UI only", issue.Message);
             Assert.AreEqual("iOS", descriptor.target); Assert.AreEqual("settings", descriptor.scope); Assert.AreEqual(IssueSeverity.Info, descriptor.severity);
         }
+        [Test] public void PrivateSubjectsAreScopedToOneCollectionAndNeverContainValuesOrDigests() {
+            SettingsIssue Make(string text) => new SettingsIssue(BuildTarget.Android, true, text, "Private fix",
+                () => Assert.Fail("Fix must not run")).WithPrivateIdentity("private", "Review settings.");
+            var a = Make("game.one"); var b = Make("game.two");
+            var first = SettingsIssueProjection.DescribeAll("p", new[] { a, b, Make("game.one"), a });
+            var second = SettingsIssueProjection.DescribeAll("p", new[] { b });
+            Assert.AreEqual(2, first.Length);
+            Assert.AreEqual("p/private/diagnostic-0/Android", first[0].id);
+            Assert.AreEqual("diagnostic-1", first[1].subject);
+            Assert.AreEqual(first[0].id, second[0].id);
+            Assert.AreEqual("game.one", a.Message);
+            Assert.That(first[0].fixes, Is.Empty);
+            Assert.That(first[0].edit, Is.Null);
+            Assert.Throws<InvalidOperationException>(() => SettingsIssueProjection.Describe("p", a));
+        }
+        [Test] public void PrivatePolicyConflictsFailAndInfoTargetsRemainScoped() {
+            var a = new SettingsIssue(BuildTarget.Android, true, "same").WithPrivateIdentity("rule", "Review.");
+            var b = new SettingsIssue(BuildTarget.Android, false, "same").WithPrivateIdentity("rule", "Review.");
+            Assert.Throws<InvalidOperationException>(() => SettingsIssueProjection.DescribeAll("p", new[] { a, b }));
+            var info = SettingsIssue.Info("same").WithPrivateIdentity("rule", "Review.", BuildTarget.iOS);
+            var stable = SettingsIssue.Info("public").WithIdentity("rule", "diagnostic", "Review.");
+            var set = SettingsIssueProjection.DescribeAll("p", new[] { info, stable });
+            Assert.AreEqual("settings", set[0].scope); Assert.AreEqual("iOS", set[0].target);
+            Assert.AreEqual("diagnostic", set[1].subject);
+        }
         [Test] public void UntaggedIssueFailsVisibly() { Assert.Throws<InvalidOperationException>(() => SettingsIssueProjection.Describe("example", SettingsIssue.Info("private"))); }
         [Test] public void ExplicitSafeTextIsMandatory() { Assert.Throws<ArgumentException>(() => SettingsIssue.Info("secret").WithIdentity("rule", "subject", null)); }
         [Test] public void BlockingOrTargetedUiIssuesCannotBeRetargetedByMetadata() {
@@ -33,9 +58,9 @@ namespace RiseOn.Core.Tests {
             Assert.Throws<InvalidOperationException>(() => issue.WithIdentity("two", "subject", "different"));
             Assert.AreEqual("one", issue.Identity.Rule);
         }
-        [Test] public void PrivateIdentifiersUseFullDeterministicHash() {
-            var hash = SettingsIssueIdentity.HashSubject("private platform ID"); Assert.AreEqual(64, hash.Length);
-            Assert.AreEqual(hash, SettingsIssueIdentity.HashSubject("private platform ID")); Assert.AreNotEqual(hash, SettingsIssueIdentity.HashSubject("other"));
+        [Test] public void PublicIdentifiersUseFullDeterministicHash() {
+            var hash = SettingsIssueIdentity.HashSubject("public platform ID"); Assert.AreEqual(64, hash.Length);
+            Assert.AreEqual(hash, SettingsIssueIdentity.HashSubject("public platform ID")); Assert.AreNotEqual(hash, SettingsIssueIdentity.HashSubject("other"));
             Assert.IsFalse(hash.Contains("private"));
         }
         [Test] public void IdentityIgnoresUiTextAndExplicitSafeMessageChanges() {

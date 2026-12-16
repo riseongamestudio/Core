@@ -18,7 +18,7 @@ namespace RiseOn.Core.Editor {
             if (string.IsNullOrWhiteSpace(safeMessage)) throw new ArgumentException("Explicit safe diagnostic text is required.", nameof(safeMessage));
             Rule = rule; Subject = subject; SafeMessage = safeMessage; DescriptorTarget = descriptorTarget;
         }
-        /// <summary>Opaque stable subject for private names or platform identifiers; never export the raw value.</summary>
+        /// <summary>Stable digest for public identifiers. For private values use SettingsIssue.WithPrivateIdentity.</summary>
         public static string HashSubject(string value) {
             using var hash = SHA256.Create();
             return BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(value ?? ""))).Replace("-", "").ToLowerInvariant();
@@ -27,16 +27,34 @@ namespace RiseOn.Core.Editor {
 
     /// <summary>Read-only, callback-free projection shared by opt-in pack validators.</summary>
     public static class SettingsIssueProjection {
-        public static IssueDescriptor Describe(string provider, SettingsIssue issue) {
+        /// <summary>Materialize one snapshot. Private text is compared only within this call and is never exported or hashed.</summary>
+        public static IssueDescriptor[] DescribeAll(string provider, IEnumerable<SettingsIssue> issues) {
+            var subjects = new Dictionary<(string Rule, BuildTarget Target, string Message), string>();
+            return Merge(issues.Select(issue => {
+                if (issue == null || !issue.PrivateSubject) return Describe(provider, issue);
+                var key = (issue.Identity.Rule, issue.Identity.DescriptorTarget ?? issue.Target, issue.Message);
+                if (!subjects.TryGetValue(key, out var subject)) {
+                    subject = "diagnostic-" + subjects.Count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    subjects.Add(key, subject);
+                }
+                return Describe(provider, issue, subject);
+            }));
+        }
+
+        public static IssueDescriptor Describe(string provider, SettingsIssue issue) => Describe(provider, issue, null);
+
+        static IssueDescriptor Describe(string provider, SettingsIssue issue, string privateSubject) {
             if (string.IsNullOrWhiteSpace(provider)) throw new ArgumentException("A provider identity is required.", nameof(provider));
             if (issue == null) throw new ArgumentNullException(nameof(issue));
             var identity = issue.Identity ?? throw new InvalidOperationException("Settings diagnostic has not opted in to descriptor projection.");
+            if (issue.PrivateSubject && privateSubject == null) throw new InvalidOperationException("Private diagnostics require a collection. Use DescribeAll.");
+            var subject = privateSubject ?? identity.Subject;
             var platform = identity.DescriptorTarget ?? issue.Target;
             var target = platform == BuildTarget.NoTarget ? "all" : platform.ToString();
-            var descriptor = new IssueDescriptor(provider + "/" + identity.Rule + "/" + Uri.EscapeDataString(identity.Subject) + "/" + target,
+            var descriptor = new IssueDescriptor(provider + "/" + identity.Rule + "/" + Uri.EscapeDataString(subject) + "/" + target,
                 provider + "." + identity.Rule,
                 issue.Blocking ? IssueSeverity.Error : issue.IsInfo ? IssueSeverity.Info : IssueSeverity.Warning,
-                issue.Blocking, target, identity.SafeMessage, identity.Subject);
+                issue.Blocking, target, identity.SafeMessage, subject);
             // A platform-specific informational setup note remains visible in a
             // settings-only query; target specificity does not turn it into a build error.
             if (issue.IsInfo) descriptor.scope = "settings";
