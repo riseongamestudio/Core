@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "riseongamestudio/Core",
+  "description": "Shared Unity utilities, editor tools, motion adapters, networking, pause control, platform helpers, rendering and UI packages for RiseOn.",
   "packages": [
     {
       "name": "com.riseon.core",
