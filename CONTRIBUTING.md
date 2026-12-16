@@ -12,3 +12,7 @@ python tools/riseon.py check --all --ref HEAD --repository riseongamestudio/Core
 Record behavior and migration changes under `[Unreleased]`. Check links, dependencies and C# source bytes: UTF-8 BOM, CRLF and no final newline. Preserve existing asset GUIDs. Reviewers inspect actual no-Odin and with-Odin Editor, Android and iOS results from the [sandbox](https://github.com/riseongamestudio/upm/blob/aaf247b2f062e299945a67000425bd593d700074/docs/sandbox.md). UI and native changes require the relevant rendered images, interaction or build/device proof. Static lint does not replace those checks.
 
 Follow the [release process](https://github.com/riseongamestudio/upm/blob/aaf247b2f062e299945a67000425bd593d700074/docs/standards/release.md): commit the source, verify dependency closure and perform a dry-run before authorized remote operations. Lint reads the repository without publication secrets. The release archive excludes launcher, workflows and tooling configuration through export-ignore; source reconciliation must preserve these files even though they are absent from that archive.
+
+Before accepting AI identity changes, run the read-only offline gate:
+`python -B tools/check_ai_names.py --project <project> --core-source .`.
+Exit 2 withholds full closure when a resolved owner source is unavailable.

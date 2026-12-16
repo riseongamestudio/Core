@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Break AI command identities over to the Core prefix; migrate Core, Data and Data.Cloud consumers together. See [Core AI migration](Docs/AI/CoreMigration.md).
+
 - Classify untargeted setup diagnostics consistently in settings and build filters. Match the all-platform target regardless of case.
 
 - Edit names directly in section headers. Preserve the drag and remove hit areas and release search focus before replacing a picker. Provide space for choices opened from icon buttons.

@@ -10,9 +10,9 @@ using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
 namespace RiseOn.Core.Editor {
     [InitializeOnLoad] static class PackAdapterActions {
-        internal const string ChangeId = "utils.pack.change";
+        internal const string ChangeId = "core.pack.change";
         static PackAdapterActions() {
-            ProviderRegistry.Register<EmptyActionInput>(new ActionDescriptor { id = "utils.pack.result", description = "Read the durable terminal package result after a reload", kind = ActionKind.Edit }, _ => null, _ => PackageJobs.LastResult());
+            ProviderRegistry.Register<EmptyActionInput>(new ActionDescriptor { id = "core.pack.result", description = "Read the durable terminal package result after a reload", kind = ActionKind.Edit }, _ => null, _ => PackageJobs.LastResult());
             ProviderRegistry.Register<PackageChangeInput>(new PackageChangeAction(ChangeId, "Change RiseOn adapter packages", name => name.StartsWith("com.riseon.", StringComparison.Ordinal), prepareBuiltIns: true));
         }
     }

@@ -10,7 +10,7 @@ using UnityEngine.TestTools;
 
 namespace RiseOn.Core.Tests {
     public sealed class PackageChangeTests {
-        const string Id = "utils.pack.change";
+        const string Id = "core.pack.change";
         [TestCase("{}")]
         [TestCase("{\"add\":[\"com.riseon.foo@1.0.0\",\"com.riseon.foo@2.0.0\"]}")]
         [TestCase("{\"add\":[\"com.riseon.foo\"],\"remove\":[\"com.riseon.foo\"]}")]

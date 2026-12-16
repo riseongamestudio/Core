@@ -108,12 +108,12 @@ namespace RiseOn.Core.Editor {
     }
 
     sealed class CoreProvider : IIssueProvider {
-        public string Id => "utils";
+        public string Id => "core";
         public string DisplayName => "RiseOn Core";
 
         public IEnumerable<IssueDescriptor> Collect(IssueCollectContext context) {
             if (CoreActions.UnityCliIssue is { } cliIssue) yield return cliIssue;
-            if (!CoreActions.HasAiGuide()) yield return new IssueDescriptor("utils/ai-guide/missing/all", "ai-guide.missing", IssueSeverity.Info, false, "all", "The RiseOn AI guide is missing or out of date in this project.", fixes: new[] { new IssueFix("utils.ai.install", IssueFixKind.Mutation) });
+            if (!CoreActions.HasAiGuide()) yield return new IssueDescriptor("core/ai-guide/missing/all", "ai-guide.missing", IssueSeverity.Info, false, "all", "The RiseOn AI guide is missing or out of date in this project.", fixes: new[] { new IssueFix("core.ai.install", IssueFixKind.Mutation) });
         }
     }
 

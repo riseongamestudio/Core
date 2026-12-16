@@ -14,6 +14,21 @@ using UnityEngine.TestTools;
 
 namespace RiseOn.Core.Tests {
     public sealed class AiRootTests {
+        [Test] public void CoreAiIdentityAndGuideMigrationAreCoherent() {
+            Assert.That(new CoreProvider().Id, Is.EqualTo("core"));
+            Assert.That(new AiInstallAction().Descriptor.id, Is.EqualTo("core.ai.install"));
+            Assert.That(new UnityCliInstallAction().Descriptor.id, Is.EqualTo("core.unity.install"));
+            Assert.That(PackAdapterActions.ChangeId, Is.EqualTo("core.pack.change"));
+            Assert.That(AiInstallAction.GuideContent, Does.Contain("--pack core").And.Contain("core.pack.result"));
+            var previous = AiInstallAction.GuideContent.Replace("core.pack.result", "utils" + ".pack.result")
+                .Replace("provider ID is `core`", "provider ID remains `" + "utils" + "`");
+            var start = previous.IndexOf("Discover `unity command riseon actions --pack core`", StringComparison.Ordinal);
+            var end = previous.IndexOf("Use the action schemas; never guess property paths.", start, StringComparison.Ordinal);
+            previous = previous.Remove(start, end - start);
+            var managed = "<!-- RISEON-AI-MANAGED " + CoreActions.HashText(previous) + " -->\n" + previous;
+            Assert.That(AiInstallAction.CanReplace(managed, AiInstallAction.Managed(AiInstallAction.GuideContent)), Is.True);
+            Assert.That(AiInstallAction.CanReplace(managed + "User edit", AiInstallAction.Managed(AiInstallAction.GuideContent)), Is.False);
+        }
         [TestCase(RuntimePlatform.WindowsEditor, "powershell.exe", "irm https://unity.com/install.ps1 | iex")]
         [TestCase(RuntimePlatform.OSXEditor, "/bin/bash", "curl -fsSL https://unity.com/install.sh | bash")]
         [TestCase(RuntimePlatform.LinuxEditor, "/bin/bash", "curl -fsSL https://unity.com/install.sh | bash")]
@@ -355,7 +370,7 @@ namespace RiseOn.Core.Tests {
             File.WriteAllText(Path.Combine(local, "package.json"), "{\"name\":\"com.riseon.test.adapter\",\"version\":\"1.0.0\"}");
             try {
                 PackageJobs.WriteDurable = (_, _) => throw new IOException("injected package persistence failure");
-                var plan = IssueService.Preview("utils.pack.change", ActionInput.Serialize(new PackageChangeInput { add = new[] { "file:" + local } }));
+                var plan = IssueService.Preview("core.pack.change", ActionInput.Serialize(new PackageChangeInput { add = new[] { "file:" + local } }));
                 LogAssert.Expect(LogType.Error, new Regex("did not start: durable job could not be saved"));
                 var pending = IssueService.ApplyPlanAsync(plan, plan.revision);
                 while (!pending.IsCompleted) yield return null;
