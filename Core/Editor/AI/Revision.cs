@@ -23,20 +23,14 @@ namespace RiseOn.Core.Editor {
         }
 
         static readonly ImportedDependencySnapshot imported = new();
-        static string DependencyStamp(string root) => root + "\n" + EditorUserBuildSettings.activeBuildTarget + "\n"
-            + AssetDatabase.GlobalArtifactDependencyVersion + "\n" + AssetDatabase.GlobalArtifactProcessedVersion;
-        static string ImportedDependencies(string root) {
-            for (int attempt = 0; attempt < 3; attempt++) {
-                var before = DependencyStamp(root);
-                var paths = AssetDatabase.GetAllAssetPaths().Where(path => path.StartsWith("Assets/", StringComparison.Ordinal) || path.StartsWith("Packages/", StringComparison.Ordinal))
-                    .OrderBy(path => path, StringComparer.Ordinal).ToArray();
-                var value = imported.Get(before, paths, path => path + ":" + AssetDatabase.GetAssetDependencyHash(path));
-                if (before == DependencyStamp(root)) return value;
-                // Never publish a revision assembled across two import generations.
-                imported.Clear();
-            }
-            throw new InvalidOperationException("Imported dependencies changed while collecting the revision; retry after import completes.");
-        }
+        static string DependencyScope(string root) => root + "\n" + EditorUserBuildSettings.activeBuildTarget;
+        static string ImportedDependencies(string root) => imported.Get(
+            () => DependencyScope(root),
+            () => AssetDatabase.GlobalArtifactDependencyVersion.ToString(),
+            () => AssetDatabase.GlobalArtifactProcessedVersion.ToString(),
+            () => AssetDatabase.GetAllAssetPaths().Where(path => path.StartsWith("Assets/", StringComparison.Ordinal) || path.StartsWith("Packages/", StringComparison.Ordinal))
+                .OrderBy(path => path, StringComparer.Ordinal).ToArray(),
+            path => path + ":" + AssetDatabase.GetAssetDependencyHash(path));
 
         public static string Files(string root, string[] directories, string[] extra = null) {
             var paths = directories.Select(name => Path.Combine(root, name)).Where(Directory.Exists).SelectMany(dir => Directory.EnumerateFiles(dir, "*", SearchOption.AllDirectories))

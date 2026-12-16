@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Collect imported dependency revisions within a stable dependency generation. Tolerate unrelated artifact processing only after two matching complete snapshots; invalidate stale caches and bound failed collection attempts.
+
 - Break AI command identities over to the Core prefix; migrate Core, Data and Data.Cloud consumers together. See [Core AI migration](Docs/AI/CoreMigration.md).
 
 - Classify untargeted setup diagnostics consistently in settings and build filters. Match the all-platform target regardless of case.
