@@ -5,7 +5,7 @@
     "RiseOn.Core.UI",
     "RiseOn.Core",
     "RiseOn.Core.UI.Tests.Shared",
-    "Unity.ugui"
+    "UnityEngine.UI"
   ],
   "includePlatforms": [],
   "defineConstraints": [

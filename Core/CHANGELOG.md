@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Edit names directly in section headers. Preserve the drag and remove hit areas and release search focus before replacing a picker. Provide space for choices opened from icon buttons.
+
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
 
 ## [7.0.0] - 2026-12-16

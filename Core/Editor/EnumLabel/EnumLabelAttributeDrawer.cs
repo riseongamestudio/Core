@@ -97,7 +97,11 @@ namespace RiseOn.Core.Editor {
             static string GetContextKey(EnumLabelAttributeDrawer context, Object target) {
                 var globalObjectId = GlobalObjectId.GetGlobalObjectIdSlow(target);
                 var targetKey = globalObjectId.targetObjectId is 0
+#if UNITY_6000_7_OR_NEWER
                     ? target.GetEntityId().ToString()
+#else
+                    ? target.GetInstanceID().ToString()
+#endif
                     : globalObjectId.ToString();
 
                 return $"{ContextKeyPrefix}|{targetKey}|{context.Property.UnityPropertyPath}";

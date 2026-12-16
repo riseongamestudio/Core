@@ -4,6 +4,8 @@ Any significant changes to `com.riseon.core.ui` are noted here. Format according
 
 ## [Unreleased]
 
+- Resolve the renamed Core UI test assemblies in both Edit Mode and Play Mode.
+
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
 
 ### Added

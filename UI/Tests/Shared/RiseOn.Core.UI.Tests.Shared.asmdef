@@ -3,7 +3,7 @@
   "rootNamespace": "RiseOn.Core.UI.Tests.Shared",
   "references": [
     "RiseOn.Core.UI",
-    "Unity.ugui"
+    "UnityEngine.UI"
   ],
   "includePlatforms": [],
   "defineConstraints": [

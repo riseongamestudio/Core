@@ -239,6 +239,14 @@ Dev sets separate control on line using `RowContent`, `RowButton` and `RowHandle
 
 The height requested from the layout is always an integer number, like Unity's control: Unity's layout is set every element is in integer point, so odd height makes the distance between items at 1, sometimes 2, sometimes 3 points. Aligning to pixels is only done when drawing (`PixelUtility`).
 
+#### Editable item titles
+
+When the name, key or symbol belongs to the item, the input itself is the title. Place it immediately after the fold arrow. Keep it editable while collapsed. Do not repeat the title as a Name or Key field in the body. Keep titles derived from another owner read-only. An independent display name or locale code has its own meaning and stays separate.
+
+Use `Section.Foldout(property, ..., titleField: ...)` for an Odin property. For a manually drawn item, use `Section.NamedFoldout` with a persistent identity that survives renaming and reordering. Pass a committed non-null edit through the owner's normal validation, Undo and save path. Use `suffix` for read-only context, such as a language tag. Use `showArrow: false` for an item with no details. Keep the parent list's add and drop controls available even when empty.
+
+Within `SectionRows`, set `marksFirstRow: true` so the drag handle and remove button keep their space. Use `Section.EditableTitle` only when the row already manages its own layout and fold state. Test editing while collapsed, Return, focus loss, Undo, reordering and narrow layouts.
+
 ### SectionRows
 
 Lines of a list in section `padded: false`, for code-drawn list (list field, use `[SectionList]`, it is drawn with `SectionRows`). Alternating stripes like the list of Odin, does not light up under mouse; Items within a line keep their own background, the line's stripe leaves it alone. `Shaded = false` removes stripes, for lines where each line is a separate item. `isSelected` fills the selected line with Unity's selected line color; `select` accepts the click and controls it in the line is not received, with modifier keys (Ctrl, Cmd, Shift), allowing the caller to keep multiple line selections. Empty list showing a suggested sentence. The replaceable line has a handle at the left end, the erasable line has × at the right end; two squares are equal, symmetrical across the middle of the bar, across the first line of the element. Pull the handle and the element follows mouse, other elements slide to open where it will fall. The list has `takes` and `drop` open such a place for objects to drag in from outside, unless the cursor is over the content of an element: that place is for the field in the element.

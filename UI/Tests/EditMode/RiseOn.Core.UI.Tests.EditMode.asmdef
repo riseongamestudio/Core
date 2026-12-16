@@ -4,7 +4,7 @@
   "references": [
     "RiseOn.Core.UI",
     "RiseOn.Core.UI.Tests.Shared",
-    "Unity.ugui",
+    "UnityEngine.UI",
     "RiseOn.Core"
   ],
   "includePlatforms": [
