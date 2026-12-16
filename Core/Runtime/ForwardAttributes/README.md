@@ -1,6 +1,6 @@
 # ForwardAttributesTo
 
-[← RiseOn.Utility](../../README.md)
+[← RiseOn.Core](../../README.md)
 
 Let Odin's attribute placed on a wrapper field have an effect on the field below. in wrapper. Useful with types that wrap a value to serialize, like `Ref<T>` below.
 

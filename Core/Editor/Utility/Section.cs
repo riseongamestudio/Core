@@ -8,7 +8,7 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// A section of a settings page, drawn as Odin draws its groups: a rounded box in Odin's colors under a header bar.<br/>
     /// The bar's tooltip carries the explanation, and its right end holds buttons from <see cref="Button"/>.<br/>

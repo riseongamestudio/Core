@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Runtime.ExceptionServices;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 
-namespace RiseOn.Utility.TestSupport {
+namespace RiseOn.Core.TestSupport {
     public static class ActionTestUtility {
         public static void Run(Action write) {
             var id = "test.fixture." + Guid.NewGuid().ToString("N"); Exception failure = null;

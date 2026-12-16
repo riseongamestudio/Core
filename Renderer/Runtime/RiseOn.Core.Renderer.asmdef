@@ -1,0 +1,19 @@
+{
+  "name": "RiseOn.Core.Renderer",
+  "rootNamespace": "RiseOn.Core.Renderer",
+  "references": [
+    "GUID:d8e884fd3d4bf744aac955a71f88aa4a",
+    "GUID:ec431d2fea78684439205555aab22c1c"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

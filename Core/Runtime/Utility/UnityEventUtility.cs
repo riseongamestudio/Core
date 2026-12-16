@@ -2,7 +2,7 @@
 using UnityEngine.Events;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     /// <summary>
     /// Persistent listener edits (the ones saved with the asset), wrapped in Undo and dirty marking.<br/>
     /// <c>holder</c> is the object that owns <c>unityEvent</c>, the one to record and mark dirty.

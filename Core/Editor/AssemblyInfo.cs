@@ -1,3 +1,3 @@
 ﻿using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("RiseOn.Utility.Tests")]
+[assembly: InternalsVisibleTo("RiseOn.Core.Tests")]

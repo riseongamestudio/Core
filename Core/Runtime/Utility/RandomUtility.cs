@@ -2,7 +2,7 @@
 using System.Linq;
 using UnityEngine;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     public static class RandomUtility {
         public static float RandomInside(this Vector2 range) {
             if (range.x > range.y) range.SwapXY();

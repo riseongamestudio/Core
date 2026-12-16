@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
-namespace RiseOn.Utility.UI.Tests.PlayMode {
+namespace RiseOn.Core.UI.Tests.PlayMode {
     public class SafeAreaPlayTests {
         [UnityTest]
         public IEnumerator DisabledEdgesFollowSlidingParentOnFrames() {

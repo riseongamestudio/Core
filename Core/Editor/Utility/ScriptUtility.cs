@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// The script file of a C# type, shown as the Inspector shows a component's script.
     /// </summary>

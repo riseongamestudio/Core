@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections;
 using NUnit.Framework;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.Utilities.Editor;
@@ -11,7 +11,7 @@ using UnityEngine;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class InspectorLayoutScopeTests {
         private static readonly (float width, string exit)[] cases = {
             (0, "return"), (0, "exception"), (0, "ExitGUI"),

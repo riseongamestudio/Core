@@ -1,7 +1,7 @@
 ﻿using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// The Inspector of a settings asset that edits on its Project Settings page only, as Input System's settings asset does, so one place holds its edits: a button that opens the page.
     /// </summary>

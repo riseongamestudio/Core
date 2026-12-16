@@ -10,7 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace RiseOn.Utility.Network {
+namespace RiseOn.Core.Network {
     /// <summary>
     /// Current time from the network, independent of the device clock.<br/>
     /// Asks NTP servers first, then falls back to the Date header of a few HTTPS endpoints, and retries until the time budget runs out.<br/>

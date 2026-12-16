@@ -1,0 +1,16 @@
+{
+  "name": "RiseOn.Core.LitMotion.Requirements",
+  "rootNamespace": "RiseOn.Core.LitMotion.Requirements",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

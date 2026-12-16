@@ -4,22 +4,25 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
+using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     [Serializable] public sealed class PackageChangeInput {
         public string[] add;
         public string[] remove;
     }
 
     /// <summary>One atomic UPM request, with an identifier policy owned by the registering pack.</summary>
-    public sealed class PackageChangeAction : IAsyncUtilityAction {
+    public sealed class PackageChangeAction : IAsyncCoreAction, IAsyncPreviewCoreAction {
         static readonly Regex packageName = new(@"\A[a-z0-9]+(?:[.-][a-z0-9]+)+\z");
         static readonly Regex version = new(@"\A[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?\z");
         readonly Func<string, bool> permits;
+        readonly bool prepareBuiltIns;
         public ActionDescriptor Descriptor { get; }
 
-        public PackageChangeAction(string id, string description, Func<string, bool> permits) {
+        public PackageChangeAction(string id, string description, Func<string, bool> permits, bool prepareBuiltIns = false) {
             this.permits = permits ?? throw new ArgumentNullException(nameof(permits));
+            this.prepareBuiltIns = prepareBuiltIns;
             Descriptor = new ActionDescriptor { id = id, description = description, kind = ActionKind.Mutation, asynchronous = true, sideEffects = "Changes project packages in one durable Package Manager request" };
         }
 
@@ -52,9 +55,25 @@ namespace RiseOn.Utility.Editor {
         }
 
         public ActionPlan Preview(string json) {
-            Parse(json);
-            return new ActionPlan { actionId = Descriptor.id, inputJson = json ?? "{}", revision = Revision.Current() };
+            var input = Parse(json);
+            if (!prepareBuiltIns) return new ActionPlan { actionId = Descriptor.id, inputJson = json ?? "{}", revision = Revision.Current() };
+            var prepared = PackageInstallPreparation.Prepare(json ?? "{}", input, false);
+            // Local/registered metadata takes the synchronous path. No blocking UPM polling.
+            if (!prepared.IsCompleted) throw new ArgumentException("Use asynchronous package preview.");
+            return Plan(prepared.GetAwaiter().GetResult());
         }
+
+        public async Task<ActionPlan> PreviewAsync(string json) {
+            if (!prepareBuiltIns) return Preview(json);
+            var input = Parse(json);
+            return Plan(await PackageInstallPreparation.Prepare(json ?? "{}", input, true));
+        }
+
+        ActionPlan Plan(PreparedPackageChange prepared) => new() {
+            actionId = Descriptor.id, inputJson = prepared.requestedJson, preparationJson = JsonUtility.ToJson(prepared), revision = Revision.Current(),
+            warnings = prepared.automatic.Select(value => "This install also enables required built-in package " + value + ".").ToArray(),
+            requiresRecompile = true
+        };
 
         public ActionResult Apply(ActionPlan plan, string expectedRevision) {
             return new ActionResult { status = "unsupportedMode", errorCode = "unsupportedMode", message = "Package changes require asynchronous execution." };
@@ -62,9 +81,23 @@ namespace RiseOn.Utility.Editor {
 
         public async Task<ActionResult> ApplyAsync(ActionPlan plan, string expectedRevision) {
             if (plan == null || plan.revision != expectedRevision || plan.revision != Revision.Current()) return new ActionResult { status = "stalePlan", errorCode = "stalePlan" };
-            var input = Parse(plan.inputJson);
+            if (!prepareBuiltIns) {
+                var unchanged = Parse(plan.inputJson);
+                var original = new TaskCompletionSource<bool>();
+                PackageJobs.Change(Descriptor.description, unchanged.add, unchanged.remove, worked => original.TrySetResult(worked));
+                return await original.Task ? new ActionResult { status = "applied", changed = true }
+                    : new ActionResult { status = "partialFailure", errorCode = "packageJobFailed", message = "Package Manager did not reach the requested terminal state." };
+            }
+            var prepared = JsonUtility.FromJson<PreparedPackageChange>(plan.preparationJson);
+            if (prepared == null || prepared.requestedJson == null) throw new ArgumentException("Preview the package change again with current metadata.");
+            var input = Parse(prepared.requestedJson);
+            if (ActionInput.Serialize(Parse(plan.inputJson)) != ActionInput.Serialize(input))
+                throw new ArgumentException("Prepared dependency graph does not belong to the requested input.");
+            var current = await PackageInstallPreparation.Prepare(prepared.requestedJson, input, true);
+            if (JsonUtility.ToJson(current) != plan.preparationJson || plan.revision != Revision.Current())
+                return new ActionResult { status = "stalePlan", errorCode = "stalePlan", message = "Package dependency metadata, Editor modules or project state changed after preview." };
             var completion = new TaskCompletionSource<bool>();
-            PackageJobs.Change(Descriptor.description, input.add, input.remove, worked => completion.TrySetResult(worked));
+            PackageJobs.Change(Descriptor.description, prepared.add, prepared.remove, worked => completion.TrySetResult(worked));
             return await completion.Task
                 ? new ActionResult { status = "applied", changed = true }
                 : new ActionResult { status = "partialFailure", errorCode = "packageJobFailed", message = "Package Manager did not reach the requested terminal state." };

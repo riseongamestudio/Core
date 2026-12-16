@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     // Caches only Unity's imported dependency view. Never caches raw source bytes,
     // unsaved ScriptableObjects, action inputs, or registered runtime contexts.
     internal sealed class ImportedDependencySnapshot {

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace RiseOn.Utility.Pause {
+namespace RiseOn.Core.Pause {
     internal sealed class PauseState<T> where T : class {
         private readonly Action<T> pause;
         private readonly Action<T> resume;

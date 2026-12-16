@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Replaces the value of a <c>[SerializeReference]</c> field with a new instance of another type, keeping what the two types share.<br/>
     /// Every serialized field the new type has, with the name of a serialized field of the old value and a type that value fits, is carried over as it is: a held reference moves across rather than being rebuilt, so whatever the old value held stays.<br/>

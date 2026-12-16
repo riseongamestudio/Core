@@ -1,8 +1,8 @@
-# RiseOn.Utility.Network
+# RiseOn.Core.Network
 
 Network utility: get the current time from the network, regardless of the device's clock, and checks whether the device can access the real internet or not.
 
-Package `com.riseon.utility.network`, namespace `RiseOn.Utility.Network`. Apart from Odin, it uses only built-in Unity modules.
+Package `com.riseon.core.network`, namespace `RiseOn.Core.Network`. Apart from Odin, it uses only built-in Unity modules.
 
 ## Contents
 
@@ -22,7 +22,7 @@ Package `com.riseon.utility.network`, namespace `RiseOn.Utility.Network`. Apart 
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | The pack does not use Odin, but all RiseOn packs need it, for the same installation |
 | `com.unity.modules.unitywebrequest` 1.0.0 | Resolved automatically from `package.json`, available in Unity | Send request via browser on WebGL |
 
-Odin is not available on UPM so it must be installed in the project first. If Odin is missing, the project reports an error from `RiseOn.Utility.Network.Requirements`.
+Odin is not available on UPM so it must be installed in the project first. If Odin is missing, the project reports an error from `RiseOn.Core.Network.Requirements`.
 
 On WebGL, the browser does not have UDP (NTP) and only reads the domain response allows (CORS), so both functions go over HTTPS to read-enabled endpoints. Above WebGL must be called from the main thread.
 
@@ -43,7 +43,7 @@ Android needs `INTERNET` permission. The project already has an advertising SDK 
     }
   ],
   "dependencies": {
-    "com.riseon.utility.network": "4.0.0"
+    "com.riseon.core.network": "4.0.0"
   }
 }
 ```
@@ -52,10 +52,10 @@ Android needs `INTERNET` permission. The project already has an advertising SDK 
 **Git URL**: *Package Manager → + → Add package from git URL*:
 
 ```
-https://github.com/riseongamestudio/Utility.git?path=/Network
+https://github.com/riseongamestudio/Core.git?path=/Network
 ```
 
-**Local directory**: `"com.riseon.utility.network": "file:D:/path/to/Utility/Network"`.
+**Local directory**: `"com.riseon.core.network": "file:D:/path/to/Core/Network"`.
 
 ## Overview
 
@@ -66,7 +66,7 @@ Caller chooses to check connection when it needs to know if the request can go t
 ** Get the time from the network **, for places where players can adjust the computer time to cheat (daily gift, cooldown time, limited event):
 
 ```csharp
-using RiseOn.Utility.Network;
+using RiseOn.Core.Network;
 
 try {
     DateTime utcNow = await NetworkTime.NowAsync();

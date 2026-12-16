@@ -4,11 +4,13 @@ Installer and upgrader log, according to Keep a Changelog.
 
 ## [Unreleased]
 
+- Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
+
 ### Changed
 
 - Show the unique custom pause handler as a script field supporting ping and open; retain default and ambiguous-handler diagnostics.
 
-- Breaking migration: replace `com.riseon.utils.pause` with `com.riseon.utility.pause@2.0.0`, change `RiseOn.Utils.Pause` namespace and assembly references to `RiseOn.Utility.Pause`, and upgrade the Core dependency to `com.riseon.utility@7.0.0`. Regenerate pause-handler registration after updating handler references; no compatibility aliases are provided.
+- Breaking migration: replace `com.riseon.utils.pause` with `com.riseon.core.pause@2.0.0`, change `RiseOn.Utils.Pause` namespace and assembly references to `RiseOn.Core.Pause`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Regenerate pause-handler registration after updating handler references; no compatibility aliases are provided.
 
 
 ## [1.0.5] - 2026-12-11

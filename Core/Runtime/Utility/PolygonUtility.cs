@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     /// <summary>Operations on a closed polygon given as its vertices in order.</summary>
     public static class PolygonUtility {
         /// <summary>

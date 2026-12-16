@@ -1,8 +1,8 @@
-# RiseOn.Utility.UI
+# RiseOn.Core.UI
 
 Utility for UGUI: container safe area, keep aspect ratio in layout group, force layout Nested reconstructs properly, raycast blocking area and extension for `Image`.
 
-Package `com.riseon.utility.ui`, namespace `RiseOn.Utility.UI`. Built on [RiseOn.Utility](https://github.com/riseongamestudio/Utility/blob/main/Core/README.md).
+Package `com.riseon.core.ui`, namespace `RiseOn.Core.UI`. Built on [RiseOn.Core](https://github.com/riseongamestudio/Core/blob/main/Core/README.md).
 
 ## Global visibility policy
 
@@ -29,15 +29,15 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
 |---|---|---|
 | Unity 6000.3 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute Inspector of components |
-| [`com.riseon.utility`](https://github.com/riseongamestudio/Utility/blob/main/Core/README.md) 7.0.0 | Resolved automatically from `package.json` , from the RiseOn registry | Undo, extension and Inspector tool |
+| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 7.0.0 | Resolved automatically from `package.json` , from the RiseOn registry | Undo, extension and Inspector tool |
 | `com.unity.ugui` 2.0.0 | Resolved automatically from `package.json`  | UGUI |
 | [`com.cysharp.unitask`](https://github.com/Cysharp/UniTask) 2.5.11 | Resolved automatically from `package.json` , from OpenUPM | Waiting for frame in `AspectRatioFitterElement` |
 
-"Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. The project has installed UniTask using git URL can be used immediately, no additional `com.cysharp` scope is required. Install licensed Odin in the project first because it is not available through UPM. Without Odin, the project reports an error from `RiseOn.Utility.UI.Requirements`.
+"Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. The project has installed UniTask using git URL can be used immediately, no additional `com.cysharp` scope is required. Install licensed Odin in the project first because it is not available through UPM. Without Odin, the project reports an error from `RiseOn.Core.UI.Requirements`.
 
 ## Installation
 
-**Registry RiseOn** (recommended): add RiseOn registry with scope `com.riseon`, and OpenUPM registry with scope `com.cysharp` into `Packages/manifest.json`, then add package. `com.riseon.utility` and UniTask are resolved automatically:
+**Registry RiseOn** (recommended): add RiseOn registry with scope `com.riseon`, and OpenUPM registry with scope `com.cysharp` into `Packages/manifest.json`, then add package. `com.riseon.core` and UniTask are resolved automatically:
 
 <!-- riseon:self-install -->
 ```json
@@ -55,19 +55,19 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
     }
   ],
   "dependencies": {
-    "com.riseon.utility.ui": "3.0.0"
+    "com.riseon.core.ui": "3.0.0"
   }
 }
 ```
 <!-- /riseon:self-install -->
 
-**Git URL**: dependencies are still taken by version from the registry, so the manifest needs OpenUPM like for example above example; `com.riseon.utility` is resolved from the RiseOn registry, or installed using git URL first. Okay *Package Manager → + → Add package from git URL*:
+**Git URL**: dependencies are still taken by version from the registry, so the manifest needs OpenUPM like for example above example; `com.riseon.core` is resolved from the RiseOn registry, or installed using git URL first. Okay *Package Manager → + → Add package from git URL*:
 
 ```
-https://github.com/riseongamestudio/Utility.git?path=/UI
+https://github.com/riseongamestudio/Core.git?path=/UI
 ```
 
-**Local directory**: `"com.riseon.utility.ui": "file:D:/path/to/Utility/UI"`.
+**Local directory**: `"com.riseon.core.ui": "file:D:/path/to/Core/UI"`.
 
 ## Overview
 
@@ -75,7 +75,7 @@ Dev uses UI components for nested layouts, imageless raycast blocks, and RectTra
 
 ## Quick start
 
-**Content to avoid rabbit ears**: attach `RiseOn.Utility.UI.SafeArea` to towed container stretch the parent, select Reference Orientation and turn on edges in Edges. Keep the background and dark layer in sibling overflows the screen. For example, the Widget bar only turns on Top for content; background still covers the notch area. The parent SafeArea consumes each edge so that the child does not apply it twice; CanvasScaler can be used in all three modes. [Configuration and limits](Runtime/SafeArea/README.md).
+**Content to avoid rabbit ears**: attach `RiseOn.Core.UI.SafeArea` to towed container stretch the parent, select Reference Orientation and turn on edges in Edges. Keep the background and dark layer in sibling overflows the screen. For example, the Widget bar only turns on Top for content; background still covers the notch area. The parent SafeArea consumes each edge so that the child does not apply it twice; CanvasScaler can be used in all three modes. [Configuration and limits](Runtime/SafeArea/README.md).
 
 **Keep aspect ratio in layout group**: add `AspectRatioFitterElement` child element, set *Aspect Ratio*, enable *Control Child Size* for controlled axis in the parent layout group. Other `AspectRatioFitter` available, it does not compete with layout group.
 
@@ -86,14 +86,14 @@ Dev uses UI components for nested layouts, imageless raycast blocks, and RectTra
 **Alpha conversion of Image**:
 
 ```csharp
-using RiseOn.Utility.UI;
+using RiseOn.Core.UI;
 
 icon.SetColorA(0.5f);
 ```
 
 ## Icon vector
 
-Dev writes uGUI and attaches `RiseOn.Utility.UI.IconGraphic` to RectTransform, selects `Shape` and set `color` for sharpness. Dev set `DiskColor` to add circular disk background; transparent color only draws strokes. The icon stays circular when the RectTransform width/height is different.
+Dev writes uGUI and attaches `RiseOn.Core.UI.IconGraphic` to RectTransform, selects `Shape` and set `color` for sharpness. Dev set `DiskColor` to add circular disk background; transparent color only draws strokes. The icon stays circular when the RectTransform width/height is different.
 
 ```csharp
 var icon = gameObject.AddComponent<IconGraphic>();
@@ -103,9 +103,9 @@ icon.DiskColor = Color.red;
 icon.raycastTarget = false;
 ```
 
-Dev uses `using RiseOn.Utility; using RiseOn.Utility.UI;` for the above example. Dev sets the icon in Button when interaction is needed; pack does not create an EventSystem. Dev has available Mask or RectMask2D continues to use them. Icon self-leveling material/shader; each component has separate material to change background image/color independently, so devs should consider the number of icons when optimizes batching Canvas. Shaders are packaged in Resources to be included in the build.
+Dev uses `using RiseOn.Core; using RiseOn.Core.UI;` for the above example. Dev sets the icon in Button when interaction is needed; pack does not create an EventSystem. Dev has available Mask or RectMask2D continues to use them. Icon self-leveling material/shader; each component has separate material to change background image/color independently, so devs should consider the number of icons when optimizes batching Canvas. Shaders are packaged in Resources to be included in the build.
 
-Dev writes UI Toolkit using `IconElement` from Core ([instruction Core](https://github.com/riseongamestudio/Utility/blob/main/Core/README.md#icon-vector)); dev writes IMGUI using existing Section.Icon/IconButton. The maintainer keeps the definition path at Core, so that the two renderers have the same geometry. Dev local uses Core dependency `file:` in this checkout; The publisher changes to the Core version containing the icon API.
+Dev writes UI Toolkit using `IconElement` from Core ([instruction Core](https://github.com/riseongamestudio/Core/blob/main/Core/README.md#icon-vector)); dev writes IMGUI using existing Section.Icon/IconButton. The maintainer keeps the definition path at Core, so that the two renderers have the same geometry. Dev local uses Core dependency `file:` in this checkout; The publisher changes to the Core version containing the icon API.
 
 ## Components
 

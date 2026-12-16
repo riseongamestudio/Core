@@ -1,0 +1,18 @@
+{
+  "name": "RiseOn.Core.LitMotion",
+  "rootNamespace": "RiseOn.Core.LitMotion",
+  "references": [
+    "LitMotion"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

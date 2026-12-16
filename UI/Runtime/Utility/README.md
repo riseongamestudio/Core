@@ -1,11 +1,11 @@
 # Utility for UGUI
 
-[← RiseOn.Utility.UI](../../README.md)
+[← RiseOn.Core.UI](../../README.md)
 
-`ImageUtility`, namespace `RiseOn.Utility.UI`:
+`ImageUtility`, namespace `RiseOn.Core.UI`:
 
 ```csharp
-using RiseOn.Utility.UI;
+using RiseOn.Core.UI;
 
 icon.SetColorA(0.5f);  // only changes the alpha of Image.color, leaving the RGB unchanged; SetColorR/G/B, SetColor(index, value) are similar
 ```

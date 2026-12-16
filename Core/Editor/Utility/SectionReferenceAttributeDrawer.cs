@@ -2,7 +2,7 @@
 using Sirenix.OdinInspector.Editor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>Draws <see cref="SectionReferenceAttribute"/>: a foldout <see cref="Section"/> with the value's script on the bar; a value with no field to show is the bar alone, with no arrow.</summary>
     // Generic, as Odin matches a drawer to the value's own class; above Odin's drawer for a [SerializeReference] value,
     // which would put a type picker on the bar.

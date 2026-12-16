@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities.Editor;
 using UnityEditor;
@@ -15,7 +15,7 @@ using ViewKey = UnityEngine.EntityId;
 using ViewKey = System.Int32;
 #endif
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// The items of a list as the rows of an unpadded <see cref="Section"/>, which draws the list's title bar and frame: every list of a RiseOn page or inspector draws with it.<br/>
     /// Items are striped, as Odin's lists are, and not lit under the pointer; an empty list shows a hint.<br/>
@@ -36,7 +36,7 @@ namespace RiseOn.Utility.Editor {
     /// }
     /// </code></example>
     public sealed class SectionRows {
-        /// <summary>Every other row is shaded, so a row reads across; false for rows that are sections of their own (see <see cref="RiseOn.Utility.NoRowShadeAttribute"/>).</summary>
+        /// <summary>Every other row is shaded, so a row reads across; false for rows that are sections of their own (see <see cref="RiseOn.Core.NoRowShadeAttribute"/>).</summary>
         public bool Shaded { get; set; } = true;
 
         // Where the rows below a first row marked by the item start: under the handle's middle; in a nested list, where the first row starts,

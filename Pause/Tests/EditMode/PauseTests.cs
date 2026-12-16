@@ -7,7 +7,7 @@ using UnityEngine.TestTools;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace RiseOn.Utility.Pause.Tests {
+namespace RiseOn.Core.Pause.Tests {
     public class PauseTests {
         // UTF serializes the fixture when pending compilation reloads the domain.
         [SerializeField] private float timeScale;

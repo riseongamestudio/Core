@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     /// <summary>
     /// Shows a member holding a <see cref="Type"/> as the Inspector shows a component's script: read only, a click pings the script, a double click opens it.
     /// </summary>

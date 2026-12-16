@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     internal sealed class PipelinePlayerAssemblies : IFilterBuildAssemblies {
         public int callbackOrder => int.MaxValue;
         public string[] OnFilterAssemblies(BuildOptions options, string[] assemblies) {

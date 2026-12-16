@@ -1,8 +1,8 @@
 # Search window
 
-[← RiseOn.Utility](../../README.md)
+[← RiseOn.Core](../../README.md)
 
-Three tree-shaped search windows, callable from a drawer or a custom editor window. Write with UI Toolkit: list only builds current rows, so several thousand entries remain scrolls smoothly. Namespace `RiseOn.Utility.Editor.SearchWindow`.
+Three tree-shaped search windows, callable from a drawer or a custom editor window. Write with UI Toolkit: list only builds current rows, so several thousand entries remain scrolls smoothly. Namespace `RiseOn.Core.Editor.SearchWindow`.
 
 The picker writer can pass `tooltip:` into `SearchChoice<T>` for interpretation line by line in plain text. Tooltip is shared when browsing trees and searching; quit through parameters, use label without format tag. The individual tooltip is not interpreted rich text.
 
@@ -21,7 +21,7 @@ var node = new SearchNode {
 Two properties contain plain text. Utility displays the extra column in small, dimmer text than the name and generic label chip 16 pt high (3 pt fillet, 6 pt horizontal padding on each side). Every page measures the widest value; Secondary columns take up a maximum of 35% of the list area. Name shortened by ellipsis first, then sub-column; chip maintains the same width. Page no has metadata that does not leave space for these two columns. When changing the metadata of `SearchNode`, calls `RefreshRows()` to update rows, column widths, and refilter results according to the query on hold. Secondary text uses full legibility when hovering and the text color of the selected line when selecting with keyboard; Font size is still 10 pt, not bold. Search keeps ranking by name, gets additional metadata, and only highlights names. Tooltip adds style and label to full name or individual tooltip. Hover using color hover by Unity; Arrow keys use a custom color.
 
 ```csharp
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 
 // Select a component type, the same list and folder as Unity's Add Component.
 if (GUI.Button(buttonRect, "Add")) {

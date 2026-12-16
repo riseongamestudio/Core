@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     internal sealed class EnumLabelUndoState : ScriptableObject {
         [SerializeField]
         private string enumTypeName;

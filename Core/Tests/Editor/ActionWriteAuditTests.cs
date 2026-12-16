@@ -6,19 +6,19 @@ using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEditor.PackageManager;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class ActionWriteAuditTests {
         static readonly Regex trivia = new(@"//[^\r\n]*|/\*[\s\S]*?\*/|@""(?:""""|[^""])*""|""(?:\\.|[^""\\])*""|'(?:\\.|[^'\\])*'");
         static string Code(string text) => trivia.Replace(text, match => new string(' ', match.Length));
         static readonly Regex writes = new(@"\b(?:Undo\.(?:RecordObject|RegisterCompleteObjectUndo)|EditorUtility\.SetDirty|\w+\.ApplyModifiedProperties(?:WithoutUndo)?|AssetDatabase\.CreateAsset)\s*\(|\b(?:settings|asset|fixture)\.\w+(?:\[[^\]]+\])?\s*(?:=(?!=)|\+=|-=)|\b(?:settings|asset|fixture)\.\w+\.(?:Add|Remove|RemoveAt|Clear)\s*\(");
         internal static string[] Violations(string source) {
             var code = Code(source); var allowed = new List<(int start, int end)>();
-            foreach (Match scope in Regex.Matches(code, @"\bclass\s+\w+\s*:\s*[^{}]*\bI(?:Async)?UtilityAction\b[^{}]*\{|\b(?:public|private|internal|protected|static)\s+[^;{}\n]*\([^;{}]*\)\s*\{")) {
+            foreach (Match scope in Regex.Matches(code, @"\bclass\s+\w+\s*:\s*[^{}]*\bI(?:Async)?CoreAction\b[^{}]*\{|\b(?:public|private|internal|protected|static)\s+[^;{}\n]*\([^;{}]*\)\s*\{")) {
                 var open = code.IndexOf('{', scope.Index); var depth = 1; var close = open + 1;
                 for (; close < code.Length && depth > 0; close++) { if (code[close] == '{') depth++; if (code[close] == '}') depth--; }
                 var header = code.Substring(scope.Index, open - scope.Index);
                 var body = code.Substring(open + 1, close - open - 2);
-                if (header.Contains("UtilityAction") || Regex.IsMatch(body, @"^\s*(?:RiseOn\.Utility\.Editor\.)?IssueService\.RequireMutation\(\);")) allowed.Add((open, close));
+                if (header.Contains("CoreAction") || Regex.IsMatch(body, @"^\s*(?:RiseOn\.Utility\.Editor\.)?IssueService\.RequireMutation\(\);")) allowed.Add((open, close));
             }
             // hideFlags is UnityEngine.Object metadata, not a serialized settings field. Draft clones set it before drawing.
             var aliases = Regex.Matches(code, @"\b(?:AdsSettings|DataSettings|DataCloudSettings|AppLovinSettings)\s+(\w+)").Cast<Match>().Select(match => Regex.Escape(match.Groups[1].Value)).Distinct().ToArray();

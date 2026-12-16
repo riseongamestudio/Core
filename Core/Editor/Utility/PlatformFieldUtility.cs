@@ -9,7 +9,7 @@ using WindowKey = UnityEngine.EntityId;
 using WindowKey = System.Int32;
 #endif
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// A text value for Android and one for iOS under one label, each after its platform's mark (<see cref="PlatformMarks"/>): both on the label's row, the two fields as wide as each other, while each is at least <see cref="FieldMinWidth"/> wide, else a row each, as Unity drops a vector's fields to a row of their own in a narrow Inspector.<br/>
     /// Between one row and two the iOS field slides to its place and the rows below with it, as <see cref="SectionTabs"/> slides, repainting every frame of it on any window; a window opening shows the pair in its place at once.<br/>

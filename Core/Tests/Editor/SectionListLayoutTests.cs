@@ -1,7 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.Utilities.Editor;
@@ -9,7 +9,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class SectionListLayoutTests {
         [UnityTest]
         public IEnumerator EmptyListKeepsItsHeaderAndAddSurface([Values(false, true)] bool named) {
@@ -47,7 +47,7 @@ namespace RiseOn.Utility.Tests {
         [UnityTest]
         public IEnumerator EmptyStringSectionCannotFoldButKeepsAddAndValueColumns([Values(false, true)] bool hierarchy) {
             var window = ScriptableObject.CreateInstance<SectionStringListLayoutWindow>();
-            window.Key = "RiseOn.Utility.Tests.EmptySection." + System.Guid.NewGuid().ToString("N");
+            window.Key = "RiseOn.Core.Tests.EmptySection." + System.Guid.NewGuid().ToString("N");
             window.Hierarchy = hierarchy;
             SessionState.SetBool(window.Key, false);
             try {

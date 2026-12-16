@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     internal static class IconGeometry {
         internal const float Stroke = .09f;
         internal const float DiskRadius = .46f;

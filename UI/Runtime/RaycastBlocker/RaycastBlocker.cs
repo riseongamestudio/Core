@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 
-namespace RiseOn.Utility.UI {
+namespace RiseOn.Core.UI {
     /// <summary>
     /// A graphic that draws nothing but still takes raycasts.<br/>
     /// It blocks clicks without an invisible Image, which would still build a mesh for the canvas.<br/>

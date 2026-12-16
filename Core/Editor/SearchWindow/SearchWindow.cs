@@ -10,7 +10,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utility.Editor.SearchWindow {
+namespace RiseOn.Core.Editor.SearchWindow {
     /// <summary>
     /// Window that browses and searches trees of <see cref="SearchNode"/>, one tab per section.<br/>
     /// Built with UI Toolkit: the list only creates rows for what is on screen, so long lists stay fast.<br/>

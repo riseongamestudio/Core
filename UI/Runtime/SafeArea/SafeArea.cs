@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using DeviceScreen = UnityEngine.Device.Screen;
 
-namespace RiseOn.Utility.UI {
+namespace RiseOn.Core.UI {
     /// <summary>
     /// Fits a stretched content container to the device safe area.<br/>
     /// Temporary counterpart of UnityEngine.UI.SafeArea for Unity 6000.3.

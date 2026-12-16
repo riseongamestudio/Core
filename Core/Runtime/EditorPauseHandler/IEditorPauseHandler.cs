@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using UnityEngine;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     /// <summary>
     /// Pauses the game in the Editor while a device would stop Unity itself, such as under a full-screen ad or tracking prompt.<br/>
     /// Pause and Resume calls may nest; without a game handler, the pack restores time scale and audio after the last Resume.<br/>

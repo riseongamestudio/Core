@@ -10,7 +10,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     public class InlineEditorImitator : IDisposable {
         private static readonly PropertyInfo materialForceVisibleProperty = typeof(MaterialEditor).GetProperty(
             "forceVisible", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.FlattenHierarchy);

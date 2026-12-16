@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utility.Editor.SearchWindow {
+namespace RiseOn.Core.Editor.SearchWindow {
     public abstract partial class SearchWindow {
         private const double MoveDuration = 0.15;
 

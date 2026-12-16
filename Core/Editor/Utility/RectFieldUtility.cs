@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Linq;
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Unity's field for a value of a type drawn on one line, in a rect given rather than one the layout picks, for rows split by hand whose parts must line up to the pixel with the rows around them.
     /// </summary>

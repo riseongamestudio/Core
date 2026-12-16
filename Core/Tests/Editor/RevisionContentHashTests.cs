@@ -2,9 +2,9 @@
 using System.Security.Cryptography;
 using System.Text;
 using NUnit.Framework;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class RevisionContentHashTests {
         static string Hex(byte[] data) => BitConverter.ToString(data).Replace("-", "").ToLowerInvariant();
         static string Digest(byte[] data, int chunk, bool managed = false) {

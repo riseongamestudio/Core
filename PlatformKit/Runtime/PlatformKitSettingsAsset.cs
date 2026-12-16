@@ -2,7 +2,7 @@
 using UnityEngine.UIElements;
 using Sirenix.OdinInspector;
 
-namespace RiseOn.Utility.PlatformKit
+namespace RiseOn.Core.PlatformKit
 {
     internal sealed class PlatformKitSettingsAsset : ScriptableObject
     {

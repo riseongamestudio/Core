@@ -1,20 +1,20 @@
 {
-  "name": "com.riseon.utility.pause",
+  "name": "com.riseon.core.pause",
   "version": "2.0.0",
-  "displayName": "RiseOn Utility Pause",
+  "displayName": "RiseOn Core Pause",
   "description": "Independent gameplay and audio pause lifetimes with generated handler registration.",
   "unity": "6000.3",
-  "documentationUrl": "https://github.com/riseongamestudio/Utility/blob/com.riseon.utility.pause/2.0.0/Pause/README.md",
+  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.pause/2.0.0/Pause/README.md",
   "author": {
     "name": "RiseOn"
   },
   "dependencies": {
-    "com.riseon.utility": "7.0.0",
+    "com.riseon.core": "7.0.0",
     "com.unity.modules.audio": "1.0.0"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/riseongamestudio/Utility.git",
+    "url": "https://github.com/riseongamestudio/Core.git",
     "directory": "Pause"
   },
   "keywords": [

@@ -2,10 +2,10 @@
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using UnityEngine;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public class ChoiceTooltipTests {
         [Test] public void ExplicitTooltipIsIndependentOfTreeAndSearchLabels() {
             var choice = new SearchChoice<int>("Folder/<color=red>Row", 1, labelSearch: "<b>Search</b>", tooltip: "A plain explanation");

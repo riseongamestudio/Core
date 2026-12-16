@@ -1,9 +1,9 @@
 ﻿using System;
 using NUnit.Framework;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class SerializedPlanRoundTripTests {
         [Serializable] public sealed class Plain { public int value; }
         [Serializable] public sealed class Sensitive { [Secret] public string value; }

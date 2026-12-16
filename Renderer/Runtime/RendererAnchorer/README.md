@@ -1,0 +1,31 @@
+# RendererAnchorer
+
+[← RiseOn.Core.Renderer](../../README.md)
+
+Set the object's Transform to an anchor point on another renderer's frame, and hold stays at that point when the renderer moves, changes sprites or flips. Used to attach icons, effect or collider on the corner/edge of a sprite.
+
+Two specific versions: `SpriteRendererAnchorer` (following `SpriteRenderer`, including `flipX` / `flipY`) and `SpriteMaskAnchorer` (following `SpriteMask`).
+
+## Usage
+
+1. Add `SpriteRendererAnchorer` (or `SpriteMaskAnchorer`) to the object to be attached.
+2. Drag the target renderer to *Target*.
+3. Select *Anchor*: one of the 9 points of `SpriteAlignment`, or `Custom` and enter *Custom Anchor* according to the 0–1 scale of the frame (0, 0 is the lower left corner).
+
+Component runs in Edit mode, so the object follows even when edited Scene view.
+
+*Update Pos From Anchor* button realigns now. From code:
+
+```csharp
+anchorer.Target = iconRenderer;
+anchorer.Anchor = SpriteAlignment.TopRight;   // setter repositions itself
+anchorer.UpdatePosFromAnchor();               // realign as needed
+```
+
+## Note
+
+- Only sets the position, does not touch the rotation or scale of the attached object.
+- Every time you change the position in Edit mode, it says Undo.
+- Make your own copy for another renderer: inherit `RendererAnchorer<TRenderer>`, install `GetTargetL2WMatrix()` (matrix from bottom left corner of frame to world) and `GetTargetSize()`.
+
+Devs that inherit and override `OnEnable` or `LateUpdate` must call the base function to keep the anchor point updated.

@@ -1,9 +1,9 @@
 ﻿using System.IO;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.PlatformKit.Editor
+namespace RiseOn.Core.PlatformKit.Editor
 {
     internal static class PlatformKitSettingsProvider
     {

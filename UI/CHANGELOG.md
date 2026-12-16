@@ -1,8 +1,10 @@
 # Change log
 
-Any significant changes to `com.riseon.utility.ui` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
+Any significant changes to `com.riseon.core.ui` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+- Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
 
 ### Added
 
@@ -10,7 +12,7 @@ Any significant changes to `com.riseon.utility.ui` are noted here. Format accord
 
 ### Changed
 
-- Breaking migration: replace `com.riseon.utils.ui` with `com.riseon.utility.ui@3.0.0`, change `RiseOn.Utils.UI` namespace and assembly references to `RiseOn.Utility.UI`, and upgrade the Core dependency to `com.riseon.utility@7.0.0`. Rename `ImageUtils` calls to `ImageUtility`; register animated surfaces through the dedicated ancestor-mask ownership API so global visibility does not overwrite owner alpha or interaction state. No compatibility aliases are provided.
+- Breaking migration: replace `com.riseon.utils.ui` with `com.riseon.core.ui@3.0.0`, change `RiseOn.Utils.UI` namespace and assembly references to `RiseOn.Core.UI`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Rename `ImageUtils` calls to `ImageUtility`; register animated surfaces through the dedicated ancestor-mask ownership API so global visibility does not overwrite owner alpha or interaction state. No compatibility aliases are provided.
 
 
 
@@ -53,7 +55,7 @@ Any significant changes to `com.riseon.utility.ui` are noted here. Format accord
 
 - `RaycastBlockerEditor` is an internal part (`internal`). This is a recommended API change upgraded major version; Unity still chooses its own Inspector for `RaycastBlocker`. Dev does private editor needs to inherit `UnityEditor.UI.GraphicEditor` and register CustomEditor for your component, instead of referencing or inheriting the package's internal editor.
 
-- Depends on `com.riseon.utility` to 4.0.2, latest Utility 4 on RiseOn registry at 2026-12-04. Devs using projects installed locally/git need to allow resolve Utility 4; Other packs using Utility also need to be compatible with API Utility 4.
+- Depends on `com.riseon.core` to 4.0.2, latest Utility 4 on RiseOn registry at 2026-12-04. Devs using projects installed locally/git need to allow resolve Utility 4; Other packs using Utility also need to be compatible with API Utility 4.
 
 ## [1.1.0] - 2026-12-03
 
@@ -82,7 +84,7 @@ Any significant changes to `com.riseon.utility.ui` are noted here. Format accord
 ### Change
 
 - Need Unity 6000.3, the version being used for development: `package.json` records `unity` , so Package Manager does not install the package into the older Unity project.
-- RiseOn dependency on sister release: `com.riseon.utility` 1.0.18.
+- RiseOn dependency on sister release: `com.riseon.core` 1.0.18.
 
 ## [1.0.5] - 2026-10-21
 
@@ -98,7 +100,7 @@ Any significant changes to `com.riseon.utility.ui` are noted here. Format accord
 
 ### Added
 
-- Inspector of `RaycastBlocker` only shows *Raycast Target* and *Raycast Padding*, omitting Color and Material because the blocker doesn't draw anything. Located in new assembly `RiseOn.Utility.UI.Editor`.
+- Inspector of `RaycastBlocker` only shows *Raycast Target* and *Raycast Padding*, omitting Color and Material because the blocker doesn't draw anything. Located in new assembly `RiseOn.Core.UI.Editor`.
 
 ## [1.0.3] - 2026-10-14
 
@@ -108,20 +110,20 @@ Any significant changes to `com.riseon.utility.ui` are noted here. Format accord
 
 ### Change
 
-- Display name in Package Manager to `RiseOn Utility UI`.
+- Display name in Package Manager to `RiseOn Core UI`.
 
 ## [1.0.2] - 2026-09-25
 
 ### Fix
 
-- Pack uses Odin itself so it has its own assembly `RiseOn.Utility.UI.Requirements`: missing Odin Inspector, or missing define `ODIN_INSPECTOR` on the selected platform, an error is reported stating that this pack requires Odin.
+- Pack uses Odin itself so it has its own assembly `RiseOn.Core.UI.Requirements`: missing Odin Inspector, or missing define `ODIN_INSPECTOR` on the selected platform, an error is reported stating that this pack requires Odin.
 
 ## [1.0.1] - 2026-09-25
 
 ### Fix
 
-- Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR`: without Odin, they is ignored, and the error interpretation lies at `RiseOn.Utility.Requirements`.
-- Minimum dependencies `com.riseon.utility` 1.0.1.
+- Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR`: without Odin, they is ignored, and the error interpretation lies at `RiseOn.Core.Requirements`.
+- Minimum dependencies `com.riseon.core` 1.0.1.
 
 ## [1.0.0] - 2026-09-23
 

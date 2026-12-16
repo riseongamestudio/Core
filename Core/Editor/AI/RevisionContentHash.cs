@@ -3,7 +3,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     // SHA-256 remains byte-for-byte identical. All files are read for every revision.
     // Unity Mono's managed SHA-256 is slow for large project trees on Windows.
     internal sealed class RevisionContentHash : IDisposable {

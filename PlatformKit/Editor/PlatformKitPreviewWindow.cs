@@ -1,9 +1,9 @@
-﻿using RiseOn.Utility.Editor;
+﻿using RiseOn.Core.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utility.PlatformKit.Editor
+namespace RiseOn.Core.PlatformKit.Editor
 {
     internal sealed class PlatformKitPreviewWindow : EditorWindow
     {

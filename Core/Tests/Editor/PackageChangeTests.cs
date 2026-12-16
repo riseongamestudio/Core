@@ -4,11 +4,11 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class PackageChangeTests {
         const string Id = "utils.pack.change";
         [TestCase("{}")]
@@ -26,17 +26,20 @@ namespace RiseOn.Utility.Tests {
         [UnityTest] public IEnumerator MixedBatchSubmitsExactlyOneRequestAndPropagatesRequestFailure() {
             var start = PackageJobs.StartRequest; var writer = PackageJobs.WriteDurable;
             var calls = 0; string[] added = null, removed = null;
+            var local = Path.Combine(Path.GetTempPath(), "riseon-batch-" + Guid.NewGuid().ToString("N"));
+            var paths = new[] { "a", "b" }.Select(name => Path.Combine(local, name)).ToArray();
+            foreach (var path in paths) { Directory.CreateDirectory(path); File.WriteAllText(Path.Combine(path, "package.json"), "{\"name\":\"com.riseon." + Path.GetFileName(path) + "\",\"version\":\"1.0.0\"}"); }
             try {
                 PackageJobs.WriteDurable = (_, _) => { };
                 PackageJobs.StartRequest = (add, remove) => { calls++; added = add; removed = remove; throw new IOException("injected request failure"); };
                 LogAssert.Expect(LogType.Error, new Regex("failed before Package Manager started"));
                 LogAssert.Expect(LogType.Error, "Package Manager did not reach the requested terminal state.");
-                var pending = IssueService.RunFromEditorAsync(Id, "{\"add\":[\"com.riseon.a@1.0.0\",\"com.riseon.b@2.0.0\"],\"remove\":[\"com.riseon.c\",\"com.riseon.d\"]}");
+                var pending = IssueService.RunFromEditorAsync(Id, ActionInput.Serialize(new PackageChangeInput { add = paths.Select(path => "file:" + path).ToArray(), remove = new[] { "com.riseon.c", "com.riseon.d" } }));
                 while (!pending.IsCompleted) yield return null;
                 Assert.That(calls, Is.EqualTo(1)); Assert.That(added, Has.Length.EqualTo(2)); Assert.That(removed, Has.Length.EqualTo(2));
                 Assert.That(pending.Result.errorCode, Is.EqualTo("packageJobFailed")); Assert.That(pending.Result.changed, Is.False);
                 Assert.That(PackageJobs.IsRunning, Is.False);
-            } finally { PackageJobs.End(); PackageJobs.StartRequest = start; PackageJobs.WriteDurable = writer; }
+            } finally { PackageJobs.End(); PackageJobs.StartRequest = start; PackageJobs.WriteDurable = writer; Directory.Delete(local, true); }
         }
 
         [Test] public void LocalPackagesAreAuthorizedByManifestIdentity() {

@@ -2,12 +2,12 @@
 #pragma warning disable PAUSE004
 using System;
 using System.IO;
-using RiseOn.Utility.Pause;
+using RiseOn.Core.Pause;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEngine;
 #if PAUSE_RELOAD_FIXTURE
-using RiseOn.Utility.Pause.ReloadTests;
+using RiseOn.Core.Pause.ReloadTests;
 #endif
 
 public static class PauseReloadChecks {

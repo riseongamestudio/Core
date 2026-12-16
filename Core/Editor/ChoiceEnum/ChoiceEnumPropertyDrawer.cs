@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Every enum field Unity draws, in an Inspector without Odin or by <see cref="EditorGUILayout.PropertyField(SerializedProperty)"/>, opens the pick window of <see cref="ChoiceFieldUtility"/> rather than the system menu, [Flags] ones as toggles.
     /// </summary>

@@ -2,9 +2,11 @@
 
 ## [Unreleased]
 
+- Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
+
 ### Changed
 
-- Use `com.riseon.utility.platformkit@2.0.0` and the `RiseOn.Utility.PlatformKit` namespace and assembly references. The public entry points are `PlatformAlert`, `PlatformBanner`, `PlatformMaterial`, `PlatformMotion` and `PlatformFeedback`; there is no Boot SDK. Create settings explicitly at `Assets/RiseOn/PlatformKit/Resources/PlatformKitSettings.asset`; older locations are not discovered or migrated.
+- Use `com.riseon.core.platformkit@2.0.0` and the `RiseOn.Core.PlatformKit` namespace and assembly references. The public entry points are `PlatformAlert`, `PlatformBanner`, `PlatformMaterial`, `PlatformMotion` and `PlatformFeedback`; there is no Boot SDK. Create settings explicitly at `Assets/RiseOn/PlatformKit/Resources/PlatformKitSettings.asset`; older locations are not discovered or migrated.
 
 
 ### Added

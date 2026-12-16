@@ -1,6 +1,6 @@
 ﻿using UnityEngine.UI;
 
-namespace RiseOn.Utility.UI {
+namespace RiseOn.Core.UI {
     /// <summary>
     /// Sets one channel of <c>Image.color</c>, keeping the others.<br/>
     /// An index counts like Color's indexer: 0 is r, 1 g, 2 b, 3 a.

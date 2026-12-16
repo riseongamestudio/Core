@@ -1,0 +1,22 @@
+{
+  "name": "RiseOn.Core.Cli.Editor",
+  "rootNamespace": "RiseOn.Core.Cli.Editor",
+  "references": [
+    "RiseOn.Core.Editor",
+    "Unity.Pipeline.Attributes",
+    "Unity.Pipeline"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

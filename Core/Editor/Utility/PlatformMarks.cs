@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Unity's mobile platform marks replace the words where a page shows Android and iOS values side by side.<br/>
     /// A place naming only one platform keeps the word.<br/>

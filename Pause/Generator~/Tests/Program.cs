@@ -6,7 +6,7 @@ using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.Diagnostics;
-using RiseOn.Utility.Pause.Generator;
+using RiseOn.Core.Pause.Generator;
 
 internal static class Program {
     private static int checks;
@@ -24,7 +24,7 @@ namespace UnityEditor {
  public sealed class InitializeOnLoadMethodAttribute : System.Attribute {}
  public static class EditorApplication { public static bool isPlaying {get;set;} }
 }
-namespace RiseOn.Utility.Pause {
+namespace RiseOn.Core.Pause {
  public interface IGameplayPauseHandler { protected void OnPause(); protected void OnResume(); public static void RegisterGenerated(System.Func<IGameplayPauseHandler> f) {} }
  public interface IAudioPauseHandler { protected void OnPause(); protected void OnResume(); public static void RegisterGenerated(System.Func<IAudioPauseHandler> f) {} }
 }";
@@ -32,7 +32,7 @@ namespace RiseOn.Utility.Pause {
 
     private static int Main() {
         try {
-            contract = Emit(Compile("RiseOn.Utility.Pause", Stub));
+            contract = Emit(Compile("RiseOn.Core.Pause", Stub));
             foreach (string seam in new[] { "IGameplayPauseHandler", "IAudioPauseHandler" }) {
                 var good = Run(Handler("PauseManager", seam));
                 Check(!good.Errors.Any(), "valid handler compiles: " + string.Join(";", good.Errors.Select(d => d.ToString())));
@@ -46,16 +46,16 @@ namespace RiseOn.Utility.Pause {
                 Check(Run("abstract " + Handler("PauseManager", seam)).Errors.Any(d => d.Id is "PAUSE001"), "abstract handler rejected");
                 Check(Run("class Outer {" + Handler("PauseManager", seam) + "}").Errors.Any(d => d.Id is "PAUSE001"), "nested handler rejected");
                 Check(Run(Handler("First", seam) + Handler("Second", seam)).Errors.Any(d => d.Id is "PAUSE002"), "same assembly duplicates rejected");
-                Check(Run("interface IDerived : RiseOn.Utility.Pause." + seam + " {}").Errors.Any(d => d.Id is "PAUSE003"), "derived interface rejected");
+                Check(Run("interface IDerived : RiseOn.Core.Pause." + seam + " {}").Errors.Any(d => d.Id is "PAUSE003"), "derived interface rejected");
                 var other = Emit(Run(Handler("Other", seam), "OtherAssembly").Compilation);
                 Check(Run(Handler("Local", seam), "Consumer", other).Errors.Any(d => d.Id is "PAUSE002"), "referenced assembly duplicate rejected");
                 Check(!Run("[assembly: UnityEngine.Scripting.AlwaysLinkAssembly]" + Handler("Linked", seam)).Errors.Any(), "existing link attribute retained once");
-                Check(!Run("using PauseAlias = RiseOn.Utility.Pause." + seam + "; class AliasHandler : PauseAlias { void RiseOn.Utility.Pause." + seam + ".OnPause() {} void RiseOn.Utility.Pause." + seam + ".OnResume() {} }").Errors.Any(), "type aliases preserve pause semantics");
+                Check(!Run("using PauseAlias = RiseOn.Core.Pause." + seam + "; class AliasHandler : PauseAlias { void RiseOn.Core.Pause." + seam + ".OnPause() {} void RiseOn.Core.Pause." + seam + ".OnResume() {} }").Errors.Any(), "type aliases preserve pause semantics");
                 string prop = seam is "IGameplayPauseHandler" ? "UnityEngine.Time.timeScale = 0;" : "UnityEngine.AudioListener.pause = true;";
                 Check(Analyze("class Caller { void Run() { " + prop + " } }").Any(d => d.Id is "PAUSE004"), "direct write diagnosed by symbol");
                 Check(!Analyze(Handler("Adapter", seam, "public void Write() {" + prop + "}")).Any(), "adapter owns underlying seam");
                 Check(!Analyze("#pragma warning disable PAUSE004\nclass Caller { void Run() { " + prop + " } }").Any(), "local suppression honored");
-                Check(Analyze("class Caller { void Run() { RiseOn.Utility.Pause." + seam + ".RegisterGenerated(null); } }").Any(d => d.Id is "PAUSE005"), "manual registration rejected");
+                Check(Analyze("class Caller { void Run() { RiseOn.Core.Pause." + seam + ".RegisterGenerated(null); } }").Any(d => d.Id is "PAUSE005"), "manual registration rejected");
             }
             Check(!Run(Handler("Gameplay", "IGameplayPauseHandler") + Handler("Audio", "IAudioPauseHandler")).Errors.Any(), "independent seams coexist");
             Check(Run("class NoHandler {}").Sources.Length is 0, "no handler uses runtime defaults");
@@ -67,7 +67,7 @@ namespace RiseOn.Utility.Pause {
         } catch (Exception error) { Console.Error.WriteLine(error); return 1; }
 
         static string Handler(string name, string seam, string members = "") {
-            return "class " + name + " : RiseOn.Utility.Pause." + seam + " { void RiseOn.Utility.Pause." + seam + ".OnPause() {} void RiseOn.Utility.Pause." + seam + ".OnResume() {} " + members + " }";
+            return "class " + name + " : RiseOn.Core.Pause." + seam + " { void RiseOn.Core.Pause." + seam + ".OnPause() {} void RiseOn.Core.Pause." + seam + ".OnResume() {} " + members + " }";
         }
 
         static (Compilation Compilation, Diagnostic[] Errors, string Sources) Run(string code, string name = "Consumer", params MetadataReference[] extra) {

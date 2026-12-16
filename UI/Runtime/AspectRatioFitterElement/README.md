@@ -1,6 +1,6 @@
 # AspectRatioFitterElement
 
-[← RiseOn.Utility.UI](../../README.md)
+[← RiseOn.Core.UI](../../README.md)
 
 Keeps the aspect ratio of an element within `HorizontalLayoutGroup` / Unity's built-in `VerticalLayoutGroup`.
 

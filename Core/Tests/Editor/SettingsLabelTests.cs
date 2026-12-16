@@ -1,9 +1,9 @@
 ﻿using NUnit.Framework;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public class SettingsLabelTests {
         [TestCase("Rewarded Interstitial")]
         [TestCase("Editor Sorting Order")]

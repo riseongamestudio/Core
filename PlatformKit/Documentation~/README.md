@@ -1,6 +1,6 @@
 # PlatformKit
 
-`com.riseon.utility.platformkit` provides alerts, content sheets, banners, scoped lists, approximate material, motion and system feedback for pack authors. Unity 6000.3 and Odin Inspector are required. Install Odin from the Asset Store before importing this package; every implementation/test assembly is gated and the package supplies its own missing-Odin diagnostic.
+`com.riseon.core.platformkit` provides alerts, content sheets, banners, scoped lists, approximate material, motion and system feedback for pack authors. Unity 6000.3 and Odin Inspector are required. Install Odin from the Asset Store before importing this package; every implementation/test assembly is gated and the package supplies its own missing-Odin diagnostic.
 
 ## Runtime use
 
@@ -54,7 +54,7 @@ Material is explicitly **approximate material**: there is no live blur or snapsh
 
 ## Installation and ownership
 
-The package depends on `com.riseon.utility` and Unity's UI Toolkit/Android JNI modules. Configure the RiseOn scoped registry used by your project and install `com.riseon.utility.platformkit`. It does not migrate or modify IAP, permission, consent, bootstrap, leaderboard, achievement or friends packages. Their adapters own data loading, permissions, store transactions and navigation results; PlatformKit owns only the displayed surface and requested feedback.
+The package depends on `com.riseon.core` and Unity's UI Toolkit/Android JNI modules. Configure the RiseOn scoped registry used by your project and install `com.riseon.core.platformkit`. It does not migrate or modify IAP, permission, consent, bootstrap, leaderboard, achievement or friends packages. Their adapters own data loading, permissions, store transactions and navigation results; PlatformKit owns only the displayed surface and requested feedback.
 
 ## Platform notes
 

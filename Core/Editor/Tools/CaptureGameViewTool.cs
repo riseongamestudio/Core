@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     internal static class CaptureGameViewTool {
         [MenuItem("RiseOn/Tools/Capture Game View &#c", priority = 2000)]
         private static void CaptureGameView(MenuCommand cmd) {

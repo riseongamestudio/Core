@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor.SearchWindow {
+namespace RiseOn.Core.Editor.SearchWindow {
     /// <summary>
     /// One choice of a <see cref="ChoiceSearchWindow"/>: where it is listed, what picking it gives back, and why it cannot be picked when it cannot.
     /// </summary>
@@ -33,7 +33,7 @@ namespace RiseOn.Utility.Editor.SearchWindow {
         /// <summary>Optional plain text in the shared, dimmed secondary column.</summary>
         public string SecondaryLabel { get; init; }
 
-        /// <summary>Optional plain text in the shared badge column, styled by Utility.</summary>
+        /// <summary>Optional plain text in the shared badge column, styled by Core.</summary>
         public string BadgeLabel { get; init; }
 
         /// <summary>

@@ -1,3 +1,3 @@
 ﻿using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("RiseOn.Utility.Pause.Tests.EditMode")]
+[assembly: InternalsVisibleTo("RiseOn.Core.Pause.Tests.EditMode")]

@@ -1,7 +1,7 @@
 ﻿using UnityEditor;
 using UnityEditor.UI;
 
-namespace RiseOn.Utility.UI.Editor {
+namespace RiseOn.Core.UI.Editor {
     /// <summary>
     /// Shows only the raycast settings of a RaycastBlocker.<br/>
     /// Color and material are hidden, since the blocker draws nothing.

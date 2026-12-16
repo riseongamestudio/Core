@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     /// <summary>
     /// Swizzles: the components of a vector in another order, or a few of them, as a new vector.<br/>
     /// Every order of distinct components is here, so <c>v.ZYX()</c> or <c>v.XZ()</c>; repeats such as <c>XX</c> are not.<br/>

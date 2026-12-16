@@ -8,12 +8,12 @@ using UnityEditorInternal;
 using UnityEngine;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     [InitializeOnLoad] static class PackAdapterActions {
         internal const string ChangeId = "utils.pack.change";
         static PackAdapterActions() {
             ProviderRegistry.Register<EmptyActionInput>(new ActionDescriptor { id = "utils.pack.result", description = "Read the durable terminal package result after a reload", kind = ActionKind.Edit }, _ => null, _ => PackageJobs.LastResult());
-            ProviderRegistry.Register<PackageChangeInput>(new PackageChangeAction(ChangeId, "Change RiseOn adapter packages", name => name.StartsWith("com.riseon.", StringComparison.Ordinal)));
+            ProviderRegistry.Register<PackageChangeInput>(new PackageChangeAction(ChangeId, "Change RiseOn adapter packages", name => name.StartsWith("com.riseon.", StringComparison.Ordinal), prepareBuiltIns: true));
         }
     }
     /// <summary>One of a pack's adapters: a package of its own, in a folder beside the pack's core in the pack's repo.</summary>

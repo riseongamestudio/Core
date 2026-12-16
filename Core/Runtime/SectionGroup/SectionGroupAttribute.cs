@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics;
 using Sirenix.OdinInspector;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     /// <summary>
     /// Groups the members that carry it into a section of a settings page, in place of Odin's FoldoutGroup: the same bar, border and fold as every RiseOn settings page draws with <c>Section</c>.<br/>
     /// Alt+click folds everything under it.

@@ -10,7 +10,7 @@ using Newtonsoft.Json.Serialization;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>The schema and strict parser share one Editor-only field contract.</summary>
     public static class ActionInput {
         static readonly InputResolver resolver = new();
@@ -55,7 +55,7 @@ namespace RiseOn.Utility.Editor {
                 var expected = ScalarType(type);
                 if (expected is "integer") RequireToken(token, JTokenType.Integer);
                 else if (expected is "number") {
-                    if (token.Type is not (JTokenType.Integer or JTokenType.Float) || !double.TryParse(token.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var number) || double.IsNaN(number) || double.IsInfinity(number)) throw new JsonSerializationException();
+                    if (token.Type is not (JTokenType.Integer or JTokenType.Float) || !double.TryParse(token.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var number) || double.IsNaN(number) || double.IsInfinity(number) || type == typeof(float) && (!float.TryParse(token.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var single) || float.IsNaN(single) || float.IsInfinity(single))) throw new JsonSerializationException();
                 } else RequireToken(token, expected is "boolean" ? JTokenType.Boolean : JTokenType.String);
             }
 
@@ -112,10 +112,64 @@ namespace RiseOn.Utility.Editor {
                     if (!field.IsStatic && !field.IsNotSerialized && !field.IsInitOnly && !field.IsDefined(typeof(JsonIgnoreAttribute)) && (field.IsPublic || field.IsDefined(typeof(SerializeField)) || field.IsDefined(typeof(SerializeReference)) || field.IsDefined(typeof(JsonPropertyAttribute)))) yield return field;
         }
         internal static string Name(FieldInfo field) => field.GetCustomAttribute<JsonPropertyAttribute>()?.PropertyName ?? field.Name;
-        public static bool HasSecretFields(Type type) => Fields(type).Any(field => field.IsDefined(typeof(SecretAttribute)));
+        public static bool HasSecretFields(Type type) {
+            return Visit(type, new HashSet<Type>());
+
+            static bool Visit(Type current, HashSet<Type> seen) {
+                current = Nullable.GetUnderlyingType(current) ?? current;
+                if (!seen.Add(current)) return false;
+                var contract = resolver.ResolveContract(current);
+                if (contract.Converter is AssetConverter) return false;
+                if (contract is JsonDictionaryContract dictionary) return Visit(dictionary.DictionaryValueType, seen);
+                if (contract is JsonArrayContract array) return Visit(array.CollectionItemType, seen);
+                return contract is JsonObjectContract obj && obj.Properties.Where(property => !property.Ignored).Any(property =>
+                    IsSecret(property) || Visit(property.PropertyType, seen));
+            }
+        }
+        static bool IsSecret(JsonProperty property) => property.AttributeProvider?.GetAttributes(typeof(SecretAttribute), true).Count > 0;
+        // Walk the same wire contract as the parser, including resolved managed-reference payloads.
+        // JProperty handles wire names and arbitrary dictionary keys without JSON-path parsing.
+        static IEnumerable<JProperty> SecretProperties(Type type, JToken token) {
+            if (token == null || token.Type == JTokenType.Null) yield break;
+            type = Nullable.GetUnderlyingType(type) ?? type;
+            var contract = resolver.ResolveContract(type);
+            if (contract.Converter is AssetConverter) yield break;
+            if (contract is JsonDictionaryContract dictionary && token is JObject entries) {
+                foreach (var entry in entries.Properties())
+                    foreach (var secret in SecretProperties(dictionary.DictionaryValueType, entry.Value)) yield return secret;
+            } else if (contract is JsonArrayContract array && token is JArray values) {
+                foreach (var value in values)
+                    foreach (var secret in SecretProperties(array.CollectionItemType, value)) yield return secret;
+            } else if (contract is JsonObjectContract obj && token is JObject fields) {
+                foreach (var property in obj.Properties.Where(property => !property.Ignored)) {
+                    var member = fields.Property(property.PropertyName, StringComparison.Ordinal);
+                    if (member == null) continue;
+                    if (IsSecret(property)) { yield return member; continue; }
+                    var childType = property.PropertyType;
+                    var child = member.Value;
+                    if (property.Converter is ReferenceConverter && child is JObject reference) {
+                        childType = Type.GetType((string)reference["type"], false);
+                        child = reference["data"];
+                        if (childType == null) continue;
+                    }
+                    foreach (var secret in SecretProperties(childType, child)) yield return secret;
+                }
+            }
+        }
+        internal static bool HasSecretValues<T>(T value) => value != null && SecretProperties(typeof(T), JToken.Parse(Serialize(value))).Any();
+        internal static string[] SecretStrings<T>(T value) {
+            var token = JToken.Parse(Serialize(value));
+            return SecretProperties(typeof(T), token).SelectMany(property => property.Value is JContainer container
+                    ? container.Descendants().OfType<JValue>() : new[] { property.Value }.OfType<JValue>())
+                .Where(item => item.Type != JTokenType.Null).Select(item => item.Type == JTokenType.String ? (string)item : item.ToString(Formatting.None))
+                .Where(item => !string.IsNullOrEmpty(item)).Distinct(StringComparer.Ordinal).ToArray();
+        }
         public static string MaskSecrets<T>(T value) {
             var obj = JObject.Parse(Serialize(value));
-            foreach (var field in Fields(typeof(T)).Where(field => field.IsDefined(typeof(SecretAttribute)))) obj[Name(field)] = new JObject { ["isSet"] = field.GetValue(value) != null && !string.IsNullOrEmpty(field.GetValue(value).ToString()) };
+            foreach (var property in SecretProperties(typeof(T), obj).ToArray()) {
+                var isSet = property.Value.Type != JTokenType.Null && (property.Value.Type != JTokenType.String || !string.IsNullOrEmpty((string)property.Value));
+                property.Value = new JObject { ["isSet"] = isSet };
+            }
             return obj.ToString(Formatting.None);
         }
         sealed class InputResolver : DefaultContractResolver {

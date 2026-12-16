@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Finds, makes and moves a pack's settings asset, which the game loads from Resources by its name.<br/>
     /// A new asset goes to Assets/RiseOn/Resources; one found elsewhere is the project's still, under any folder, so a page can report it and offer <see cref="MoveToResources{T}"/>.

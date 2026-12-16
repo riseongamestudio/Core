@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utility.PlatformKit
+namespace RiseOn.Core.PlatformKit
 {
     public sealed class PlatformKitMotion
     {

@@ -1,4 +1,4 @@
-﻿namespace RiseOn.Utility {
+﻿namespace RiseOn.Core {
     public enum Direction {
         Left
       , Right

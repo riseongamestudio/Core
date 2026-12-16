@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 
-# Share process supervision with the Utils maintenance tools, including under Python -I.
+# Share process supervision with the Core maintenance tools, including under Python -I.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from process_progress import run_process
 

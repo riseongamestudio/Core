@@ -1,9 +1,9 @@
 ﻿using NUnit.Framework;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class SkillLegacyMigrationTests {
-        static string Marker => "<!-- RISEON-AI-MANAGED " + UtilityActions.HashText(AiInstallAction.SkillContent) + " -->";
+        static string Marker => "<!-- RISEON-AI-MANAGED " + CoreActions.HashText(AiInstallAction.SkillContent) + " -->";
         [TestCase("\n")][TestCase("\r\n")]
         public void OnlyExactCurrentBodyInLegacyGeneratedLayoutCanMigrate(string newline) {
             string expected = AiInstallAction.Managed(AiInstallAction.SkillContent);

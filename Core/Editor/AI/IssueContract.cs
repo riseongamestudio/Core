@@ -5,7 +5,7 @@ using Newtonsoft.Json.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     public enum IssueSeverity { Info, Warning, Error }
     public enum IssueFixKind { Mutation, EditRequired, Navigation, ExternalStep }
     public enum ActionKind { Mutation, Edit, Navigation, ExternalStep }

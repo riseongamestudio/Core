@@ -5,7 +5,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Takes a settings page to one of its fields, as an issue's Edit button does: opens every fold above it, scrolls to it, and clicks it as the user would: into a text or number field, so typing goes there, and on the label of any other, which selects it without changing its value.<br/>
     /// The field must be drawn by a <see cref="SettingsTree"/> over <c>asset</c>, or report its place through <see cref="Drawn"/>; the request waits for that draw, and a newer one replaces it.

@@ -4,7 +4,7 @@ using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Draws <see cref="ScriptFieldAttribute"/> with <see cref="ScriptUtility.Field(Rect, GUIContent, Type)"/>.<br/>
     /// Generic, as Odin's own TypeDrawer is: Odin matches a drawer to the value's runtime type, System.RuntimeType.<br/>

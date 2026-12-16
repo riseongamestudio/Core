@@ -1,8 +1,8 @@
 ﻿using System;
 using NUnit.Framework;
-using RiseOn.Utility.Pause.Editor;
+using RiseOn.Core.Pause.Editor;
 
-namespace RiseOn.Utility.Pause.Tests {
+namespace RiseOn.Core.Pause.Tests {
     public sealed class PauseHandlerDisplayTests {
         [Test]
         public void OneCustomHandlerHasTheExactTypeForScriptPing() {

@@ -8,7 +8,7 @@ using UnityEngine;
 using Debug = UnityEngine.Debug;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Editor.SearchWindow {
+namespace RiseOn.Core.Editor.SearchWindow {
     public class ObjectSearchWindow : SearchWindow {
         private const int MaxMillisecondsPerFrame = 16;
 

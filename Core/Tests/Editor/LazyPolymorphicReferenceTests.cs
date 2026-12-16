@@ -1,12 +1,12 @@
 ﻿using System;
 using NUnit.Framework;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class LazyPolymorphicReferenceTests {
         public interface IValue { }
         [Serializable] public sealed class A : IValue { [UnityEngine.Range(0, 100)] public int number = 17; }

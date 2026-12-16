@@ -1,0 +1,12 @@
+{
+  "name": "RiseOn.Core.Pause",
+  "rootNamespace": "RiseOn.Core.Pause",
+  "references": [
+    "RiseOn.Core"
+  ],
+  "includePlatforms": [],
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "autoReferenced": true
+}

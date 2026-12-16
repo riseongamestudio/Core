@@ -1,9 +1,9 @@
 ﻿using System;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Pause.Editor {
+namespace RiseOn.Core.Pause.Editor {
     internal static class PauseSettingsPage {
         private static IDisposable gameplayPreview;
         private static IDisposable audioPreview;

@@ -2,7 +2,7 @@
 using System.Linq;
 using UnityEditor;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// <see cref="AssetDatabase.FindAssets(string)"/>'s paths, kept until the project changes: a search takes some 25 ms, too slow for a page that looks its assets up every draw.
     /// </summary>

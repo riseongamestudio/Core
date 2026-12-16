@@ -1,13 +1,13 @@
 # NetworkTime
 
-[← RiseOn.Utility.Network](../../README.md)
+[← RiseOn.Core.Network](../../README.md)
 
 Gets the current time from the network, regardless of the device's clock. Used for places players can adjust the computer time to cheat: daily rewards, cooldowns, events. limited package.
 
 ## Usage
 
 ```csharp
-using RiseOn.Utility.Network;
+using RiseOn.Core.Network;
 
 DateTime utcNow = await NetworkTime.NowAsync();
 DateTime utcNow = await NetworkTime.NowAsync(timeoutSeconds: 5f, cancellationToken: token);

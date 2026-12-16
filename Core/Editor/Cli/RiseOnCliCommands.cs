@@ -3,8 +3,8 @@ using System.Threading.Tasks;
 using UnityEditor;
 using Unity.Pipeline.Commands;
 
-[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("RiseOn.Utility.Tests")]
-namespace RiseOn.Utility.Editor {
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("RiseOn.Core.Tests")]
+namespace RiseOn.Core.Editor {
     /// <summary>Thin Pipeline bridge. All behavior lives in IssueService so the settings UI and batch CLI share bytes and guards.</summary>
     internal static class RiseOnCliCommands {
         [CliCommand("riseon", "issues", "List setup issues from every registered RiseOn provider")]
@@ -23,7 +23,7 @@ namespace RiseOn.Utility.Editor {
             [CliArg("mode", "preview or apply")] string mode = "preview",
             [CliArg("expected-revision", "Revision returned by preview")] string expectedRevision = null,
             [CliArg("request-id", "Idempotency key")] string requestId = null) {
-            if (string.Equals(mode, "preview", StringComparison.OrdinalIgnoreCase)) return IssueService.Preview(action, input);
+            if (string.Equals(mode, "preview", StringComparison.OrdinalIgnoreCase)) return await IssueService.PreviewAsync(action, input);
             if (!string.Equals(mode, "apply", StringComparison.OrdinalIgnoreCase)) return new ActionResult { status = "unsupportedMode", errorCode = "unsupportedMode", message = mode };
             return await IssueService.ApplyAsync(action, input, expectedRevision, requestId);
         }

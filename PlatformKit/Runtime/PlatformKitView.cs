@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utility.PlatformKit
+namespace RiseOn.Core.PlatformKit
 {
     internal static class PlatformKitView
     {

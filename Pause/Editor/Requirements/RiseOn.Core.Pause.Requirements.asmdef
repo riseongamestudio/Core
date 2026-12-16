@@ -1,0 +1,11 @@
+{
+  "name": "RiseOn.Core.Pause.Requirements",
+  "rootNamespace": "RiseOn.Core.Pause.Requirements",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [],
+  "autoReferenced": false,
+  "noEngineReferences": true
+}

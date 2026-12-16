@@ -8,7 +8,7 @@ using System.IO;
 using System.Text;
 using System.Linq;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// The package changes settings pages ask for, one at a time, as Unity's Package Manager window takes one: from the press until the Package Manager is done, every button that changes packages waits, since the Package Manager resolves every package again before anything compiles, and the one pressed spins in place of its text.<br/>
     /// Durable requests reconcile the exact requested state after a domain reload.

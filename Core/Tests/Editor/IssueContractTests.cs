@@ -1,6 +1,6 @@
 ﻿using NUnit.Framework;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class IssueContractTests {
         [Test]
         public void StableIdDoesNotDependOnDisplayText() {

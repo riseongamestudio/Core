@@ -1,0 +1,22 @@
+{
+  "name": "RiseOn.Core.LitMotion.Editor",
+  "rootNamespace": "RiseOn.Core.LitMotion.Editor",
+  "references": [
+    "RiseOn.Core.LitMotion",
+    "RiseOn.Core.Editor",
+    "LitMotion"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

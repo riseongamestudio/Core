@@ -6,7 +6,7 @@ using Sirenix.OdinInspector.Editor.ValueResolvers;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Odin's [ValueDropdown] on a single value opens the pick window of <see cref="ChoiceFieldUtility"/>, as every enum field does, rather than Odin's selector: the attribute and its values member stay Odin's.<br/>
     /// Just above Odin's own drawer (2002); a list carrying it is still Odin's, which also adds its items.

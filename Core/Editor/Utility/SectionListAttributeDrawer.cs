@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.OdinInspector.Editor.ValueResolvers;
 using Sirenix.Utilities.Editor;
@@ -9,7 +9,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>Draws <see cref="SectionListAttribute"/>: a <see cref="Section"/> with the items as <see cref="SectionRows"/> rows.</summary>
     internal sealed class SectionListAttributeDrawer<TList, TElement> : OdinAttributeDrawer<SectionListAttribute, TList> where TList : IList<TElement> {
         private readonly SectionRows rows = new();

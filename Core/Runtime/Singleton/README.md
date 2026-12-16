@@ -1,6 +1,6 @@
 # Singleton
 
-[← RiseOn.Utility](../../README.md)
+[← RiseOn.Core](../../README.md)
 
 MonoBehaviour only has one version in the game, accessible via class or interface.
 

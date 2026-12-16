@@ -1,4 +1,4 @@
-﻿namespace RiseOn.Utility {
+﻿namespace RiseOn.Core {
     /// <summary>Font-independent marks shared by UI Toolkit and uGUI.</summary>
     public enum IconShape {
         Check,

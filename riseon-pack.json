@@ -1,41 +1,41 @@
 {
   "schemaVersion": 1,
-  "repository": "riseongamestudio/Utility",
+  "repository": "riseongamestudio/Core",
   "packages": [
     {
-      "name": "com.riseon.utility",
+      "name": "com.riseon.core",
       "path": "Core",
-      "namespace": "RiseOn.Utility"
+      "namespace": "RiseOn.Core"
     },
     {
-      "name": "com.riseon.utility.litmotion",
+      "name": "com.riseon.core.litmotion",
       "path": "LitMotion",
-      "namespace": "RiseOn.Utility.LitMotion"
+      "namespace": "RiseOn.Core.LitMotion"
     },
     {
-      "name": "com.riseon.utility.network",
+      "name": "com.riseon.core.network",
       "path": "Network",
-      "namespace": "RiseOn.Utility.Network"
+      "namespace": "RiseOn.Core.Network"
     },
     {
-      "name": "com.riseon.utility.pause",
+      "name": "com.riseon.core.pause",
       "path": "Pause",
-      "namespace": "RiseOn.Utility.Pause"
+      "namespace": "RiseOn.Core.Pause"
     },
     {
-      "name": "com.riseon.utility.platformkit",
+      "name": "com.riseon.core.platformkit",
       "path": "PlatformKit",
-      "namespace": "RiseOn.Utility.PlatformKit"
+      "namespace": "RiseOn.Core.PlatformKit"
     },
     {
-      "name": "com.riseon.utility.renderers",
-      "path": "Renderers",
-      "namespace": "RiseOn.Utility.Renderers"
+      "name": "com.riseon.core.renderer",
+      "path": "Renderer",
+      "namespace": "RiseOn.Core.Renderer"
     },
     {
-      "name": "com.riseon.utility.ui",
+      "name": "com.riseon.core.ui",
       "path": "UI",
-      "namespace": "RiseOn.Utility.UI"
+      "namespace": "RiseOn.Core.UI"
     }
   ]
 }

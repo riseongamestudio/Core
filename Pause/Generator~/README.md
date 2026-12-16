@@ -3,7 +3,7 @@
 Maintainer uses .NET SDK **8.0.408**, Roslyn **4.3.1**. Reviewer runs in this directory:
 
 ```powershell
-dotnet restore RiseOn.Utility.Pause.Generator.csproj --locked-mode
+dotnet restore RiseOn.Core.Pause.Generator.csproj --locked-mode
 ../tools~/build-generator.ps1 -Check
 dotnet restore Tests/GeneratorChecks.csproj --locked-mode
 dotnet run --project Tests/GeneratorChecks.csproj -c Release --no-restore

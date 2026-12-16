@@ -1,0 +1,15 @@
+{
+  "name": "RiseOn.Core.Pause.Editor",
+  "rootNamespace": "RiseOn.Core.Pause.Editor",
+  "references": [
+    "RiseOn.Core.Pause",
+    "RiseOn.Core.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "autoReferenced": true
+}

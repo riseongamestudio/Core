@@ -1,6 +1,6 @@
 # SafeArea (temporary)
 
-Dev UI uses `RiseOn.Utility.UI.SafeArea` to keep content away from notches, Dynamic Island, punch-hole and system bar follow Unity's safe area rectangle. This component is the temporary ** solution for Unity 6000.3**; When the project is upgraded to Unity 6.7, switch to it `UnityEngine.UI.SafeArea` of uGUI 2.6. [README package](../../README.md).
+Dev UI uses `RiseOn.Core.UI.SafeArea` to keep content away from notches, Dynamic Island, punch-hole and system bar follow Unity's safe area rectangle. This component is the temporary ** solution for Unity 6000.3**; When the project is upgraded to Unity 6.7, switch to it `UnityEngine.UI.SafeArea` of uGUI 2.6. [README package](../../README.md).
 
 ## Set container
 

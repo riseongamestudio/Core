@@ -1,3 +1,3 @@
 ﻿using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("RiseOn.Utility.PlatformKit.Tests")]
+[assembly: InternalsVisibleTo("RiseOn.Core.PlatformKit.Tests")]

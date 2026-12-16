@@ -1,0 +1,29 @@
+{
+  "name": "RiseOn.Core.Tests",
+  "rootNamespace": "RiseOn.Core.Tests",
+  "references": [
+    "RiseOn.Core.Editor",
+    "RiseOn.Core",
+    "RiseOn.Core.TestSupport",
+    "RiseOn.Core.Cli.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Sirenix.OdinInspector.Attributes.dll",
+    "Sirenix.OdinInspector.Editor.dll",
+    "Sirenix.Utilities.Editor.dll",
+    "Sirenix.Utilities.dll",
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": false
+}

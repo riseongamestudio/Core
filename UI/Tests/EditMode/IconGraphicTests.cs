@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace RiseOn.Utility.UI.Tests.EditMode {
+namespace RiseOn.Core.UI.Tests.EditMode {
     public class IconGraphicTests {
         [Test]
         public void MaterialUsesSharedPathsAndShaderIsIncluded() {

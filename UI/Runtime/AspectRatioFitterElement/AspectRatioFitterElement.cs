@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace RiseOn.Utility.UI {
+namespace RiseOn.Core.UI {
     [RequireComponent(typeof(RectTransform))]
     public class AspectRatioFitterElement : UIBehaviour, ILayoutElement {
         public enum AspectModeId {

@@ -7,12 +7,12 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using NUnit.Framework;
-using RiseOn.Utility.Editor;
+using RiseOn.Core.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.TestTools;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class AiRootTests {
         [TestCase(RuntimePlatform.WindowsEditor, "powershell.exe", "irm https://unity.com/install.ps1 | iex")]
         [TestCase(RuntimePlatform.OSXEditor, "/bin/bash", "curl -fsSL https://unity.com/install.sh | bash")]
@@ -31,7 +31,7 @@ namespace RiseOn.Utility.Tests {
             public string DisplayName => Id;
             public IEnumerable<IssueDescriptor> Collect(IssueCollectContext context) => Array.Empty<IssueDescriptor>();
         }
-        static IUtilityAction Action(string id, Func<Input, ActionResult> apply = null) => new TypedUtilityAction<Input>(new ActionDescriptor { id = id, inputSchema = "{\"value\":\"integer\"}" }, _ => null, apply ?? (_ => new ActionResult { status = "noOp" }));
+        static ICoreAction Action(string id, Func<Input, ActionResult> apply = null) => new TypedCoreAction<Input>(new ActionDescriptor { id = id, inputSchema = "{\"value\":\"integer\"}" }, _ => null, apply ?? (_ => new ActionResult { status = "noOp" }));
         [Test] public void ProviderRegistrationIsAtomicForDuplicateExecutableIds() {
             var provider = new Provider(); var id = provider.Id + ".set";
             Assert.Throws<InvalidOperationException>(() => ProviderRegistry.Register(provider, Action(id), Action(id.ToUpperInvariant())));
@@ -75,7 +75,7 @@ namespace RiseOn.Utility.Tests {
             // A typed wrapper implements both modes; use an untyped sync-only implementation for the registration check.
             Assert.Throws<ArgumentException>(() => ProviderRegistry.Register<EmptyActionInput>(new SyncOnlyAction()));
         }
-        sealed class SyncOnlyAction : IUtilityAction {
+        sealed class SyncOnlyAction : ICoreAction {
             public ActionDescriptor Descriptor { get; } = new() { id = "test.invalid.async", asynchronous = true };
             public ActionPlan Preview(string json) => new();
             public ActionResult Apply(ActionPlan plan, string revision) => new();
@@ -87,8 +87,8 @@ namespace RiseOn.Utility.Tests {
         }
         [Test] public void EveryRegisteredActionOwnsItsSchemaAndStrictBoundary() {
             foreach (var action in ProviderRegistry.Actions) {
-                Assert.That(action, Is.InstanceOf<ITypedUtilityAction>(), action.Descriptor.id);
-                var typed = (ITypedUtilityAction)action;
+                Assert.That(action, Is.InstanceOf<ITypedCoreAction>(), action.Descriptor.id);
+                var typed = (ITypedCoreAction)action;
                 Assert.That(action.Descriptor.inputSchema, Is.EqualTo(ActionInput.Schema(typed.InputType)), action.Descriptor.id);
                 var schema = Newtonsoft.Json.Linq.JObject.Parse(action.Descriptor.inputSchema);
                 foreach (var field in ActionInput.Fields(typed.InputType)) {
@@ -175,7 +175,7 @@ namespace RiseOn.Utility.Tests {
                     case "fence-bom": File.WriteAllText(path, "~~~\nUser example\n", new UTF8Encoding(true)); break;
                     case "invalid": File.WriteAllBytes(path, new byte[] { 65, 255, 66 }); break;
                     case "utf16": File.WriteAllText(path, "User", Encoding.Unicode); break;
-                    case "foreign": File.WriteAllText(path, UtilityActions.MergeMarkedBlock("User", "Changed", "v1")); break;
+                    case "foreign": File.WriteAllText(path, CoreActions.MergeMarkedBlock("User", "Changed", "v1")); break;
                     case "directory": Directory.CreateDirectory(path); break;
                     case "parent": File.WriteAllText(Path.Combine(root, ".agents"), "User"); break;
                     case "skill-bom":
@@ -188,7 +188,7 @@ namespace RiseOn.Utility.Tests {
                         break;
                 }
                 string[] Snapshot() => Directory.GetFileSystemEntries(root, "*", SearchOption.AllDirectories)
-                    .OrderBy(p => p, StringComparer.Ordinal).Select(p => p + ":" + UtilityActions.Hash(p)).ToArray();
+                    .OrderBy(p => p, StringComparer.Ordinal).Select(p => p + ":" + CoreActions.Hash(p)).ToArray();
                 var before = Snapshot();
                 Assert.That(AiInstallAction.IsCurrent(root, out _), Is.False);
                 Assert.That(AiInstallAction.Install(root).status, Is.EqualTo("needsInput"));
@@ -209,7 +209,7 @@ namespace RiseOn.Utility.Tests {
                 var text = "~~~text\r\n" + line + "\r\n";
                 if (scenario is "legacy" or "current") {
                     var body = scenario == "legacy" ? "Use the installed RiseOn setup guide and skills. Discover setup capabilities from the project, preview mutations, apply with the returned revision, and collect issues again." : "Read Docs/AI/RiseOnSetup.md and the riseon-setup skill in this project. Discover registered actions, preview mutations, apply with the returned revision, then collect issues again.";
-                    text += UtilityActions.MergeMarkedBlock("", body, "v1") + "~~~\n";
+                    text += CoreActions.MergeMarkedBlock("", body, "v1") + "~~~\n";
                 }
                 File.WriteAllText(path, text, new UTF8Encoding(false));
                 var before = File.ReadAllBytes(path);
@@ -231,31 +231,31 @@ namespace RiseOn.Utility.Tests {
             Assert.That(text, Does.StartWith("---\nname: riseon-setup\n").And.Contain("\n---\n\n"));
             Assert.That(AiInstallAction.CanReplace(text, text), Is.True);
             foreach (var newline in new[] { "\n", "\r\n" }) {
-                var previous = "<!-- RISEON-AI-MANAGED " + UtilityActions.HashText(source) + " -->" + newline + source;
+                var previous = "<!-- RISEON-AI-MANAGED " + CoreActions.HashText(source) + " -->" + newline + source;
                 Assert.That(AiInstallAction.CanReplace(previous, text), Is.True);
                 Assert.That(AiInstallAction.CanReplace(previous + "edit", text), Is.False);
             }
             Assert.That(AiInstallAction.CanReplace(text.Replace("Discover", "Custom"), text), Is.False);
-            var block = UtilityActions.MergeMarkedBlock("User-owned instructions  ", "Old guide", "v1");
+            var block = CoreActions.MergeMarkedBlock("User-owned instructions  ", "Old guide", "v1");
             Assert.That(block, Does.StartWith("User-owned instructions  "));
-            Assert.That(UtilityActions.MarkedBlockDrift(block + block), Is.True);
-            Assert.That(UtilityActions.MarkedBlockDrift(block.Replace("Old guide", "Old guide ")), Is.True);
-            Assert.That(UtilityActions.MergeMarkedBlock(block + block, "Next", "v1"), Is.EqualTo(block + block));
+            Assert.That(CoreActions.MarkedBlockDrift(block + block), Is.True);
+            Assert.That(CoreActions.MarkedBlockDrift(block.Replace("Old guide", "Old guide ")), Is.True);
+            Assert.That(CoreActions.MergeMarkedBlock(block + block, "Next", "v1"), Is.EqualTo(block + block));
         }
         [Test] public void ManagedBlockUpdatesByIdentityWithoutDuplicatingAndPreservesEdits() {
-            var first = UtilityActions.MergeMarkedBlock("User text", "Old guide", "v1");
-            var next = UtilityActions.MergeMarkedBlock(first, "New guide", "v1");
+            var first = CoreActions.MergeMarkedBlock("User text", "Old guide", "v1");
+            var next = CoreActions.MergeMarkedBlock(first, "New guide", "v1");
             Assert.That(next.Split(new[] { "RISEON-AI-BEGIN" }, StringSplitOptions.None).Length, Is.EqualTo(2)); Assert.That(next, Does.Contain("User text").And.Contain("New guide"));
-            var edited = first.Replace("Old guide", "User edit"); Assert.That(UtilityActions.MarkedBlockDrift(edited), Is.True); Assert.That(UtilityActions.MergeMarkedBlock(edited, "New", "v1"), Is.EqualTo(edited));
+            var edited = first.Replace("Old guide", "User edit"); Assert.That(CoreActions.MarkedBlockDrift(edited), Is.True); Assert.That(CoreActions.MergeMarkedBlock(edited, "New", "v1"), Is.EqualTo(edited));
         }
         [Test] public void CliVersionProbeIgnoresImplicitAndRelativeDirectories() {
             var path = string.Join(Path.PathSeparator.ToString(), "", ".", "..", "bin", "C:bin", "\\relative", "~", "");
-            Assert.That(UtilityActions.CliVersionStart(path, EditorApplication.applicationPath), Is.Null);
-            Assert.That(UtilityActions.CliVersionStart(null, EditorApplication.applicationPath), Is.Null);
+            Assert.That(CoreActions.CliVersionStart(path, EditorApplication.applicationPath), Is.Null);
+            Assert.That(CoreActions.CliVersionStart(null, EditorApplication.applicationPath), Is.Null);
         }
         [Test] public void CliVersionProbeSkipsEditorAndUsesFirstAbsoluteInstallation() {
-            Assert.That(UtilityActions.IsMacEditorImage("/Applications/Unity.app/Contents/MacOS/unity"), Is.True);
-            Assert.That(UtilityActions.IsMacEditorImage("/Users/dev/Unity/bin/unity"), Is.False);
+            Assert.That(CoreActions.IsMacEditorImage("/Applications/Unity.app/Contents/MacOS/unity"), Is.True);
+            Assert.That(CoreActions.IsMacEditorImage("/Users/dev/Unity/bin/unity"), Is.False);
             var windows = Path.DirectorySeparatorChar == '\\';
             var root = Path.Combine(Path.GetTempPath(), "RiseOn CLI " + Guid.NewGuid().ToString("N"));
             var editor = Path.Combine(root, "Unity Editor", windows ? "Unity.exe" : "unity");
@@ -267,14 +267,14 @@ namespace RiseOn.Utility.Tests {
                     File.WriteAllBytes(file, Array.Empty<byte>());
                 }
                 var editorDir = Path.GetDirectoryName(editor);
-                Assert.That(UtilityActions.CliVersionStart(editorDir, editor), Is.Null);
+                Assert.That(CoreActions.CliVersionStart(editorDir, editor), Is.Null);
                 if (!windows) {
                     // Empty files do not have an execute bit. They must not shadow a future CLI installation.
-                    Assert.That(UtilityActions.CliVersionStart(Path.GetDirectoryName(first) + ":" + Path.GetDirectoryName(second), editor), Is.Null);
+                    Assert.That(CoreActions.CliVersionStart(Path.GetDirectoryName(first) + ":" + Path.GetDirectoryName(second), editor), Is.Null);
                     return;
                 }
                 var search = editorDir + ";.;;C:bin;\\tools;\"" + Path.GetDirectoryName(first) + "\";" + Path.GetDirectoryName(second);
-                var start = UtilityActions.CliVersionStart(search, editor);
+                var start = CoreActions.CliVersionStart(search, editor);
                 Assert.That(start.FileName, Is.EqualTo(first));
                 Assert.That(start.Arguments, Is.EqualTo("--version"));
                 Assert.That(start.UseShellExecute, Is.False);
@@ -287,14 +287,14 @@ namespace RiseOn.Utility.Tests {
                 if (Directory.Exists(root)) Directory.Delete(root);
             }
         }
-        [Test] public void CliCompatibilityUsesCliVersionRatherThanEditorVersion() { Assert.That(UtilityActions.IsSupportedCliVersion("1.0.0"), Is.True); Assert.That(UtilityActions.IsSupportedCliVersion("1.1.0"), Is.False); Assert.That(UtilityActions.IsSupportedCliVersion("6000.3.19"), Is.False); }
+        [Test] public void CliCompatibilityUsesCliVersionRatherThanEditorVersion() { Assert.That(CoreActions.IsSupportedCliVersion("1.0.0"), Is.True); Assert.That(CoreActions.IsSupportedCliVersion("1.1.0"), Is.False); Assert.That(CoreActions.IsSupportedCliVersion("6000.3.19"), Is.False); }
         [Test] public void PackageReconciliationRequiresRequestedVersionAndIdentity() {
             Assert.That(PackageJobs.MatchesVersion("com.test@999.0.0", "com.test", "1.0.0", "com.test@1.0.0"), Is.False);
             Assert.That(PackageJobs.MatchesVersion("com.test@1.0.0", "com.test", "1.0.0", "com.test@1.0.0"), Is.True);
             Assert.That(PackageJobs.MatchesVersion("com.test", "com.test", "1.0.0", "com.test@1.0.0"), Is.True);
             Assert.That(PackageJobs.MatchesVersion("com.test@1.0.0", "com.other", "1.0.0", "com.other@1.0.0"), Is.False);
         }
-        sealed class AsyncAction : IAsyncUtilityAction {
+        sealed class AsyncAction : IAsyncCoreAction {
             internal readonly TaskCompletionSource<ActionResult> completion = new();
             public ActionDescriptor Descriptor { get; } = new() { id = "test.async." + Guid.NewGuid().ToString("N"), asynchronous = true };
             public ActionPlan Preview(string json) => new();
@@ -351,15 +351,17 @@ namespace RiseOn.Utility.Tests {
         }
         [UnityTest] public IEnumerator PackageActionPropagatesFailureInsteadOfReportingApplied() {
             var writer = PackageJobs.WriteDurable;
+            var local = Path.Combine(Path.GetTempPath(), "riseon-persist-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(local);
+            File.WriteAllText(Path.Combine(local, "package.json"), "{\"name\":\"com.riseon.test.adapter\",\"version\":\"1.0.0\"}");
             try {
                 PackageJobs.WriteDurable = (_, _) => throw new IOException("injected package persistence failure");
-                var plan = IssueService.Preview("utils.pack.change", "{\"add\":[\"com.riseon.test.adapter\"]}");
+                var plan = IssueService.Preview("utils.pack.change", ActionInput.Serialize(new PackageChangeInput { add = new[] { "file:" + local } }));
                 LogAssert.Expect(LogType.Error, new Regex("did not start: durable job could not be saved"));
                 var pending = IssueService.ApplyPlanAsync(plan, plan.revision);
                 while (!pending.IsCompleted) yield return null;
                 Assert.That(pending.Result.status, Is.EqualTo("partialFailure"));
                 Assert.That(pending.Result.errorCode, Is.EqualTo("packageJobFailed"));
-            } finally { PackageJobs.End(); PackageJobs.WriteDurable = writer; }
+            } finally { PackageJobs.End(); PackageJobs.WriteDurable = writer; Directory.Delete(local, true); }
         }
     }
 }

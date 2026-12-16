@@ -3,7 +3,7 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Draws a <see cref="DirectionExt"/> on one row after its label: the direction, then, for a custom one, its angle.<br/>
     /// While the direction is <see cref="Direction.Custom"/>, an arrow sets the angle by dragging around it, next to a field for exact degrees.

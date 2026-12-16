@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     public static class ObjectUtility {
         /// <returns>True if <see cref="go"/> is actually in playing mode.<br/>(some case like: open prefab stage when in playing mode)</returns>
         public static bool IsPlaying(this GameObject go) {

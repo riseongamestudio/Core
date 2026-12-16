@@ -1,8 +1,8 @@
 ﻿using System.Linq;
 using NUnit.Framework;
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public class SearchMetadataTests {
         [Test] public void BuildTreeCopiesMetadataIncludingNone() {
             var choices = new[] {

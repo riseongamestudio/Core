@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.IO;
-using RiseOn.Utility.PlatformKit.Editor;
+using RiseOn.Core.PlatformKit.Editor;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -9,7 +9,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.PlatformKit.Tests
+namespace RiseOn.Core.PlatformKit.Tests
 {
     internal sealed class PlatformKitContractTests
     {

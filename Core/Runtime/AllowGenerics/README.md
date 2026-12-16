@@ -1,6 +1,6 @@
 # AllowGenerics
 
-[← RiseOn.Utility](../../README.md)
+[← RiseOn.Core](../../README.md)
 
 Odin style selector for field `[SerializeReference]` does not list generic class when Cannot infer parameter from field type. For example, field type `IShape` is never sees `Tagged<T>`. Attach `[AllowGenerics]`, the check box will have those layers added, and select them asks for each parameter that the field does not determine.
 

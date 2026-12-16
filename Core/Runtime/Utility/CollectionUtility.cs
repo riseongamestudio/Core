@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     public static class CollectionUtility {
         #region Push | Pop | Peek
 

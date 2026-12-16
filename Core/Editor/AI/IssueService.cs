@@ -5,9 +5,12 @@ using System.Threading.Tasks;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
-    public interface IAsyncUtilityAction : IUtilityAction {
+namespace RiseOn.Core.Editor {
+    public interface IAsyncCoreAction : ICoreAction {
         Task<ActionResult> ApplyAsync(ActionPlan plan, string expectedRevision);
+    }
+    public interface IAsyncPreviewCoreAction {
+        Task<ActionPlan> PreviewAsync(string inputJson);
     }
     public static class IssueService {
         static bool applying;
@@ -35,9 +38,19 @@ namespace RiseOn.Utility.Editor {
             plan.actionId = actionId; plan.revision = Revision.Current(); plan.inputHash = PlanHash(plan);
             return plan;
         }
-        static string PlanHash(ActionPlan plan) => UtilityActions.HashText(plan.actionId + "\n" + plan.inputJson + "\n" + plan.revision + "\n" + plan.secretToken);
+        /// <summary>Metadata discovery is read-only; the returned plan binds the full install batch.</summary>
+        public static async Task<ActionPlan> PreviewAsync(string actionId, string inputJson) {
+            if (!ProviderRegistry.TryGetAction(actionId, out var action)) throw new ArgumentException("Unknown action: " + actionId);
+            if (action is not IAsyncPreviewCoreAction asynchronous) return Preview(actionId, inputJson);
+            var revision = Revision.Current();
+            var plan = await asynchronous.PreviewAsync(inputJson ?? "{}");
+            if (revision != Revision.Current()) throw new ArgumentException("The project changed during dependency discovery. Preview again.");
+            plan.actionId = actionId; plan.revision = revision; plan.inputHash = PlanHash(plan);
+            return plan;
+        }
+        static string PlanHash(ActionPlan plan) => CoreActions.HashText(plan.actionId + "\n" + plan.inputJson + "\n" + plan.revision + "\n" + plan.secretToken + "\n" + plan.preparationJson);
         static ActionResult Error(string code, string message = null) => new() { status = code, errorCode = code, message = message };
-        static ActionResult Validate(ActionPlan plan, string expectedRevision, out IUtilityAction action) {
+        static ActionResult Validate(ActionPlan plan, string expectedRevision, out ICoreAction action) {
             action = null;
             if (plan == null || string.IsNullOrWhiteSpace(expectedRevision)) return Error("invalidInput", "A preview plan and expected revision are required.");
             if (!ProviderRegistry.TryGetAction(plan.actionId, out action)) return Error("notFound", plan.actionId);
@@ -49,7 +62,7 @@ namespace RiseOn.Utility.Editor {
         }
         public static ActionResult ApplyPlan(ActionPlan plan, string expectedRevision) {
             var error = Validate(plan, expectedRevision, out var action); if (error != null) return error;
-            if (action is IAsyncUtilityAction && action.Descriptor.asynchronous) return Error("unsupportedMode", "This action requires ApplyPlanAsync.");
+            if (action is IAsyncCoreAction && action.Descriptor.asynchronous) return Error("unsupportedMode", "This action requires ApplyPlanAsync.");
             applying = true;
             try { return action.Apply(plan, expectedRevision); }
             catch (ArgumentException failure) { return Error("invalidInput", failure.Message); }
@@ -59,7 +72,7 @@ namespace RiseOn.Utility.Editor {
         public static async Task<ActionResult> ApplyPlanAsync(ActionPlan plan, string expectedRevision) {
             var error = Validate(plan, expectedRevision, out var action); if (error != null) return error;
             applying = true;
-            try { return action is IAsyncUtilityAction asynchronous ? await asynchronous.ApplyAsync(plan, expectedRevision) : action.Apply(plan, expectedRevision); }
+            try { return action is IAsyncCoreAction asynchronous ? await asynchronous.ApplyAsync(plan, expectedRevision) : action.Apply(plan, expectedRevision); }
             catch (ArgumentException failure) { return Error("invalidInput", failure.Message); }
             catch (Exception failure) { return Error("partialFailure", failure.Message); }
             finally { applying = false; }
@@ -67,7 +80,7 @@ namespace RiseOn.Utility.Editor {
         /// <summary>Editor workflows use one asynchronous entry point for synchronous and asynchronous actions.</summary>
         public static async Task<ActionResult> RunFromEditorAsync(string id, string inputJson = "{}") {
             ActionResult result;
-            try { var plan = Preview(id, inputJson); result = await ApplyPlanAsync(plan, plan.revision); }
+            try { var plan = await PreviewAsync(id, inputJson); result = await ApplyPlanAsync(plan, plan.revision); }
             catch (ArgumentException error) { result = Error("invalidInput", error.Message); }
             catch (Exception error) { result = Error("partialFailure", error.Message); }
             if (result.errorCode != null) Debug.LogError(result.message ?? result.status);

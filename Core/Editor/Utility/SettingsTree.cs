@@ -4,7 +4,7 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// A settings page's Odin tree over its settings asset: made for the asset, made again when another asset takes its place, each edit recorded for undo and written to disk through <see cref="DeferredSave"/>.<br/>
     /// Keep one per page and dispose it in the provider's deactivateHandler.

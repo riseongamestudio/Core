@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     internal static class EnumLabelUndoStateRegistry {
         private sealed class TargetState {
             public Object Target { get; }

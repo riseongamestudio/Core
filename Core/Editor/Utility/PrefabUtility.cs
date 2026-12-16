@@ -2,7 +2,7 @@
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     public static class PrefabUtility {
         public static GameObject GetRootPrefab(this Object obj) {
             if (obj is not GameObject go) {

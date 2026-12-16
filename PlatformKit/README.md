@@ -18,7 +18,7 @@ Platform-faithful UI stand-ins and system feedback for RiseOn package authors.
 |---|---|---|
 | Unity | 6000.3 | Editor and player APIs |
 | Odin Inspector | Licensed installation | Install from the Asset Store before importing; all RiseOn implementation and test assemblies require Odin |
-| `com.riseon.utility` | 7.0.0 | UPM dependency; shared Editor settings controls |
+| `com.riseon.core` | 7.0.0 | UPM dependency; shared Editor settings controls |
 | `com.unity.modules.uielements` | 1.0.0 | Built-in UPM dependency; drawn UI |
 | `com.unity.modules.androidjni` | 1.0.0 | Built-in UPM dependency; Android bridge |
 
@@ -32,12 +32,12 @@ Add the RiseOn scoped registry and package to `Packages/manifest.json`. Version 
   "scopedRegistries": [
     { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
-  "dependencies": { "com.riseon.utility.platformkit": "2.0.0" }
+  "dependencies": { "com.riseon.core.platformkit": "2.0.0" }
 }
 ```
 <!-- /riseon:self-install -->
 
-Git installation: `https://github.com/riseongamestudio/Utility.git?path=/PlatformKit`.
+Git installation: `https://github.com/riseongamestudio/Core.git?path=/PlatformKit`.
 Local installation: `file:D:/Unity/Projects/Utility/PlatformKit` (use the PlatformKit worktree path when that branch is checked out separately).
 
 ## Overview
@@ -47,7 +47,7 @@ Call PlatformKit on Unity's main thread. Native-backed alerts use the OS on Andr
 ## Quick start
 
 ```csharp
-using RiseOn.Utility.PlatformKit;
+using RiseOn.Core.PlatformKit;
 using UnityEngine.UIElements;
 
 var sheet = new PlatformSheet();

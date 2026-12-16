@@ -1,8 +1,8 @@
-# RiseOn.Utility
+# RiseOn.Core
 
 Shared utilities for Unity games: `Singleton`, `Bounds2D`, extensions and utility classes for common vector, transform, collection, Undo, and UnityEvent operations, Odin attributes, and Editor tools.
 
-Package `com.riseon.utility`, namespace `RiseOn.Utility`.
+Package `com.riseon.core`, namespace `RiseOn.Core`.
 
 ## Contents
 
@@ -32,11 +32,11 @@ Package `com.riseon.utility`, namespace `RiseOn.Utility`.
 | `com.unity.pipeline` 1.0.1 | Resolved automatically from package.json | Editor command registration |
 | `com.unity.nuget.newtonsoft-json` 3.2.2 | Resolved automatically from package.json | Typed action input and validation |
 
-Odin is not available on UPM so it must be installed in the project first. If Odin is missing, the project reports an error from `RiseOn.Utility.Requirements`.
+Odin is not available on UPM so it must be installed in the project first. If Odin is missing, the project reports an error from `RiseOn.Core.Requirements`.
 
 ## Installation
 
-For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup.md). Start with Unity CLI 1.0.x. Use the Utility provider ID `utils` for discovery. Preview the guide installation action before applying it to a project.
+For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup.md). Start with Unity CLI 1.0.x. Use the Core provider ID `utils` for discovery. Preview the guide installation action before applying it to a project.
 
 **Registry RiseOn**: add RiseOn registry with scope `com.riseon` `Packages/manifest.json`, then add package:
 
@@ -51,7 +51,7 @@ For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup
     }
   ],
   "dependencies": {
-    "com.riseon.utility": "7.0.0"
+    "com.riseon.core": "7.0.0"
   }
 }
 ```
@@ -60,10 +60,10 @@ For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup
 **Git URL**: *Package Manager → + → Add package from git URL*:
 
 ```
-https://github.com/riseongamestudio/Utility.git?path=/Core
+https://github.com/riseongamestudio/Core.git?path=/Core
 ```
 
-**Local directory**: `"com.riseon.utility": "file:D:/path/to/Utility/Core"`.
+**Local directory**: `"com.riseon.core": "file:D:/path/to/Core/Core"`.
 
 ## Overview
 
@@ -71,12 +71,12 @@ Package includes two assemblies:
 
 | Assembly | Content |
 |---|---|
-| `RiseOn.Utility` | `Singleton`, `Bounds2D`, attributes, extensions, utils. Runs both in game and Editor |
-| `RiseOn.Utility.Editor` | Drawer for attributes, tool Editor, search window. Only available in Editor |
+| `RiseOn.Core` | `Singleton`, `Bounds2D`, attributes, extensions, utils. Runs both in game and Editor |
+| `RiseOn.Core.Editor` | Drawer for attributes, tool Editor, search window. Only available in Editor |
 
 Many functions for editing data in the Editor (Undo, dirty, persistent listener, gizmo drawing) is placed in the assembly runtime to be called directly from the component, Odin button or `OnDrawGizmos` without `#if UNITY_EDITOR`. In the build, they are either removed from the call, or do nothing.
 
-Two packages in the same repo built on this platform: [Utility UI](https://github.com/riseongamestudio/Utility/blob/main/UI/README.md) (UGUI) and [Utility Renderers](https://github.com/riseongamestudio/Utility/blob/main/Renderers/README.md) (SpriteRenderer, 2D rendering order).
+Two packages in the same repo built on this platform: [Core UI](https://github.com/riseongamestudio/Core/blob/main/UI/README.md) (UGUI) and [Core Renderer](https://github.com/riseongamestudio/Core/blob/main/Renderer/README.md) (SpriteRenderer, 2D rendering order).
 
 ## Quick start
 
@@ -85,7 +85,7 @@ Two packages in the same repo built on this platform: [Utility UI](https://githu
 The class that only has one copy in the game inherits `Singleton<T>`:
 
 ```csharp
-using RiseOn.Utility;
+using RiseOn.Core;
 using UnityEngine;
 
 public class GameManager : Singleton<GameManager> {
@@ -106,7 +106,7 @@ Singleton is also accessible via interface (`IAudio.Ins`), with options `DontDes
 
 ### Icon vector
 
-Dev writes UI Toolkit in runtime, simulates Editor or Settings for use `IconElement` from `RiseOn.Utility`. Dev sets `style.width`/`style.height` according to layout; icon is located in the middle of the largest square in the content rect and receives color from `style.color` (including color inherited from parent and semi-transparent alpha at stroke intersection). Dev sets `DiskColor` when a round disk base is needed.
+Dev writes UI Toolkit in runtime, simulates Editor or Settings for use `IconElement` from `RiseOn.Core`. Dev sets `style.width`/`style.height` according to layout; icon is located in the middle of the largest square in the content rect and receives color from `style.color` (including color inherited from parent and semi-transparent alpha at stroke intersection). Dev sets `DiskColor` when a round disk base is needed.
 
 ```csharp
 var done = new IconElement(IconShape.Check) { DiskColor = new Color(0.13f, 0.63f, 0.32f) };
@@ -116,11 +116,11 @@ done.style.color = Color.white;
 root.Add(done);
 ```
 
-Dev uses UXML to create `RiseOn.Utility.IconElement` and set `shape`, `disk-color`; dev uses USS to set `color`, `width`, `height`. Icon only draws, ignores pointer by default; dev put it in a Button with a suitable tooltip/name for the operation.
+Dev uses UXML to create `RiseOn.Core.IconElement` and set `shape`, `disk-color`; dev uses USS to set `color`, `width`, `height`. Icon only draws, ignores pointer by default; dev put it in a Button with a suitable tooltip/name for the operation.
 
 Dev selects `Check`, `Close`, `Clock`, `ChevronRight`, `ChevronLeft`, `ArrowUp`, `ArrowDown`, `ArrowRight`, `MoveVertical`, `TriangleRight` or `TriangleDown`. Dev set `DiskColor = Color.clear` to only draw strokes. Icons use standardized paths, circular stroke and anti-aliasing of [Painter2D](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/UIElements.Painter2D.html).
 
-Dev writes IMGUI using `Section.Icon`/`Section.IconButton` with Odin `SdfIconType` ([instructions](Editor/Utility/README.md)). Dev writes uGUI using `IconGraphic` in [Utility.UI](https://github.com/riseongamestudio/Utility/blob/main/UI/README.md#icon-vector). Content writers keep ratings, contractions, and meaningful characters in sentences.
+Dev writes IMGUI using `Section.Icon`/`Section.IconButton` with Odin `SdfIconType` ([instructions](Editor/Utility/README.md)). Dev writes uGUI using `IconGraphic` in [Core.UI](https://github.com/riseongamestudio/Core/blob/main/UI/README.md#icon-vector). Content writers keep ratings, contractions, and meaningful characters in sentences.
 
 ### Utility
 
@@ -150,7 +150,7 @@ Create object, change parent, add component, attach persistent listener to Unity
 
 Dev writes settings page using `SettingsTree.Draw(asset)` or folder `SettingsTree.Begin(asset)`/`End()` to long Odin label showing ellipsis and tooltip full name, keep description `[Tooltip]`/`[LabelText]`. Dev individually wrapped the Odin tree inside `using var page = SettingsPage.Begin()` to receive and process. Dev uses `Section` for bar label; dev draws `GUI.Label` exclusively using `Section.CutLabel` and transmits `GUIContent` has the full name tooltip ([instructions](Editor/Utility/README.md)).
 
-The maintainer runs `RiseOn.Utility.Tests` in EditMode and `RiseOn.Utility.PlayMode.Tests` in PlayMode has graphics. Used by maintenance people desktop hidden when running test window; test PlayMode reads pixels from RenderTexture and checks light/dark tint, centering and anti-aliasing.
+The maintainer runs `RiseOn.Core.Tests` in EditMode and `RiseOn.Core.PlayMode.Tests` in PlayMode has graphics. Used by maintenance people desktop hidden when running test window; test PlayMode reads pixels from RenderTexture and checks light/dark tint, centering and anti-aliasing.
 
 ### Tool Editor
 
@@ -182,7 +182,7 @@ How to use each tool: [Tool in Editor](Editor/Tools/README.md).
 | Select value | All enum cells, both Odin and Unity, and all cells `[ValueDropdown]` of a drop-down open value `ChoiceSearchWindow`; `ChoiceFieldUtility` for hand drawing box | [Editor/Utility](Editor/Utility/README.md#select-value-choicefieldutility) |
 | Utility Editor | `PrefabUtility`, `InspectorPropertyUtility`, `RectFieldUtility`, `InlineEditorImitator` for writer drawer; `SettingsPage`, `SettingsTree`, `SettingsAssetUtility`, `SettingsAssetInspector`, `Section`, `SectionRows`, `SectionTabs`, shared cells (`PlatformFieldUtility`, `PlatformMarks`, `HelpBoxUtility`, `ScriptUtility`, `SpinnerUtility`), `RepaintUtility`, `IssueDescriptor`, `IssueService`, `SettingsFocus`, `PackAdapters`, `PackageRow`, `PackageJobs`, `DeferredSave`, `AssetFindUtility` for settings and inspector pages; `PixelUtility` for hand drawing control | [Editor/Utility](Editor/Utility/README.md) |
 
-The test writer references assembly Editor `RiseOn.Utility.TestSupport`, then uses `using var guard = new RiseOn.Utility.TestSupport.FileGuard(paths);` for files under Assets. Assembly support is outside of Tests; consumers do not need to add Utility to manifest.testables. The maintainer runs `tools/test_code_rename.py` and `tools/test_code_rename_conditions.py` with `--unity-data <Editor/Data> --workdir <test-directory-outside-repository>`, then runs EditMode `RiseOn.Utility.Tests` and PlayMode according to the pack process.
+The test writer references assembly Editor `RiseOn.Core.TestSupport`, then uses `using var guard = new RiseOn.Core.TestSupport.FileGuard(paths);` for files under Assets. Assembly support is outside of Tests; consumers do not need to add Utility to manifest.testables. The maintainer runs `tools/test_code_rename.py` and `tools/test_code_rename_conditions.py` with `--unity-data <Editor/Data> --workdir <test-directory-outside-repository>`, then runs EditMode `RiseOn.Core.Tests` and PlayMode according to the pack process.
 
 ## UI Toolkit control themes
 
@@ -195,3 +195,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 MIT; see [LICENSE.md](LICENSE.md).
+
+### Naming shared helpers
+
+Use the singular suffix `Utility` for a static group of related operations, including extension methods. Keep overloads and paired conversions together regardless of whether their first parameter uses `this`. For example, `UndoUtility` owns both the single-object extension and the multi-object overload. The package and namespace are `Core`.

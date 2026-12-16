@@ -1,8 +1,8 @@
 # Utility
 
-[← RiseOn.Utility](../../README.md)
+[← RiseOn.Core](../../README.md)
 
-Static class `Utility`, all in namespace `RiseOn.Utility`. Mostly extension method, called directly on the object; The rest are called by class name.
+Static class `Utility`, all in namespace `RiseOn.Core`. Mostly extension method, called directly on the object; The rest are called by class name.
 
 - [Vector and Transform](#vector-and-transform)
 - [Polygon](#polygon)
@@ -246,6 +246,6 @@ Name is the function name of `Debug` prefixed by `With`, the parameters are iden
 - `context` is not required. Writing `this.WithLog("...")` in a `MonoBehaviour` then the value returns `this`, **no** right context: if you want to click log to jump to the object, pass `this` as `context`.
 - `result` is `null`, it must be typed: `((GameObject)null).WithLogWarning(...)`.
 - `WithLogAssertion` and `WithLogAssertionFormat` directly call the function of `Debug`, so they are also removed from the version. build does not have `UNITY_ASSERTIONS`. The value is still returned.
-- Extension on all types, so all variables see these functions in code suggestions when available `using RiseOn.Utility`.
+- Extension on all types, so all variables see these functions in code suggestions when available `using RiseOn.Core`.
 - Function `void` cannot be used: C# does not allow `return` to include an expression in function `void`. Write `if (cond) { Debug.LogWarning(...); return; }`.
 - Functions marked `[HideInCallstack]`: enable **Strip logging callstack** in menu Console , the call stack does not show `LogUtility` anymore.

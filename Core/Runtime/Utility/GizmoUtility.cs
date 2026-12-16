@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     /// <summary>
     /// Outlined lines drawn with <see cref="Gizmos"/>, so they follow <see cref="Gizmos.matrix"/> and gizmo visibility.<br/>
     /// Gizmo lines are always 1 pixel wide, so these have no width to set: the outline is two more 1-pixel lines, one pixel either side on screen.<br/>

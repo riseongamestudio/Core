@@ -3,7 +3,7 @@ using System.Linq;
 using UnityEditor;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Writes a settings asset to disk once no text field is being edited and no drop-down is open.<br/>
     /// Deferring the save avoids writing and reimporting the file on every keystroke or change in an open drop-down.<br/>

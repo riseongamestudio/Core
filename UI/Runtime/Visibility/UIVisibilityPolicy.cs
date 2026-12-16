@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace RiseOn.Utility.UI {
+namespace RiseOn.Core.UI {
     /// <summary>How a registered surface responds when the global UI is hidden.
     /// Show exempts only this registration; it cannot override a hidden ancestor.</summary>
     public enum UIVisibilityMode { Show, Hide, HideAndInteractable }

@@ -1,7 +1,7 @@
 ﻿using System.Globalization;
 using UnityEngine;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     public static class StringUtility {
         public static string UpcaseFirst(this string value) {
             return string.IsNullOrEmpty(value) ? value : char.ToUpperInvariant(value[0]) + value[1..];

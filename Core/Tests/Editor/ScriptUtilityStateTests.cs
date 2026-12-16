@@ -1,10 +1,10 @@
 ﻿using NUnit.Framework;
-using RiseOn.Utility.Editor;
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor;
+using RiseOn.Core.Editor.SearchWindow;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Tests {
+namespace RiseOn.Core.Tests {
     public sealed class ScriptUtilityStateTests {
         [TestCase(0, 0)]
         [TestCase(23, 37)]

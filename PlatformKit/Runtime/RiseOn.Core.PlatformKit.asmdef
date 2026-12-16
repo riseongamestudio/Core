@@ -1,0 +1,16 @@
+{
+  "name": "RiseOn.Core.PlatformKit",
+  "rootNamespace": "RiseOn.Core.PlatformKit",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ]
+}

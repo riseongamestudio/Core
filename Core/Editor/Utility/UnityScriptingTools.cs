@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>Resolve Roslyn and its matching runtime from this Unity installation.</summary>
     public static class UnityScriptingTools {
         public static (string Dotnet, string Compiler, string Framework) Resolve() {

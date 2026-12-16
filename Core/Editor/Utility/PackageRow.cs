@@ -1,12 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// A package a settings page lists, such as an ad network's adapter or one of a pack's adapters: whether it is in the project, at which version, and what installs or removes it; <see cref="Draw"/> draws it as a row's value column.
     /// </summary>

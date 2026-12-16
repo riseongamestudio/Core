@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.OdinInspector.Editor.Drawers;
 using Sirenix.Utilities.Editor;
@@ -10,12 +10,12 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     internal sealed class EnumLabelAttributeDrawer : OdinAttributeDrawer<EnumLabelAttribute> {
         private const string ClearEnumTypeUndoName   = "Clear Enum Type";
         private const string ChangeEnumTypeUndoName  = "Change Enum Type";
-        private const string ContextKeyPrefix        = "RiseOn.Utility.EnumLabel";
-        private const string ElementLabelsContextKey = "RiseOn.Utility.EnumLabel.ElementLabels";
+        private const string ContextKeyPrefix        = "RiseOn.Core.EnumLabel";
+        private const string ElementLabelsContextKey = "RiseOn.Core.EnumLabel.ElementLabels";
         private const string EnumTypeLabel           = "Enum Type";
         private const string MixedValueLabel         = "Mixed";
         private const string NoneLabel               = "None";

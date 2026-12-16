@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 using UnityEngine.Scripting;
 using System.Runtime.CompilerServices;
 
-namespace RiseOn.Utility.PlatformKit
+namespace RiseOn.Core.PlatformKit
 {
     internal enum PlatformTheme { System, Light, Dark }
     internal enum PlatformStyle { System, Ios, Android }

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
+
 ## [7.0.0] - 2026-12-16
 
 ### Changed
@@ -10,7 +12,7 @@
 
 - Preserve the caller icon size after script field rendering, including failed draws.
 
-- Breaking migration: replace manifest dependency `com.riseon.utils` with `com.riseon.utility@7.0.0`, and change `RiseOn.Utils` namespace and assembly references to `RiseOn.Utility` (including Editor, Generator, Tests and TestSupport references). Rename utility types such as `LogUtils`, `TransformUtils` and `HelpBoxUtils` to `LogUtility`, `TransformUtility` and `HelpBoxUtility`. No compatibility aliases are provided.
+- Breaking migration: replace manifest dependency `com.riseon.utils` with `com.riseon.core@7.0.0`, and change `RiseOn.Utils` namespace and assembly references to `RiseOn.Core` (including Editor, Generator, Tests and TestSupport references). Rename utility types such as `LogUtils`, `TransformUtils` and `HelpBoxUtils` to `LogUtility`, `TransformUtility` and `HelpBoxUtility`. No compatibility aliases are provided.
 
 
 ### AI CLI P1 root rewrite
@@ -22,7 +24,7 @@
 - Centralize typed action validation, plan dependencies, atomic registration and durable package ownership; add regression tests.
 
 
-Any significant changes to `com.riseon.utility` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
+Any significant changes to `com.riseon.core` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
 
 
 ## [6.1.3] - 2026-12-11
@@ -73,7 +75,7 @@ Any significant changes to `com.riseon.utility` are noted here. Format according
 ### Change
 
 - Tool writer switched to Utility 6: `CodeRename.Plan` check all scripts before Apply; Preview merges Editor, Player, rejected scripts and all conditional branches (maximum 10 symbols per file). Dev gets new preview when any script changes. Packs share process supervision, workstation GC and rollback.
-- Test writer references `RiseOn.Utility.TestSupport` to use `FileGuard`; No need to enable Utility testables. Helper restores bytes/meta and only deletes folders created by scope.
+- Test writer references `RiseOn.Core.TestSupport` to use `FileGuard`; No need to enable Utility testables. Helper restores bytes/meta and only deletes folders created by scope.
 
 
 ## [5.1.3] - 2026-12-07
@@ -377,7 +379,7 @@ Large version because `PackageJobs` and `PackAdapters` omit parameter `owner` (s
 
 ### Change
 
-- The name displayed in Package Manager is `RiseOn Utility`, to avoid confusion with another package also named `Utility`.
+- The name displayed in Package Manager is `RiseOn Core`, to avoid confusion with another package also named `Utility`.
 
 ## [1.0.6] - 2026-09-28
 
@@ -431,7 +433,7 @@ Large version because `PackageJobs` and `PackAdapters` omit parameter `owner` (s
 
 ### Fix
 
-- Odin Inspector is missing, or define `ODIN_INSPECTOR` is missing on the selected platform, then project indicates an explicit error from assembly `RiseOn.Utility.Requirements` instead of a series of compilation errors. Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR`.
+- Odin Inspector is missing, or define `ODIN_INSPECTOR` is missing on the selected platform, then project indicates an explicit error from assembly `RiseOn.Core.Requirements` instead of a series of compilation errors. Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR`.
 
 ## [1.0.0] - 2026-09-23
 

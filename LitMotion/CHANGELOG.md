@@ -1,12 +1,14 @@
 # Change log
 
-Any significant changes to `com.riseon.utility.litmotion` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
+Any significant changes to `com.riseon.core.litmotion` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
+
 ### Changed
 
-- Breaking migration: replace `com.riseon.utils.litmotion` with `com.riseon.utility.litmotion@3.0.0`, change `RiseOn.Utils.LitMotion` namespace and assembly references to `RiseOn.Utility.LitMotion`, and upgrade the Core dependency to `com.riseon.utility@7.0.0`. `EaseExt` remains the module entry point; no Boot SDK or compatibility alias is added.
+- Breaking migration: replace `com.riseon.utils.litmotion` with `com.riseon.core.litmotion@3.0.0`, change `RiseOn.Utils.LitMotion` namespace and assembly references to `RiseOn.Core.LitMotion`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. `EaseExt` remains the module entry point; no Boot SDK or compatibility alias is added.
 
 
 
@@ -63,7 +65,7 @@ Any significant changes to `com.riseon.utility.litmotion` are noted here. Format
 
 ### Change
 
-- RiseOn dependency on sister release: `com.riseon.utility` 2.0.0.
+- RiseOn dependency on sister release: `com.riseon.core` 2.0.0.
 
 ### Fix
 
@@ -74,7 +76,7 @@ Any significant changes to `com.riseon.utility.litmotion` are noted here. Format
 ### Change
 
 - Need Unity 6000.3, the version being used for development: `package.json` records `unity` , so Package Manager does not install the package into the older Unity project.
-- RiseOn dependency on sister release: `com.riseon.utility` 1.0.18.
+- RiseOn dependency on sister release: `com.riseon.core` 1.0.18.
 
 ## [1.0.0] - 2026-10-29
 

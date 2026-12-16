@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     public static class MathUtility {
         /// <summary>
         /// Power ease-in: t^power, slow at first and speeding up into 1. 1 is linear, 2 is InQuad, 3 InCubic, 4 InQuart, 5 InQuint.

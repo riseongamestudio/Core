@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     internal static class SingletonHub {
         public enum RegisterResult {
             Registered
@@ -89,7 +89,7 @@ namespace RiseOn.Utility {
                 }
 
                 if (insTypes.Count is 0) {
-                    throw new InvalidOperationException($"No generated singleton keys match singleton '{ins.name}'. Check the Utility source generator diagnostics in this assembly.");
+                    throw new InvalidOperationException($"No generated singleton keys match singleton '{ins.name}'. Check the Core source generator diagnostics in this assembly.");
                 }
 
                 typeDict.Add(ins, insTypes.ToArray());

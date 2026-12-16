@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using RiseOn.Utility.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEditorInternal;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// An enum field whose list is the drop-down pick window rather than the system menu or Odin's selector, so every choice opens the same window.<br/>
     /// The pack's drawers give it to every enum field, Odin's and Unity's alike; code that draws one by hand calls it.<br/>

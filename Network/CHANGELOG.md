@@ -1,12 +1,14 @@
 # Change log
 
-Any significant changes to `com.riseon.utility.network` are noted here. Format according to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
+Any significant changes to `com.riseon.core.network` are noted here. Format according to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
+
 ### Changed
 
-- Breaking migration: replace `com.riseon.utils.network` with `com.riseon.utility.network@4.0.0`, change `RiseOn.Utils.Network` namespace and assembly references to `RiseOn.Utility.Network`, and upgrade the Core dependency to `com.riseon.utility@7.0.0`. Keep the existing connectivity and network-time APIs; no Boot SDK or compatibility alias is added.
+- Breaking migration: replace `com.riseon.utils.network` with `com.riseon.core.network@4.0.0`, change `RiseOn.Utils.Network` namespace and assembly references to `RiseOn.Core.Network`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Keep the existing connectivity and network-time APIs; no Boot SDK or compatibility alias is added.
 
 
 
@@ -47,13 +49,13 @@ Any significant changes to `com.riseon.utility.network` are noted here. Format a
 
 ### Change
 
-- Needs Odin Inspector like all RiseOn packs: all assemblies only compile when available `ODIN_INSPECTOR`, without Odin, the project reports an error from `RiseOn.Utility.Network.Requirements`. Pack does not use Odin; general law to all pack installs the same.
+- Needs Odin Inspector like all RiseOn packs: all assemblies only compile when available `ODIN_INSPECTOR`, without Odin, the project reports an error from `RiseOn.Core.Network.Requirements`. Pack does not use Odin; general law to all pack installs the same.
 
 ## [1.0.2] - 2026-10-14
 
 ### Change
 
-- The name displayed in Package Manager is `RiseOn Utility Network`, to avoid confusion with another package also named `Utility`.
+- The name displayed in Package Manager is `RiseOn Core Network`, to avoid confusion with another package also named `Utility`.
 
 ## [1.0.1] - 2026-09-23
 

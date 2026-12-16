@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct)]
     public class ForwardAttributesToAttribute : Attribute {
         public string[] TargetNames { get; }

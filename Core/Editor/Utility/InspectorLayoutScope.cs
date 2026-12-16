@@ -2,7 +2,7 @@
 using Sirenix.Utilities.Editor;
 using UnityEditor;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     // Isolate a child layout even while an ExitGUI exception unwinds the event.
     internal readonly struct InspectorLayoutScope : IDisposable {
         private readonly float labelWidth;

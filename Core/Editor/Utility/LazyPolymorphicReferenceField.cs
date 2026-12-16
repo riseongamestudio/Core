@@ -7,7 +7,7 @@ using Sirenix.Utilities;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>Opt-in reference value field. Allocate one per drawer; it draws into the owner's rect and never discovers types until clicked.</summary>
     /// <remarks>The owner retains its label/fold/fade and draws children normally, preserving their attributes. This is not a global Odin drawer.</remarks>
     public sealed class LazyPolymorphicReferenceField {

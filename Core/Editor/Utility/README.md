@@ -1,8 +1,8 @@
 # Utility in the Editor
 
-[← RiseOn.Utility](../../README.md)
+[← RiseOn.Core](../../README.md)
 
-Namespace `RiseOn.Utility.Editor`.
+Namespace `RiseOn.Core.Editor`.
 
 - [PrefabUtility](#prefabutility)
 - [InspectorPropertyUtility](#inspectorpropertyutility)
@@ -162,7 +162,7 @@ Field on the page gets a short label equal to `[LabelText]` when the field name 
 
 ### Attribute in data layer
 
-The attributes in `RiseOn.Utility` (runtime, Editor only) place the page item directly above the field:
+The attributes in `RiseOn.Core` (runtime, Editor only) place the page item directly above the field:
 
 Dev uses `Toggle` when needing to fill in settings before enabling features; item remains open and fixes when cell is off. Dev only adds `ToggleShuts` if the setting is meaningless when disabled: disable box closes entire item. The member name in the attribute uses `nameof`.
 

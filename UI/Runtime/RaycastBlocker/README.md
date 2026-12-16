@@ -1,6 +1,6 @@
 # RaycastBlocker
 
-[← RiseOn.Utility.UI](../../README.md)
+[← RiseOn.Core.UI](../../README.md)
 
 Transparent area receives raycast but does not draw anything. Used to block down clicks back element (popup background, wait blocking layer) without a `Image` is transparent, because `Image` still meshes the Canvas and `RaycastBlocker` does not.
 

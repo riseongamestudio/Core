@@ -2,7 +2,7 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
 
-namespace RiseOn.Utility {
+namespace RiseOn.Core {
     public abstract class Singleton<T> : Singleton, ISingleton<T> where T : class, ISingleton<T> {
         public static T Ins => SingletonHub.Ins<T>();
         public static bool HasIns => SingletonHub.HasIns<T>();

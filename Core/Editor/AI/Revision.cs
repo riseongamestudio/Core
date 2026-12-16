@@ -7,7 +7,7 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utility.Editor {
+namespace RiseOn.Core.Editor {
     public static class Revision {
         static readonly Dictionary<string, Func<string>> contexts = new(StringComparer.Ordinal);
         public static void RegisterContext(string id, Func<string> snapshot) { contexts[id] = snapshot; }
@@ -18,7 +18,7 @@ namespace RiseOn.Utility.Editor {
             // Include unsaved authoring too: a UI edit must invalidate a CLI preview before it reaches disk.
             var dirty = Resources.FindObjectsOfTypeAll<ScriptableObject>().Where(asset => EditorUtility.IsPersistent(asset) && EditorUtility.IsDirty(asset))
                 .OrderBy(AssetDatabase.GetAssetPath, StringComparer.Ordinal).Select(asset => AssetDatabase.GetAssetPath(asset) + ":" + EditorJsonUtility.ToJson(asset));
-            return UtilityActions.HashText(Files(root, new[] { "Assets", "Packages", "ProjectSettings", "Docs/AI", ".claude/skills/riseon-setup", ".agents/skills/riseon-setup" }, new[] { "CLAUDE.md", "AGENTS.md", "Packages/manifest.json", "Packages/packages-lock.json" })
+            return CoreActions.HashText(Files(root, new[] { "Assets", "Packages", "ProjectSettings", "Docs/AI", ".claude/skills/riseon-setup", ".agents/skills/riseon-setup" }, new[] { "CLAUDE.md", "AGENTS.md", "Packages/manifest.json", "Packages/packages-lock.json" })
                 + "\n" + EditorUserBuildSettings.activeBuildTarget + "\n" + dependencies + "\n" + string.Join("\n", dirty) + "\n" + string.Join("\n", contexts.OrderBy(pair => pair.Key, StringComparer.Ordinal).Select(pair => pair.Key + ":" + pair.Value())));
         }
 
