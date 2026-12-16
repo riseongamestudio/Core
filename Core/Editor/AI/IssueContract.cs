@@ -49,13 +49,14 @@ namespace RiseOn.Core.Editor {
             string subject, IssueEditLocator edit = null, IEnumerable<IssueFix> fixes = null) {
             if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("Issue id is required", nameof(id));
             if (string.IsNullOrWhiteSpace(ruleId)) throw new ArgumentException("Issue rule is required", nameof(ruleId));
-            this.id = id; this.ruleId = ruleId; this.severity = severity; this.blocking = blocking; this.scope = blocking || !string.Equals(target, "all", StringComparison.OrdinalIgnoreCase) ? "build" : "settings";
+            this.id = id; this.ruleId = ruleId; this.severity = severity; this.blocking = blocking;
             this.target = string.IsNullOrWhiteSpace(target) ? "all" : target;
+            this.scope = blocking || !string.Equals(this.target, "all", StringComparison.OrdinalIgnoreCase) ? "build" : "settings";
             this.message = message ?? string.Empty; this.subject = string.IsNullOrWhiteSpace(subject) ? id : subject; this.edit = edit;
             if (fixes != null) this.fixes = fixes.Where(x => x != null).ToList();
         }
 
-        public bool Concerns(BuildTarget buildTarget) => target == "NoTarget" || target == "all" || string.Equals(target, buildTarget.ToString(), StringComparison.OrdinalIgnoreCase);
+        public bool Concerns(BuildTarget buildTarget) => target == "NoTarget" || string.Equals(target, "all", StringComparison.OrdinalIgnoreCase) || string.Equals(target, buildTarget.ToString(), StringComparison.OrdinalIgnoreCase);
 
         public void Draw() {
             var type = severity == IssueSeverity.Error || blocking ? MessageType.Error : severity == IssueSeverity.Info ? MessageType.Info : MessageType.Warning;
