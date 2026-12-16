@@ -6,6 +6,8 @@ Any significant changes to `com.riseon.core.renderer` are noted here. Format acc
 
 ## [2.0.0] - 2026-12-16
 
+- On Unity 6000.7 and newer, compile the two SpriteMask adapters only when the Sprite Mask module is enabled. Unity 6000.3 keeps both adapters without an extra package.
+
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.
 
 ### Changed

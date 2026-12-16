@@ -29,3 +29,6 @@ anchorer.UpdatePosFromAnchor();               // realign as needed
 - Make your own copy for another renderer: inherit `RendererAnchorer<TRenderer>`, install `GetTargetL2WMatrix()` (matrix from bottom left corner of frame to world) and `GetTargetSize()`.
 
 Devs that inherit and override `OnEnable` or `LateUpdate` must call the base function to keep the anchor point updated.
+
+
+On Unity 6000.7 and newer, the SpriteMask adapter requires the optional built-in `com.unity.modules.spritemask` 1.0.0 module. Without it, the SpriteRenderer adapter remains available. On Unity 6000.3, both adapters are available without a separate Sprite Mask package.

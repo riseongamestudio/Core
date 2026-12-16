@@ -20,11 +20,17 @@ Package `com.riseon.core.renderer`, namespace `RiseOn.Core.Renderer`. Built on [
 |---|---|---|
 | Unity 6000.3 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute and Inspector of components |
-| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 5.1.3 | Resolved automatically from `package.json`  | Undo, extension |
+| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 7.0.0 | Resolved automatically from `package.json`  | Undo, extension |
 | `com.unity.ugui` 2.0.0 | Resolved automatically from `package.json`  | EventSystem and BaseRaycaster |
 | `com.unity.modules.physics2d` 1.0.0 | Resolved automatically from `package.json`  | Collider2D Query |
 
 "Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. Odin is not available on UPM so it must be installed previous project. If Odin is missing, the project reports a word error `RiseOn.Core.Renderer.Requirements`.
+
+### Optional Sprite Mask support
+
+On Unity 6000.7 and newer, install the built-in `com.unity.modules.spritemask` 1.0.0 module to use `SpriteMaskAnchorer` and `SpriteMaskExt`. Only these two adapters are omitted when the module is absent; SpriteRenderer utilities and render-order raycasting remain available. The existing component scripts and GUIDs are retained.
+
+Unity 6000.3 exposes SpriteMask without this separately installable module, so both adapters remain available there without adding an unavailable package dependency. Odin Inspector is required in either configuration.
 
 ## Installation
 

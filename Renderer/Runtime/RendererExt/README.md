@@ -32,3 +32,6 @@ ext.Rdr.color = Color.red;            // renderer con
 - Inspector reports error when missing child renderer (with create button) and warns when rendering is not a direct child (with edit button).
 
 Dev inherits `RendererExt` and overwrites `Reset`, `OnEnable`, `LateUpdate`, `OnDisable` must call base function to maintain position and revoke Inspector state. Dev can writes the same subclass for Editor and Player; Handles tracking and Inspector in the base only runs in Editor.
+
+
+On Unity 6000.7 and newer, the SpriteMask adapter requires the optional built-in `com.unity.modules.spritemask` 1.0.0 module. Without it, the SpriteRenderer adapter remains available. On Unity 6000.3, both adapters are available without a separate Sprite Mask package.
