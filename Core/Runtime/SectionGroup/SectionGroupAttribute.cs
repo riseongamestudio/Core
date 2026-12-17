@@ -20,6 +20,9 @@ namespace RiseOn.Core {
         /// <summary>A foldable section starts folded the first time it shows in a session: for one seldom used.</summary>
         public bool Closed;
 
+        /// <summary>A group containing one empty collection stays open without an arrow, exposing its empty hint.</summary>
+        public bool HideFoldWhenEmpty;
+
         /// <summary>
         /// A bool member of the group drawn as a checkbox on the bar, before the title, for a section that is a feature turned on or off, such as a shadow: it opens as the box is ticked, and folds and edits as any other whether ticked or not, so its settings can be filled before it is on (unless <see cref="ToggleShuts"/>).<br/>
         /// Makes the section foldable; set on any one member.<br/>
@@ -40,6 +43,7 @@ namespace RiseOn.Core {
             Paddingless |= section.Paddingless;
             Foldable    |= section.Foldable;
             Closed      |= section.Closed;
+            HideFoldWhenEmpty |= section.HideFoldWhenEmpty;
             ToggleShuts |= section.ToggleShuts;
             Tooltip     ??= section.Tooltip;
             Toggle      ??= section.Toggle;

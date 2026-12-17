@@ -1,6 +1,6 @@
 # PlatformKit
 
-`com.riseon.core.platformkit` provides alerts, content sheets, banners, scoped lists, approximate material, motion and system feedback for pack authors. Unity 6000.3 and Odin Inspector are required. Install Odin from the Asset Store before importing this package; every implementation/test assembly is gated and the package supplies its own missing-Odin diagnostic.
+`com.riseon.core.platformkit` provides alerts, content sheets, banners, scoped lists, approximate material, motion and system feedback for pack authors. Unity 6000.7 and Odin Inspector are required. Install Odin from the Asset Store before importing this package; every implementation/test assembly is gated and the package supplies its own missing-Odin diagnostic.
 
 ## Runtime use
 

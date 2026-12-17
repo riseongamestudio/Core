@@ -53,7 +53,7 @@ namespace RiseOn.Core {
         public static T Ins<T>() where T : class, ISingleton<T> {
             if (TryGetCachedIns<T>(out var cachedIns)) return cachedIns;
 
-            foreach (var ins in Object.FindObjectsByType<Singleton>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
+            foreach (var ins in Object.FindObjectsByType<Singleton>(FindObjectsInactive.Include)) {
                 if (ins is not T) continue;
                 ins.Awake();
                 if (TryGetCachedIns<T>(out var newIns)) return newIns;

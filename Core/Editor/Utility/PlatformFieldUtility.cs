@@ -3,11 +3,6 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-#if UNITY_6000_7_OR_NEWER
-using WindowKey = UnityEngine.EntityId;
-#else
-using WindowKey = System.Int32;
-#endif
 
 namespace RiseOn.Core.Editor {
     /// <summary>
@@ -43,7 +38,7 @@ namespace RiseOn.Core.Editor {
         }
 
         // By window, control and label: a window opening, or a page of it, starts its own pairs.
-        private static readonly Dictionary<(WindowKey window, int control, string label), Pair> pairs = new();
+        private static readonly Dictionary<(UnityEngine.EntityId window, int control, string label), Pair> pairs = new();
 
         // By label, the width a pair had last in any window: a pair a window has not drawn yet starts as wide as it, which a window
         // opened again at the size it was left at is. By label, as a control's id differs from one window to the next.
@@ -76,7 +71,7 @@ namespace RiseOn.Core.Editor {
             var id     = GUIUtility.GetControlID(FocusType.Passive);
             var window = GUIHelper.CurrentWindow;
             var name   = label?.text ?? "";
-            WindowKey windowId = window ? WindowKeyOf(window) : default;
+            UnityEngine.EntityId windowId = window ? window.GetEntityId() : default;
             var at     = (windowId, id, name);
             if (!pairs.TryGetValue(at, out var pair)) pairs[at] = pair = new Pair { Width = lastWidths.TryGetValue(name, out var last) ? last : -1 };
 
@@ -147,13 +142,6 @@ namespace RiseOn.Core.Editor {
             }
         }
 
-        private static WindowKey WindowKeyOf(EditorWindow value) {
-#if UNITY_6000_7_OR_NEWER
-            return value.GetEntityId();
-#else
-            return value.GetInstanceID();
-#endif
-        }
 
         /// <summary>The pair in one row of <paramref name="value"/>, whatever its width: for a row laid out by hand, such as a section's bar.</summary>
         public static bool Draw(Rect value, ref string androidValue, ref string iosValue) {

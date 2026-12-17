@@ -15,14 +15,13 @@ namespace RiseOn.Core.Editor {
     /// <summary>One atomic UPM request, with an identifier policy owned by the registering pack.</summary>
     public sealed class PackageChangeAction : IAsyncCoreAction, IAsyncPreviewCoreAction {
         static readonly Regex packageName = new(@"\A[a-z0-9]+(?:[.-][a-z0-9]+)+\z");
-        static readonly Regex version = new(@"\A[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?\z");
         readonly Func<string, bool> permits;
-        readonly bool prepareBuiltIns;
+        readonly bool prepareDependencies;
         public ActionDescriptor Descriptor { get; }
 
-        public PackageChangeAction(string id, string description, Func<string, bool> permits, bool prepareBuiltIns = false) {
+        public PackageChangeAction(string id, string description, Func<string, bool> permits, bool prepareDependencies = false) {
             this.permits = permits ?? throw new ArgumentNullException(nameof(permits));
-            this.prepareBuiltIns = prepareBuiltIns;
+            this.prepareDependencies = prepareDependencies;
             Descriptor = new ActionDescriptor { id = id, description = description, kind = ActionKind.Mutation, asynchronous = true, sideEffects = "Changes project packages in one durable Package Manager request" };
         }
 
@@ -47,7 +46,7 @@ namespace RiseOn.Core.Editor {
                 } else {
                     var split = request.IndexOf('@');
                     name = split < 0 ? request : request.Substring(0, split);
-                    ActionInput.Require(split < 0 || adding && version.IsMatch(request.Substring(split + 1)), "Use a package name, name@version, or a local file: package directory for additions; removals require names.");
+                    ActionInput.Require(split < 0 || adding && PackageVersionRange.IsExactVersion(request.Substring(split + 1)), "Use a package name, name@version, or a local file: package directory for additions; removals require names.");
                 }
                 ActionInput.Require(name != null && packageName.IsMatch(name) && permits(name), "Package is outside this action's supported identifier policy.");
                 return name;
@@ -56,7 +55,7 @@ namespace RiseOn.Core.Editor {
 
         public ActionPlan Preview(string json) {
             var input = Parse(json);
-            if (!prepareBuiltIns) return new ActionPlan { actionId = Descriptor.id, inputJson = json ?? "{}", revision = Revision.Current() };
+            if (!prepareDependencies) return new ActionPlan { actionId = Descriptor.id, inputJson = json ?? "{}", revision = Revision.Current() };
             var prepared = PackageInstallPreparation.Prepare(json ?? "{}", input, false);
             // Local/registered metadata takes the synchronous path. No blocking UPM polling.
             if (!prepared.IsCompleted) throw new ArgumentException("Use asynchronous package preview.");
@@ -64,14 +63,13 @@ namespace RiseOn.Core.Editor {
         }
 
         public async Task<ActionPlan> PreviewAsync(string json) {
-            if (!prepareBuiltIns) return Preview(json);
+            if (!prepareDependencies) return Preview(json);
             var input = Parse(json);
             return Plan(await PackageInstallPreparation.Prepare(json ?? "{}", input, true));
         }
 
         ActionPlan Plan(PreparedPackageChange prepared) => new() {
             actionId = Descriptor.id, inputJson = prepared.requestedJson, preparationJson = JsonUtility.ToJson(prepared), revision = Revision.Current(),
-            warnings = prepared.automatic.Select(value => "This install also enables required built-in package " + value + ".").ToArray(),
             requiresRecompile = true
         };
 
@@ -81,7 +79,7 @@ namespace RiseOn.Core.Editor {
 
         public async Task<ActionResult> ApplyAsync(ActionPlan plan, string expectedRevision) {
             if (plan == null || plan.revision != expectedRevision || plan.revision != Revision.Current()) return new ActionResult { status = "stalePlan", errorCode = "stalePlan" };
-            if (!prepareBuiltIns) {
+            if (!prepareDependencies) {
                 var unchanged = Parse(plan.inputJson);
                 var original = new TaskCompletionSource<bool>();
                 PackageJobs.Change(Descriptor.description, unchanged.add, unchanged.remove, worked => original.TrySetResult(worked));
@@ -95,7 +93,7 @@ namespace RiseOn.Core.Editor {
                 throw new ArgumentException("Prepared dependency graph does not belong to the requested input.");
             var current = await PackageInstallPreparation.Prepare(prepared.requestedJson, input, true);
             if (JsonUtility.ToJson(current) != plan.preparationJson || plan.revision != Revision.Current())
-                return new ActionResult { status = "stalePlan", errorCode = "stalePlan", message = "Package dependency metadata, Editor modules or project state changed after preview." };
+                return new ActionResult { status = "stalePlan", errorCode = "stalePlan", message = "Package dependency metadata, Editor version or project state changed after preview." };
             var completion = new TaskCompletionSource<bool>();
             PackageJobs.Change(Descriptor.description, prepared.add, prepared.remove, worked => completion.TrySetResult(worked));
             return await completion.Task

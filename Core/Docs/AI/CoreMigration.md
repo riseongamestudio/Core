@@ -1,7 +1,7 @@
 # Core AI command migration
 
-This is a breaking AI protocol change, staged for the next coordinated Core
-update. It does not claim that an already installed Core 7.0.0 has these IDs.
+The coordinated Core 8.0.0 update uses the AI command IDs listed below.
+These source changes do not claim that a prior installed package was upgraded.
 Discover the installed version's actions before sending commands.
 
 | Old identity | New identity |
@@ -55,13 +55,13 @@ The repository rename to `riseongamestudio/Core` preserves repository ID
 
 | Prior package | Core package | Version | Repository folder |
 |---|---|---|---|
-| `com.riseon.utils` | `com.riseon.core` | `7.0.0` | `Core` |
-| `com.riseon.utils.litmotion` | `com.riseon.core.litmotion` | `3.0.0` | `LitMotion` |
-| `com.riseon.utils.network` | `com.riseon.core.network` | `4.0.0` | `Network` |
-| `com.riseon.utils.pause` | `com.riseon.core.pause` | `2.0.0` | `Pause` |
-| Unpublished `com.riseon.utility.platformkit` | `com.riseon.core.platformkit` | `2.0.0` | `PlatformKit` |
-| `com.riseon.utils.renderers` | `com.riseon.core.renderer` | `2.0.0` | `Renderer` |
-| `com.riseon.utils.ui` | `com.riseon.core.ui` | `3.0.0` | `UI` |
+| `com.riseon.utils` | `com.riseon.core` | `8.0.0` | `Core` |
+| `com.riseon.utils.litmotion` | `com.riseon.core.litmotion` | `4.0.0` | `LitMotion` |
+| `com.riseon.utils.network` | `com.riseon.core.network` | `5.0.0` | `Network` |
+| `com.riseon.utils.pause` | `com.riseon.core.pause` | `3.0.0` | `Pause` |
+| Unpublished `com.riseon.utility.platformkit` | `com.riseon.core.platformkit` | `3.0.0` | `PlatformKit` |
+| `com.riseon.utils.renderers` | `com.riseon.core.renderer` | `3.0.0` | `Renderer` |
+| `com.riseon.utils.ui` | `com.riseon.core.ui` | `4.0.0` | `UI` |
 
 Intermediate unpublished `com.riseon.utility` identities also become
 `com.riseon.core`, including the singular `renderer` suffix. Replace namespace

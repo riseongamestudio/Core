@@ -309,7 +309,7 @@ namespace RiseOn.Core.Tests {
                 if (Directory.Exists(root)) Directory.Delete(root);
             }
         }
-        [Test] public void CliCompatibilityUsesCliVersionRatherThanEditorVersion() { Assert.That(CoreActions.IsSupportedCliVersion("1.0.0"), Is.True); Assert.That(CoreActions.IsSupportedCliVersion("1.1.0"), Is.False); Assert.That(CoreActions.IsSupportedCliVersion("6000.3.19"), Is.False); }
+        [Test] public void CliCompatibilityUsesCliVersionRatherThanEditorVersion() { Assert.That(CoreActions.IsSupportedCliVersion("1.0.0"), Is.True); Assert.That(CoreActions.IsSupportedCliVersion("1.1.0"), Is.False); Assert.That(CoreActions.IsSupportedCliVersion("6000.7.0"), Is.False); }
         [Test] public void PackageReconciliationRequiresRequestedVersionAndIdentity() {
             Assert.That(PackageJobs.MatchesVersion("com.test@999.0.0", "com.test", "1.0.0", "com.test@1.0.0"), Is.False);
             Assert.That(PackageJobs.MatchesVersion("com.test@1.0.0", "com.test", "1.0.0", "com.test@1.0.0"), Is.True);

@@ -4,6 +4,8 @@ Any significant changes to `com.riseon.core.renderer` are noted here. Format acc
 
 ## [Unreleased]
 
+- **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version. UPM resolves the Sprite Mask module directly.
+
 ## [2.0.0] - 2026-12-16
 
 - On Unity 6000.7 and newer, compile the two SpriteMask adapters only when the Sprite Mask module is enabled. Unity 6000.3 keeps both adapters without an extra package.

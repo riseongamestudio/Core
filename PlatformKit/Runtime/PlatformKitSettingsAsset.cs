@@ -50,12 +50,18 @@ namespace RiseOn.Core.PlatformKit
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         internal static void Reload()
         {
-            asset = null;
-            loaded = false;
+            InvalidateResources();
 #if UNITY_EDITOR
             PreviewTheme = PlatformTheme.System;
             PreviewStyle = PlatformStyle.System;
 #endif
+        }
+
+        // Settings edits and owner replacement invalidate resources, not tester selections.
+        internal static void InvalidateResources()
+        {
+            asset = null;
+            loaded = false;
         }
 
         internal static PlatformTheme ResolveTheme(PlatformTheme requested = PlatformTheme.System)

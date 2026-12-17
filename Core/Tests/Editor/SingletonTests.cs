@@ -38,7 +38,7 @@ namespace RiseOn.Core.Tests {
         [TearDown] public void TearDown() {
             EditorSettings.enterPlayModeOptionsEnabled = savedOptionsEnabled;
             EditorSettings.enterPlayModeOptions = savedOptions;
-            foreach (var ins in Object.FindObjectsByType<Singleton>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
+            foreach (var ins in Object.FindObjectsByType<Singleton>(FindObjectsInactive.Include)) {
                 if (ins is Multiple or SecondOnly or Separate) Object.DestroyImmediate(ins.gameObject);
             }
             SingletonHub.Reset();

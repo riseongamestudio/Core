@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
+
 ## [2.0.0] - 2026-12-16
 
 - Report optional settings and invalid custom document prefabs through the shared issue service without changing build requirements.

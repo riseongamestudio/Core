@@ -1,5 +1,4 @@
-﻿#if !UNITY_6000_7_OR_NEWER || RISEON_SPRITEMASK
-using System;
+﻿using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -60,4 +59,3 @@ namespace RiseOn.Core.Renderer {
         );
     }
 }
-#endif

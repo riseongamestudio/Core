@@ -3,7 +3,6 @@
   "rootNamespace": "RiseOn.Core.UI.Tests.EditMode",
   "references": [
     "RiseOn.Core.UI",
-    "RiseOn.Core.UI.Tests.Shared",
     "UnityEngine.UI",
     "RiseOn.Core"
   ],

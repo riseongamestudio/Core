@@ -9,15 +9,30 @@ namespace RiseOn.Core.PlatformKit.Editor
     {
         internal const string AssetPath = "Assets/RiseOn/PlatformKit/Resources/PlatformKitSettings.asset";
 
+        [MenuItem("RiseOn/PlatformKit", priority = 1000)]
+        private static void OpenSettings() { SettingsService.OpenProjectSettings("Project/RiseOn/PlatformKit"); }
+
         [SettingsProvider]
         static SettingsProvider Create()
         {
             var tree = new SettingsTree();
             PlatformKitSettingsAsset asset = null;
+            void RefreshSettings()
+            {
+                asset = LoadAsset();
+                PlatformKitSettings.InvalidateResources();
+            }
             return new SettingsProvider("Project/RiseOn/PlatformKit", SettingsScope.Project)
             {
                 label = "PlatformKit",
-                activateHandler = (_, _) => asset = LoadAsset(),
+                activateHandler = (_, _) =>
+                {
+                    RefreshSettings();
+                    Undo.undoRedoPerformed -= RefreshSettings;
+                    Undo.undoRedoPerformed += RefreshSettings;
+                    EditorApplication.projectChanged -= RefreshSettings;
+                    EditorApplication.projectChanged += RefreshSettings;
+                },
                 guiHandler = _ =>
                 {
                     using var page = SettingsPage.Begin();
@@ -30,11 +45,20 @@ namespace RiseOn.Core.PlatformKit.Editor
                     var prefab = asset.CustomizationPrefab;
                     if (PlatformKitValidation.InvalidPrefab(prefab))
                         EditorGUILayout.HelpBox(PlatformKitValidation.PrefabMessage, MessageType.Error);
-                    tree.Draw(asset);
-                    PlatformKitSettings.Reload();
+                    using (var change = new EditorGUI.ChangeCheckScope())
+                    {
+                        tree.Draw(asset);
+                        if (change.changed) PlatformKitSettings.InvalidateResources();
+                    }
                     if (GUILayout.Button("Open component preview")) PlatformKitPreviewWindow.Open();
                 },
-                deactivateHandler = tree.Dispose
+                deactivateHandler = () =>
+                {
+                    Undo.undoRedoPerformed -= RefreshSettings;
+                    EditorApplication.projectChanged -= RefreshSettings;
+                    tree.Dispose();
+                    asset = null;
+                }
             };
         }
 
@@ -52,7 +76,7 @@ namespace RiseOn.Core.PlatformKit.Editor
             asset = ScriptableObject.CreateInstance<PlatformKitSettingsAsset>();
             AssetDatabase.CreateAsset(asset, AssetPath);
             DeferredSave.Request(asset);
-            PlatformKitSettings.Reload();
+            PlatformKitSettings.InvalidateResources();
             return asset;
         }
     }

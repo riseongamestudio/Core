@@ -1,6 +1,6 @@
 # RiseOn.Core.UI
 
-Utility for UGUI: container safe area, keep aspect ratio in layout group, force layout Nested reconstructs properly, raycast blocking area and extension for `Image`.
+Layout helpers, raycast controls and image extensions for uGUI.
 
 Package `com.riseon.core.ui`, namespace `RiseOn.Core.UI`. Built on [RiseOn.Core](https://github.com/riseongamestudio/Core/blob/main/Core/README.md).
 
@@ -27,10 +27,10 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
 
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.3 | | Version being used for development |
+| Unity 6000.7.0f1 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute Inspector of components |
 | [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 7.0.0 | Resolved automatically from `package.json` , from the RiseOn registry | Undo, extension and Inspector tool |
-| `com.unity.ugui` 2.0.0 | Resolved automatically from `package.json`  | UGUI |
+| `com.unity.ugui` 2.7.0 | Resolved automatically from `package.json`  | UGUI |
 | [`com.cysharp.unitask`](https://github.com/Cysharp/UniTask) 2.5.11 | Resolved automatically from `package.json` , from OpenUPM | Waiting for frame in `AspectRatioFitterElement` |
 
 "Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. The project has installed UniTask using git URL can be used immediately, no additional `com.cysharp` scope is required. Install licensed Odin in the project first because it is not available through UPM. Without Odin, the project reports an error from `RiseOn.Core.UI.Requirements`.
@@ -55,7 +55,7 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
     }
   ],
   "dependencies": {
-    "com.riseon.core.ui": "3.0.0"
+    "com.riseon.core.ui": "4.0.0"
   }
 }
 ```
@@ -71,11 +71,11 @@ https://github.com/riseongamestudio/Core.git?path=/UI
 
 ## Overview
 
-Dev uses UI components for nested layouts, imageless raycast blocks, and RectTransform widgets. `SafeArea` is a temporary ** component for Unity 6000.3**. When projecting to Unity 6.7, dev moved to `UnityEngine.UI.SafeArea` of uGUI 2.6 according [migration instructions](Runtime/SafeArea/README.md#switch-to-unity-67--ugui-26).
+Dev uses UI components for nested layouts, imageless raycast blocks and RectTransform widgets. This major release requires Unity 6000.7.0f1 or newer. Earlier Editors are unsupported; upgrade the Editor before updating the package. Existing `RiseOn.Core.UI.SafeArea` layouts can be migrated to `UnityEngine.UI.SafeArea` in the current uGUI package using the [migration instructions](Runtime/SafeArea/README.md#switch-to-unityengineuisafearea). Review nested inset behavior and serialized references explicitly; there is no automatic component conversion.
 
 ## Quick start
 
-**Content to avoid rabbit ears**: attach `RiseOn.Core.UI.SafeArea` to towed container stretch the parent, select Reference Orientation and turn on edges in Edges. Keep the background and dark layer in sibling overflows the screen. For example, the Widget bar only turns on Top for content; background still covers the notch area. The parent SafeArea consumes each edge so that the child does not apply it twice; CanvasScaler can be used in all three modes. [Configuration and limits](Runtime/SafeArea/README.md).
+**Safe area** — Use one full-screen `UnityEngine.UI.SafeArea` content container. Keep backgrounds outside it and animate its children. [Migration guide](Runtime/SafeArea/README.md).
 
 **Keep aspect ratio in layout group**: add `AspectRatioFitterElement` child element, set *Aspect Ratio*, enable *Control Child Size* for controlled axis in the parent layout group. Other `AspectRatioFitter` available, it does not compete with layout group.
 
@@ -112,7 +112,6 @@ Dev writes UI Toolkit using `IconElement` from Core ([instruction Core](https://
 | Component | Job | Detail |
 |---|---|---|
 | `IconGraphic` | Generic vector icon with Core, stroke color and optional round disk | [Icon vector](#icon-vector) |
-| `SafeArea` (temporary) | Container by safe area, each edge, rotate, center and consume parent inset | [Runtime/SafeArea](Runtime/SafeArea/README.md) |
 | `AspectRatioFitterElement` | Layout element keeps aspect ratio | [Runtime/AspectRatioFitterElement](Runtime/AspectRatioFitterElement/README.md) |
 | `RebuildLayoutFixer` | Force layout rebuild when enabled | [Runtime/RebuildLayoutFixer](Runtime/RebuildLayoutFixer/README.md) |
 | `RaycastBlocker` | Raycast blocking transparent area | [Runtime/RaycastBlocker](Runtime/RaycastBlocker/README.md) |

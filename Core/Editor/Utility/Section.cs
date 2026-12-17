@@ -671,13 +671,24 @@ namespace RiseOn.Core.Editor {
 
         protected override void DrawPropertyLayout(GUIContent label) {
             using var section = Attribute.Foldable || toggle != null
-                ? Section.Foldout(Property, Attribute.GroupName, Attribute.Tooltip, padded: !Attribute.Paddingless, toggle: toggle, toggleShuts: Attribute.ToggleShuts)
+                ? Section.Foldout(Property, Attribute.GroupName, Attribute.Tooltip, padded: !Attribute.Paddingless, toggle: toggle, toggleShuts: Attribute.ToggleShuts, showArrow: !Attribute.HideFoldWhenEmpty || HasContent())
                 : new Section(Attribute.GroupName, Attribute.Tooltip, padded: !Attribute.Paddingless);
             if (!section.Open) return;
 
             foreach (var child in Property.Children) {
                 if (child != toggle) child.Draw();
             }
+        }
+
+        // Opt-in for a group holding one diagnostic collection. Use the real collection/resolver,
+        // never the number of reflected members on an IReadOnlyList implementation.
+        private bool HasContent() {
+            if (toggle != null || Property.Children.Count != 1) return true;
+            var child = Property.Children[0];
+            if (child.ChildResolver is ICollectionResolver resolver) return resolver.MaxCollectionLength > 0;
+            if (child.ValueEntry?.ValueCount != 1) return true;
+            if (child.ValueEntry.WeakSmartValue is System.Collections.ICollection values) return values.Count > 0;
+            return true;
         }
     }
 }

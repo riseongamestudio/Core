@@ -18,7 +18,7 @@ Package `com.riseon.core.network`, namespace `RiseOn.Core.Network`. Apart from O
 
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.3 | | Version being used for development |
+| Unity 6000.7.0f1 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | The pack does not use Odin, but all RiseOn packs need it, for the same installation |
 | `com.unity.modules.unitywebrequest` 1.0.0 | Resolved automatically from `package.json`, available in Unity | Send request via browser on WebGL |
 
@@ -43,7 +43,7 @@ Android needs `INTERNET` permission. The project already has an advertising SDK 
     }
   ],
   "dependencies": {
-    "com.riseon.core.network": "4.0.0"
+    "com.riseon.core.network": "5.0.0"
   }
 }
 ```

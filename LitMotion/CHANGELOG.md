@@ -4,6 +4,8 @@ Any significant changes to `com.riseon.core.litmotion` are noted here. Format ac
 
 ## [Unreleased]
 
+- **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
+
 ## [3.0.0] - 2026-12-16
 
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.

@@ -1,5 +1,4 @@
-﻿#if !UNITY_6000_7_OR_NEWER || RISEON_SPRITEMASK
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace RiseOn.Core.Renderer {
     public class SpriteMaskAnchorer : RendererAnchorer<SpriteMask> {
@@ -18,4 +17,3 @@ namespace RiseOn.Core.Renderer {
         }
     }
 }
-#endif

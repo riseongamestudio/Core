@@ -21,7 +21,7 @@ namespace RiseOn.Core.Editor {
 
             var refHolders = target.TryGetRootPrefab(out var rootPrefab)
                 ? rootPrefab.GetComponentsInChildren<Component>(includeInactive: true)
-                : Object.FindObjectsByType<Component>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                : Object.FindObjectsByType<Component>(FindObjectsInactive.Include);
 
             var trueRefHolders = new Dictionary<Component, List<string>>();
 

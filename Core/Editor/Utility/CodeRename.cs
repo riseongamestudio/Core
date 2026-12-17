@@ -149,7 +149,7 @@ namespace RiseOn.Core.Editor {
                 RuntimePlatform.LinuxEditor or RuntimePlatform.OSXEditor => "dotnet",
                 _ => throw new PlatformNotSupportedException($"Unsupported Editor platform: {platform}")
             };
-            return (root, Path.Combine(root, "NetCoreRuntime", executable));
+            return (root, Path.Combine(root, "DotNetSdk", executable));
         }
 
         // Inactivity budget, not a deadline: allow four times the observed 72.15s cold read, rounded up.

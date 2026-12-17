@@ -4,6 +4,8 @@ Any significant changes to `com.riseon.core.ui` are noted here. Format according
 
 ## [Unreleased]
 
+- **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
+
 ## [3.0.0] - 2026-12-16
 
 - Resolve the renamed Core UI test assemblies in both Edit Mode and Play Mode.

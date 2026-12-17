@@ -22,9 +22,13 @@ Package `com.riseon.core`, namespace `RiseOn.Core`.
 
 ## Requirements
 
+This major release requires Unity 6000.7.0f1 or newer. Earlier Editors are unsupported; upgrade the Editor before updating the package.
+
+Paint and Core.Renderer declare their own required Sprite Mask module dependency. Package Manager resolves it through package metadata for all installation routes; the Core package chooser does not supply a separate module-install workaround.
+
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.3 | | Version being used for development |
+| Unity 6000.7.0f1 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute Inspector in multiple layers, `EnumLabel`, `ForwardAttributesTo`, drawer and tool Editor |
 | `com.unity.modules.uielements` 1.0.0 (UI Toolkit) | Resolved automatically from `package.json`, available in Unity | Search window |
 | `com.unity.modules.physics2d` 1.0.0 | Resolved automatically from `package.json`  | 2D collider utility |
@@ -51,7 +55,7 @@ For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup
     }
   ],
   "dependencies": {
-    "com.riseon.core": "7.0.0"
+    "com.riseon.core": "8.0.0"
   }
 }
 ```
@@ -118,7 +122,7 @@ root.Add(done);
 
 Dev uses UXML to create `RiseOn.Core.IconElement` and set `shape`, `disk-color`; dev uses USS to set `color`, `width`, `height`. Icon only draws, ignores pointer by default; dev put it in a Button with a suitable tooltip/name for the operation.
 
-Dev selects `Check`, `Close`, `Clock`, `ChevronRight`, `ChevronLeft`, `ArrowUp`, `ArrowDown`, `ArrowRight`, `MoveVertical`, `TriangleRight` or `TriangleDown`. Dev set `DiskColor = Color.clear` to only draw strokes. Icons use standardized paths, circular stroke and anti-aliasing of [Painter2D](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/UIElements.Painter2D.html).
+Dev selects `Check`, `Close`, `Clock`, `ChevronRight`, `ChevronLeft`, `ArrowUp`, `ArrowDown`, `ArrowRight`, `MoveVertical`, `TriangleRight` or `TriangleDown`. Dev set `DiskColor = Color.clear` to only draw strokes. Icons use standardized paths, circular stroke and anti-aliasing of [Painter2D](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.Painter2D.html).
 
 Dev writes IMGUI using `Section.Icon`/`Section.IconButton` with Odin `SdfIconType` ([instructions](Editor/Utility/README.md)). Dev writes uGUI using `IconGraphic` in [Core.UI](https://github.com/riseongamestudio/Core/blob/main/UI/README.md#icon-vector). Content writers keep ratings, contractions, and meaningful characters in sentences.
 

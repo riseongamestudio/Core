@@ -31,4 +31,4 @@ anchorer.UpdatePosFromAnchor();               // realign as needed
 Devs that inherit and override `OnEnable` or `LateUpdate` must call the base function to keep the anchor point updated.
 
 
-On Unity 6000.7 and newer, the SpriteMask adapter requires the optional built-in `com.unity.modules.spritemask` 1.0.0 module. Without it, the SpriteRenderer adapter remains available. On Unity 6000.3, both adapters are available without a separate Sprite Mask package.
+Unity 6000.7.0f1 or newer is required. Core.Renderer declares `com.unity.modules.spritemask` 1.0.0 as a required dependency, resolved by Package Manager for every installation route. Both renderer adapters belong to the supported installation; repair unresolved dependencies before using them. Earlier Editors and missing-module configurations are unsupported.
