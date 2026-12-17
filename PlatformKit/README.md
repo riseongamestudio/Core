@@ -24,7 +24,7 @@ Platform-faithful UI stand-ins and system feedback for RiseOn package authors.
 
 ## Installation
 
-Add the RiseOn scoped registry and package to `Packages/manifest.json`. Version 1.0.0 is the initial unreleased candidate; use the local path while developing it.
+Add the RiseOn scoped registry and package to `Packages/manifest.json`. Use the versioned dependency below, or an absolute local `file:` path while developing this candidate.
 
 <!-- riseon:self-install -->
 ```json
@@ -38,7 +38,7 @@ Add the RiseOn scoped registry and package to `Packages/manifest.json`. Version 
 <!-- /riseon:self-install -->
 
 Git installation: `https://github.com/riseongamestudio/Core.git?path=/PlatformKit`.
-Local installation: `file:D:/Unity/Projects/Utility/PlatformKit` (use the PlatformKit worktree path when that branch is checked out separately).
+For local installation, use an absolute `file:` path to the `PlatformKit` subdirectory of your Core checkout (or a dedicated worktree).
 
 ## Overview
 

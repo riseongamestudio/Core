@@ -45,7 +45,7 @@ Developers add the dependency to the `dependencies`:
 ```
 <!-- /riseon:self-install -->
 
-Dev installed from Git using URL `https://github.com/riseongamestudio/Core.git?path=/Pause`; dependency Utility still needs the above registry. Dev works locally using `"com.riseon.core.pause": "file:D:/Unity/Projects/Utility/Pause"` and `"com.riseon.core": "file:D:/Unity/Projects/Utility/Core"`.
+Dev installed from Git using URL `https://github.com/riseongamestudio/Core.git?path=/Pause`; dependency Core still needs the above registry. For local development, point `com.riseon.core.pause` and `com.riseon.core` at your Core checkout's `Pause` and `Core` subdirectories using absolute `file:` paths.
 
 ## Overview
 

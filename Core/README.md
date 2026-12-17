@@ -160,7 +160,7 @@ The maintainer runs `RiseOn.Core.Tests` in EditMode and `RiseOn.Core.PlayMode.Te
 
 | Menu | Job |
 |---|---|
-| *RiseOn → Utility → Capture Game View* (`Alt+Shift+C`) | Capture Game view to PNG in Editor |
+| *RiseOn → Tools → Capture Game View* (`Alt+Shift+C`) | Capture Game view to PNG in Editor |
 | *Find References In Scene BETTER* (right-click component or GameObject) | Find all components that are referencing the object |
 | *Replace Component* (right-click component) | Change component to another type, keep data and reference |
 | *Replace Type* (right-click field `[SerializeReference]`) | Change value to another type, including generic class, keep common data |
@@ -186,7 +186,7 @@ How to use each tool: [Tool in Editor](Editor/Tools/README.md).
 | Select value | All enum cells, both Odin and Unity, and all cells `[ValueDropdown]` of a drop-down open value `ChoiceSearchWindow`; `ChoiceFieldUtility` for hand drawing box | [Editor/Utility](Editor/Utility/README.md#select-value-choicefieldutility) |
 | Utility Editor | `PrefabUtility`, `InspectorPropertyUtility`, `RectFieldUtility`, `InlineEditorImitator` for writer drawer; `SettingsPage`, `SettingsTree`, `SettingsAssetUtility`, `SettingsAssetInspector`, `Section`, `SectionRows`, `SectionTabs`, shared cells (`PlatformFieldUtility`, `PlatformMarks`, `HelpBoxUtility`, `ScriptUtility`, `SpinnerUtility`), `RepaintUtility`, `IssueDescriptor`, `IssueService`, `SettingsFocus`, `PackAdapters`, `PackageRow`, `PackageJobs`, `DeferredSave`, `AssetFindUtility` for settings and inspector pages; `PixelUtility` for hand drawing control | [Editor/Utility](Editor/Utility/README.md) |
 
-The test writer references assembly Editor `RiseOn.Core.TestSupport`, then uses `using var guard = new RiseOn.Core.TestSupport.FileGuard(paths);` for files under Assets. Assembly support is outside of Tests; consumers do not need to add Utility to manifest.testables. The maintainer runs `tools/test_code_rename.py` and `tools/test_code_rename_conditions.py` with `--unity-data <Editor/Data> --workdir <test-directory-outside-repository>`, then runs EditMode `RiseOn.Core.Tests` and PlayMode according to the pack process.
+The test writer references assembly Editor `RiseOn.Core.TestSupport`, then uses `using var guard = new RiseOn.Core.TestSupport.FileGuard(paths);` for files under Assets. Assembly support is outside of Tests; consumers do not need to add Core to manifest.testables. The maintainer runs `tools/test_code_rename.py` and `tools/test_code_rename_conditions.py` with `--unity-data <Editor/Data> --workdir <test-directory-outside-repository>`, then runs EditMode `RiseOn.Core.Tests` and PlayMode according to the pack process.
 
 ## UI Toolkit control themes
 
