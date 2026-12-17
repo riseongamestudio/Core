@@ -29,6 +29,29 @@ namespace RiseOn.Core.Tests {
             Assert.That(after, Does.Not.Contain("com.unity"));
             Assert.That(RootRegistryScopes.Prepare(after, names), Is.EqualTo(after));
         }
+        [Test] public void NarrowPlayGamesScopeAlsoRoutesEdm4u() {
+            var graph = new RootCatalogSnapshot(new[] { Package(A, "com.google.play.games") }, "");
+            const string original = "{\"scopedRegistries\":[{\"name\":\"OpenUPM\",\"url\":\"https://package.openupm.com\",\"scopes\":[\"com.google.play.games\"]}]}";
+            var names = RootRegistryScopes.Required(Install(), graph).ToArray();
+            Assert.That(names, Does.Contain("com.google.external-dependency-manager"));
+            Assert.That(RootRegistryScopes.Prepare(original, names), Does.Contain("\"com.google\""));
+        }
+        [Test] public void RegistryUndoPreservesUnrelatedManifestEditsAndReportsScopeConflicts() {
+            var file = Path.GetTempFileName();
+            try {
+                File.WriteAllText(file, "{\"custom\":17}");
+                var restore = RootRegistryScopes.Install(file, new[] { A });
+                File.WriteAllText(file, File.ReadAllText(file).Replace("17", "18"));
+                restore();
+                Assert.That(File.ReadAllText(file), Does.Not.Contain("scopedRegistries"));
+                Assert.That(File.ReadAllText(file), Does.Contain("18"));
+                restore = RootRegistryScopes.Install(file, new[] { A });
+                var concurrent = File.ReadAllText(file).Replace("\"com.riseon\"", "\"com.riseon\", \"org.custom\"");
+                File.WriteAllText(file, concurrent);
+                Assert.Throws<IOException>(() => restore());
+                Assert.That(File.ReadAllText(file), Is.EqualTo(concurrent));
+            } finally { File.Delete(file); }
+        }
         [Test] public void MissingDetailsAreNotInterpretedAsAnEmptyDependencyList() {
             var flat = RootCatalogRegistryParser.Parse("{\"com.riseon.b\":{\"version\":\"1.0.0\"}}", "registry", out _).Single();
             var graph = new RootCatalogSnapshot(new[] { Package(A, B), new RootCatalogPackage(B, B, "", null, null, flat.Versions, null) }, "");

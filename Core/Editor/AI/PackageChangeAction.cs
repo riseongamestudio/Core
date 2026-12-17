@@ -57,7 +57,7 @@ namespace RiseOn.Core.Editor {
             var input = Parse(json);
             if (!prepareDependencies) return new ActionPlan { actionId = Descriptor.id, inputJson = json ?? "{}", revision = Revision.Current() };
             var prepared = PackageInstallPreparation.Prepare(json ?? "{}", input, false);
-            // Local/registered metadata takes the synchronous path. No blocking UPM polling.
+            // Local metadata takes the synchronous path. Registry preview is asynchronous.
             if (!prepared.IsCompleted) throw new ArgumentException("Use asynchronous package preview.");
             return Plan(prepared.GetAwaiter().GetResult());
         }
@@ -95,7 +95,8 @@ namespace RiseOn.Core.Editor {
             if (JsonUtility.ToJson(current) != plan.preparationJson || plan.revision != Revision.Current())
                 return new ActionResult { status = "stalePlan", errorCode = "stalePlan", message = "Package dependency metadata, Editor version or project state changed after preview." };
             var completion = new TaskCompletionSource<bool>();
-            PackageJobs.Change(Descriptor.description, prepared.add, prepared.remove, worked => completion.TrySetResult(worked));
+            PackageJobs.ChangeCatalog(Descriptor.description, prepared.add, prepared.remove,
+                Path.Combine(PackageJobs.ProjectRoot(), "Packages", "manifest.json"), prepared.registryPackages, worked => completion.TrySetResult(worked));
             return await completion.Task
                 ? new ActionResult { status = "applied", changed = true }
                 : new ActionResult { status = "partialFailure", errorCode = "packageJobFailed", message = "Package Manager did not reach the requested terminal state." };

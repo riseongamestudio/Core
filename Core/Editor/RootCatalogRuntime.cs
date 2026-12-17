@@ -195,25 +195,21 @@ namespace RiseOn.Core.Editor {
             var add = request.Kind == RootCatalogOperationKind.Remove ? Array.Empty<string>() : new[] { request.PackageId };
             var remove = request.Kind == RootCatalogOperationKind.Remove ? new[] { request.PackageName } : Array.Empty<string>();
             if (PackageJobs.IsRunning) throw new InvalidOperationException("Another package change is still running.");
-            var restore = request.Kind == RootCatalogOperationKind.Remove ? null :
-                RootRegistryScopes.Install(manifest, RootRegistryScopes.Required(request, snapshot()));
             var result = new RootUnityPackageOperation();
-            try {
-                PackageJobs.Change(request.Kind + " " + request.PackageName, add, remove, ok => result.Complete(ok, restore));
-                return result;
-            } catch { restore?.Invoke(); throw; }
+            // Persist registry rollback with the UPM job so reload reconciliation owns it.
+            PackageJobs.ChangeCatalog(request.Kind + " " + request.PackageName, add, remove,
+                manifest,
+                request.Kind == RootCatalogOperationKind.Remove ? Array.Empty<string>() : RootRegistryScopes.Required(request, snapshot()),
+                ok => result.Complete(ok));
+            return result;
         }
         sealed class RootUnityPackageOperation : IRootCatalogOperationRequest {
             public bool IsCompleted { get; private set; }
             public bool IsSuccess { get; private set; }
             public string Error { get; private set; }
-            internal void Complete(bool ok, Action restore) {
+            internal void Complete(bool ok) {
                 IsSuccess = ok;
-                if (!ok) {
-                    Error = "Package Manager could not apply the package change. See Console for details.";
-                    try { restore?.Invoke(); }
-                    catch (Exception error) { Error += " Failed to restore registry scopes: " + error.Message; }
-                }
+                if (!ok) Error = "Package Manager could not apply the package change. See Console and the durable package result for details.";
                 IsCompleted = true;
             }
             public void Cancel() { }
