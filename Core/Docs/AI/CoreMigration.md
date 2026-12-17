@@ -31,6 +31,8 @@ outcome and use `core.pack.result` after reload. The official CLI installer stay
 an explicit external action, now `core.unity.install`; the OS install commands
 and consent requirement do not change.
 
+For source callers of `PackageChangeAction`, the optional constructor parameter is now named `prepareDependencies` (previously `prepareBuiltIns`). Update named arguments. The prepared plan now records the exact RiseOn dependency closure; built-in modules are declared by package metadata and resolved by UPM, without synthetic automatic requests.
+
 Finish pending package operations before upgrading. Discard pre-upgrade preview
 plans and preview again: action IDs are included in input hashes, and rewriting
 an old serialized plan is invalid. Durable package job/result paths and request

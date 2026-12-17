@@ -5,6 +5,7 @@ Any significant changes to `com.riseon.core.ui` are noted here. Format according
 ## [Unreleased]
 
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
+- **Breaking:** Remove `RiseOn.Core.UI.SafeArea` and its script GUID. Replace custom scene/prefab components with `UnityEngine.UI.SafeArea` from uGUI 2.7.0 before updating. Serialized field names and nested/animated-parent behavior differ; follow the SafeArea migration guide. The removed synthetic tests do not validate the native component.
 
 ## [3.0.0] - 2026-12-16
 

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add the RiseOn settings overview and bounded package catalog with dependency-aware changes, scoped-registry preparation, and deferred Package Manager operations.
+
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
 
 - Prepare exact package dependency closures against Unity 6000.7 metadata, with stale-plan validation before the atomic Package Manager request.
