@@ -2,7 +2,7 @@
 
 Lifecycle maintenance dev runs this fixture in a separate test project using Unity batchmode with timeout. The `Tests~` folder is not automatically imported by Unity into the project using package.
 
-1. Install Pause local, Utility and Odin into the test project. Copy `PauseReloadChecks.cs` into `Assets/Editor`.
+1. Install Pause local, Core and Odin into the test project. Copy `PauseReloadChecks.cs` into `Assets/Editor`.
 2. Run `-batchmode -nographics -projectPath <test-project> -executeMethod PauseReloadChecks.Run -logFile <default-log>`. Do not transmit `-quit`: probe exits with exit code 0 when all assertions pass, 1 on error.
 3. Create runtime assembly `PauseReloadFixture` referencing `RiseOn.Core.Pause`, enable autoReferenced, gate `ODIN_INSPECTOR` and `PAUSE_RELOAD_FIXTURE`; Copy `ReloadManagers.cs` into that assembly. Add define `PAUSE_RELOAD_FIXTURE` to the project and try again with the same entry point with separate log.
 4. Check `r1-reload-default.txt` and `r1-reload-custom.txt` in the parent project directory: all three phases must be PASS, Unity log has no Pause exception. Turn off define fixture when running the default suite again.

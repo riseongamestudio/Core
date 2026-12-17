@@ -9,11 +9,6 @@ using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-#if UNITY_6000_7_OR_NEWER
-using ViewKey = UnityEngine.EntityId;
-#else
-using ViewKey = System.Int32;
-#endif
 
 namespace RiseOn.Core.Editor {
     /// <summary>
@@ -75,7 +70,7 @@ namespace RiseOn.Core.Editor {
         // Layout/input/Repaint cycle: changing the set of GUILayout groups halfway through it is invalid.
         private bool fixedScroll;
         private float fixedScrollY, fixedViewport;
-        private readonly Dictionary<ViewKey, FixedRowsState> fixedViews = new();
+        private readonly Dictionary<UnityEngine.EntityId, FixedRowsState> fixedViews = new();
         private FixedRowsState fixedRows;
         private sealed class FixedRowsState {
             internal int First, End, PressedControl;
@@ -168,13 +163,13 @@ namespace RiseOn.Core.Editor {
 
         // Kept on the outermost list: the view being drawn, as a list drawn in two views, such as two Project Settings windows, keeps the
         // frames of each.
-        private ViewKey view;
+        private UnityEngine.EntityId view;
 
         // For each view and each item, the frames of the sections in it on the last repaint: its stripe goes around them, as a section's
         // background is a faint white over what is under it, and would take the item's stripe. The item is striped before what is in it is
         // drawn, so the frames are the last repaint's, kept by their distance from the item's four edges: a section that grows as the view
         // narrows grows the item with it.
-        private readonly Dictionary<(ViewKey View, int Index), List<FrameInset>> sectionFrames = new();
+        private readonly Dictionary<(UnityEngine.EntityId View, int Index), List<FrameInset>> sectionFrames = new();
 
         /// <param name="drawItem">Lays out one item with GUILayout, with the label column set so its values line up with the page's.</param>
         /// <param name="emptyHint">Shown grayed out while the list has no item, such as what + adds.</param>
@@ -264,7 +259,7 @@ namespace RiseOn.Core.Editor {
                 GUILayout.BeginVertical(content);
                 var hint = EditorGUILayout.GetControlRect();
                 hint.xMin = empty.x + handleColumn;
-                if (dropping.Count == 0) GUI.Label(hint, emptyHint, SirenixGUIStyles.LeftAlignedGreyMiniLabel);
+                if (dropping.Count == 0) GUI.Label(hint, SettingsLabels.Fit(new GUIContent(emptyHint), hint.width, SirenixGUIStyles.LeftAlignedGreyMiniLabel), SirenixGUIStyles.LeftAlignedGreyMiniLabel);
                 GUILayout.EndVertical();
                 EndItem(this);
                 EndFrame(this);
@@ -314,12 +309,8 @@ namespace RiseOn.Core.Editor {
             DrawDragged(this, isNested);
             RunPending(this);
 
-            static ViewKey CurrentView() {
-#if UNITY_6000_7_OR_NEWER
+            static UnityEngine.EntityId CurrentView() {
                 return GUIHelper.CurrentWindow is { } window ? window.GetEntityId() : default;
-#else
-                return GUIHelper.CurrentWindow is { } window ? window.GetInstanceID() : default;
-#endif
             }
 
             // The stripe, or the selection's color, drawn on whole pixels so items meet edge to edge.
@@ -715,21 +706,29 @@ namespace RiseOn.Core.Editor {
         /// </summary>
         /// <param name="what">The item as the tooltips name it, such as "format".</param>
         public static void AddButton<T>(Section section, int slot, string what, IReadOnlyCollection<SearchChoice<T>> choices, Action<T> add) {
+            if (!AddButtonPressed(section, slot, what, choices is { Count: 0 })) return;
+            if (choices == null) add(default);
+            else OpenChoices(section, slot, choices, add);
+        }
+
+        /// <summary>The existing + picker, with choices materialized only when pressed. Availability is checked by the caller against current targets.</summary>
+        public static void AddButton<T>(Section section, int slot, string what, bool hasChoices, Func<IReadOnlyCollection<SearchChoice<T>>> choices, Action<T> add) {
+            if (!AddButtonPressed(section, slot, what, !hasChoices)) return;
+            OpenChoices(section, slot, choices(), add);
+        }
+
+        private static void OpenChoices<T>(Section section, int slot, IReadOnlyCollection<SearchChoice<T>> choices, Action<T> add) {
             var window = GUIHelper.CurrentWindow;
-            var none   = choices is { Count: 0 };
-            using (new EditorGUI.DisabledScope(none)) {
-                if (!section.Button(slot, SdfIconType.Plus, none ? $"Add is off.\nEvery {what} is in the list already." : $"Add {Article(what)} {what}")) return;
-            }
-
-            if (choices == null) {
-                add(default);
-                return;
-            }
-
             ChoiceSearchWindow.Open(section.ButtonRect(slot), "", choices, value => {
                 add(value);
                 if (window) window.Repaint();
             }, search: choices.Count > 12);
+        }
+
+        private static bool AddButtonPressed(Section section, int slot, string what, bool none) {
+            using (new EditorGUI.DisabledScope(none)) {
+                return section.Button(slot, SdfIconType.Plus, none ? $"Add is off.\nEvery {what} is in the list already." : $"Add {Article(what)} {what}");
+            }
 
             static string Article(string word) {
                 return word.Length > 0 && "aeiouAEIOU".IndexOf(word[0]) >= 0 ? "an" : "a";

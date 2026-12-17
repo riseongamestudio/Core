@@ -46,14 +46,19 @@ namespace RiseOn.Core.Editor {
         /// Gray as the Inspector's own script field, since nothing here can change it.
         /// </summary>
         public static void Field(Rect rect, GUIContent label, Type type) {
-            var script = Find(type);
+            SourceField(rect, label, Find(type));
+        }
+
+        /// <summary>A passive, picker-free row for an already resolved exact script. Respects disabled parents.</summary>
+        public static void SourceField(Rect rect, GUIContent label, MonoScript script) {
             Rect field;
             using (new EditorGUI.DisabledScope(true)) {
-                field = EditorGUI.PrefixLabel(rect, label);
+                field = EditorGUI.PrefixLabel(rect, GUIUtility.GetControlID(FocusType.Passive), label);
             }
 
             var current = Event.current;
-            if (current.type is EventType.MouseDown && current.button is 0 && field.Contains(current.mousePosition) && script) {
+            if (GUI.enabled && current.type is EventType.MouseDown && current.button is 0 && field.Contains(current.mousePosition) && script) {
+                GUIUtility.keyboardControl = 0;
                 if (current.clickCount is 2) AssetDatabase.OpenAsset(script);
                 else EditorGUIUtility.PingObject(script);
                 current.Use();
@@ -70,6 +75,11 @@ namespace RiseOn.Core.Editor {
                     EditorStyles.objectField.Draw(field, content, false, false, false, false);
                 } finally { EditorGUIUtility.SetIconSize(previousIconSize); }
             }
+        }
+
+        /// <summary>The exact script field, laid out as a row.</summary>
+        public static void SourceField(GUIContent label, MonoScript script) {
+            SourceField(EditorGUILayout.GetControlRect(), label, script);
         }
 
         /// <summary>The same field, laid out as a row.</summary>

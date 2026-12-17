@@ -1,10 +1,11 @@
 {
   "name": "com.riseon.core.network",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "displayName": "RiseOn Core Network",
   "description": "Network utilities: current time from NTP with an HTTP Date fallback, and a real internet connectivity check.",
-  "unity": "6000.3",
-  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.network/4.0.0/Network/README.md",
+  "unity": "6000.7",
+  "unityRelease": "0f1",
+  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.network/5.0.0/Network/README.md",
   "author": {
     "name": "RiseOn"
   },

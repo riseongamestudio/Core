@@ -26,7 +26,7 @@ The repository is now `riseongamestudio/Core` (repository ID `1380851246`), rena
 
 ## Release
 
-Each package keeps its own version in `package.json`. Monorepo tags use the package name and version, for example `com.riseon.core/7.0.0` or `com.riseon.core.ui/3.0.0`. Use the official release CLI for the exact source, dependency closure, validation and publication flow. A source check alone does not prove Unity, consumer or native acceptance.
+Each package keeps its own version in `package.json`. Monorepo tags use the package name and version, for example `com.riseon.core/8.0.0` or `com.riseon.core.ui/4.0.0`. Use the official release CLI for the exact source, dependency closure, validation and publication flow. A source check alone does not prove Unity, consumer or native acceptance.
 
 ## Maintainer checks
 

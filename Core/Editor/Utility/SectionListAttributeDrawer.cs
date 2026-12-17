@@ -11,10 +11,15 @@ using Object = UnityEngine.Object;
 
 namespace RiseOn.Core.Editor {
     /// <summary>Draws <see cref="SectionListAttribute"/>: a <see cref="Section"/> with the items as <see cref="SectionRows"/> rows.</summary>
-    internal sealed class SectionListAttributeDrawer<TList, TElement> : OdinAttributeDrawer<SectionListAttribute, TList> where TList : IList<TElement> {
+    internal sealed class SectionListAttributeDrawer<TList, TElement> : OdinAttributeDrawer<SectionListAttribute, TList>, IDisposable where TList : IList<TElement> {
         private readonly SectionRows rows = new();
         private IOrderedCollectionResolver resolver;
         private bool set;
+
+        // Only the declared enum universe is cached. Target membership stays fresh across edits and Undo.
+        private static readonly TElement[] enumValues = typeof(TElement).IsEnum
+            ? ((TElement[]) Enum.GetValues(typeof(TElement))).Distinct().ToArray()
+            : Array.Empty<TElement>();
         private string item;
         private ValueResolver<TElement> newItem;
         private ValueResolver<TElement> dropped;
@@ -26,7 +31,6 @@ namespace RiseOn.Core.Editor {
         // an object, or None for an empty item.
         private ValueResolver<Type> pickType;
         private Type                ownPickType;
-        private readonly List<(Object Object, bool IsNone)> pickedObjects = new();
 
         // The parent's members drawn on the bar, as the title's field and in the value column.
         private InspectorProperty titleField;
@@ -41,7 +45,27 @@ namespace RiseOn.Core.Editor {
         private GameObject rootPrefab;
 
         // Values the drop-down picked after the window drew, added at the next draw, where Odin records them for undo.
-        private readonly List<TElement> picked = new();
+        private readonly List<Action> picked = new();
+        private bool permitted, disposed;
+        private int pickRevision;
+
+        private void UpdateInput() {
+            var next = !disposed && GUI.enabled && ValueEntry.IsEditable;
+            if (next != permitted) pickRevision++;
+            permitted = next;
+            if (!permitted) picked.Clear();
+        }
+
+        private Func<bool> CapturePick() {
+            var revision = pickRevision;
+            var targets = Property.Tree.WeakTargets.Cast<object>().ToArray();
+            var lists = ValueEntry.Values.ToArray();
+            return () => !disposed && permitted && revision == pickRevision && ValueEntry.IsEditable
+                && targets.Length == Property.Tree.WeakTargets.Count && targets.Where((target, i) => !ReferenceEquals(target, Property.Tree.WeakTargets[i])).Any() == false
+                && lists.Length == ValueEntry.ValueCount && lists.Where((list, i) => !EqualityComparer<TList>.Default.Equals(list, ValueEntry.Values[i])).Any() == false;
+        }
+
+        public void Dispose() { disposed = true; permitted = false; pickRevision++; picked.Clear(); }
 
         protected override void Initialize() {
             resolver = (IOrderedCollectionResolver) Property.ChildResolver;
@@ -89,21 +113,10 @@ namespace RiseOn.Core.Editor {
             if (newItem != null) ValueResolver.DrawErrors(newItem);
             if (dropped != null) ValueResolver.DrawErrors(dropped);
             if (pickType != null) ValueResolver.DrawErrors(pickType);
-            if (!GUI.enabled) {
-                picked.Clear();
-                pickedObjects.Clear();
-            }
-            foreach (var value in picked) Add(this, _ => value);
+            UpdateInput();
+            var pending = picked.ToArray();
             picked.Clear();
-            if (pickedObjects.Count > 0) {
-                foreach (var (obj, isNone) in pickedObjects) {
-                    if (isNone) Add(this, target => newItem == null ? New() : newItem.GetValue(target));
-                    else if (Takes(this, obj)) Add(this, target => take(obj, target));
-                }
-
-                pickedObjects.Clear();
-                RepaintUtility.Request();
-            }
+            foreach (var add in pending) add();
 
             var type = Event.current.type;
             var count = Property.Children.Count;
@@ -142,16 +155,18 @@ namespace RiseOn.Core.Editor {
 
             static void DrawSection(SectionListAttributeDrawer<TList, TElement> context, Section section, int count) {
                 var list = context.ValueEntry.SmartValue;
-                var choices = context.set
-                    ? ((TElement[]) Enum.GetValues(typeof(TElement))).Distinct().Where(value => context.ValueEntry.Values.Any(target => target == null || !target.Contains(value))).Select(value => new SearchChoice<TElement>(ChoiceFieldUtility.NameOf((Enum) (object) value), value)).ToList()
-                    : null;
                 var pickAs = PickType(context);
-                SectionRows.AddButton(section, 0, context.item, choices, value => {
+                Func<bool> valid = null;
+                if (context.set) SectionRows.AddButton(section, 0, context.item, context.HasMissingEnumValue(), () => { valid = context.CapturePick(); return context.EnumChoices(); }, Added);
+                else SectionRows.AddButton<TElement>(section, 0, context.item, null, Added);
+
+                void Added(TElement value) {
+                    if (!context.permitted || !context.ValueEntry.IsEditable || valid != null && !valid()) return;
                     if (pickAs != null) Pick(context, section.ButtonRect(0), pickAs);
-                    else if (context.set) context.picked.Add(value);
+                    else if (context.set) context.picked.Add(() => { if (valid()) Add(context, _ => value); });
                     else Add(context, target => context.newItem == null ? New() : context.newItem.GetValue(target));
                     if ((context.Attribute.Foldable || context.titleField != null) && pickAs == null) context.Property.State.Expanded = true;
-                });
+                }
                 if (!section.Open) return;
 
                 if (context.set) context.rows.Draw(count, i => EditorGUILayout.LabelField(ChoiceFieldUtility.NameOf((Enum) (object) list[i])), "None", remove: context.resolver.QueueRemoveAt, removeTooltip: $"Remove the {context.item}");
@@ -165,13 +180,17 @@ namespace RiseOn.Core.Editor {
                 // The object picker a SerObject field opens; the pick is added at the next draw, where Odin records it for undo.
                 static void Pick(SectionListAttributeDrawer<TList, TElement> context, Rect button, Type type) {
                     var window = GUIHelper.CurrentWindow;
+                    var valid = context.CapturePick();
                     ObjectSearchWindow.Open(button, ObjectNames.NicifyVariableName(type.Name), node => {
-                        if (node.Data is Object obj) {
-                            if (!obj) return;
-
-                            context.pickedObjects.Add((obj, false));
-                        } else context.pickedObjects.Add((null, true));
-
+                        if (!valid()) return;
+                        var obj = node.Data as Object;
+                        var isNone = node.Data is not Object;
+                        if (!isNone && !obj) return;
+                        context.picked.Add(() => {
+                            if (!valid()) return;
+                            if (isNone) Add(context, target => context.newItem == null ? New() : context.newItem.GetValue(target));
+                            else if (Takes(context, obj)) Add(context, target => context.take(obj, target));
+                        });
                         if (context.Attribute.Foldable || context.titleField != null) context.Property.State.Expanded = true;
                         if (window) window.Repaint();
                     }, type, context.rootPrefab, context.allowSceneObjects);
@@ -277,6 +296,28 @@ namespace RiseOn.Core.Editor {
 
                 return (TElement) Activator.CreateInstance(type);
             }
+        }
+
+        private bool IsMissingEnumValue(TElement value) {
+            for (var target = 0; target < ValueEntry.ValueCount; target++) {
+                var list = ValueEntry.Values[target];
+                if (list == null || !list.Contains(value)) return true;
+            }
+            return false;
+        }
+
+        private bool HasMissingEnumValue() {
+            foreach (var value in enumValues) if (IsMissingEnumValue(value)) return true;
+            return false;
+        }
+
+        // Snapshot on click, before the existing window defers enumeration; no property access from that window.
+        private IReadOnlyCollection<SearchChoice<TElement>> EnumChoices() {
+            var choices = new List<SearchChoice<TElement>>();
+            foreach (var value in enumValues) {
+                if (IsMissingEnumValue(value)) choices.Add(new SearchChoice<TElement>(ChoiceFieldUtility.NameOf((Enum) (object) value), value));
+            }
+            return choices;
         }
 
     }

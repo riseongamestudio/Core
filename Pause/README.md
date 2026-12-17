@@ -16,9 +16,9 @@ Dev integrates pause gameplay and audio reading this page. The two seams `IGamep
 
 | Dependency | Version | Installation | Purpose |
 |---|---|---|---|
-| Unity | 6000.3+ | Unity Hub | Static API of interface and player lifecycle |
+| Unity | 6000.7.0f1+ | Unity Hub | Static API of interface and player lifecycle |
 | Odin Inspector | According to project license | Asset Store, install manually | Gate assembly RiseOn and controls Editor |
-| com.riseon.core | 7.0.0 | Registry RiseOn, package.json | Shared Editor controls |
+| com.riseon.core | 8.0.0 | Registry RiseOn, package.json | Shared Editor controls |
 | com.unity.modules.audio | 1.0.0 | Unity, package.json | Default AudioListener.pause |
 
 ## Installation
@@ -41,11 +41,11 @@ Developers add the dependency to the `dependencies`:
 
 <!-- riseon:self-install -->
 ```json
-"com.riseon.core.pause": "2.0.0"
+"com.riseon.core.pause": "3.0.0"
 ```
 <!-- /riseon:self-install -->
 
-Dev installed from Git using URL `https://github.com/riseongamestudio/Core.git?path=/Pause`; dependency Utility still needs the above registry. Dev works locally using `"com.riseon.core.pause": "file:D:/Unity/Projects/Utility/Pause"` and `"com.riseon.core": "file:D:/Unity/Projects/Utility/Core"`.
+Dev installed from Git using URL `https://github.com/riseongamestudio/Core.git?path=/Pause`; dependency Core still needs the above registry. For local development, point `com.riseon.core.pause` and `com.riseon.core` at your Core checkout's `Pause` and `Core` subdirectories using absolute `file:` paths.
 
 ## Overview
 
@@ -82,7 +82,11 @@ internal sealed class GameplayPauseManager : IGameplayPauseHandler {
 }
 ```
 
-Dev installs `com.riseon.audio` using handler `RiseOn.Audio.AudioPauseHandler` already in Audio, does not write additional `IAudioPauseHandler` and does not call RegisterGenerated. Dev uses the model `IAudioPauseHandler.Pause()` above for both Audio; generator registers a unique handler so the sample does not emit PAUSE002. Dev only uses Utility.Pause, does not install Audio, just wrote an audio adapter using the same model as `IAudioPauseHandler`. Instance is created on first request, reused within session; constructors and callbacks cannot be called. Pause/Dispose is nested within the seam that is transitioning state. Error callback is transmitted to the caller; The released handle is still consumed if OnResume throws an error, but checking the state before releasing allows the caller to fix the state and then Dispose again. Late boot owner reads `IsPaused` before starting playback/gameplay; The adapter keeps and restores its own system state.
+When `com.riseon.audio` is installed, use its `RiseOn.Audio.AudioPauseHandler` through `IAudioPauseHandler.Pause()` as shown above. Do not add another audio handler or call `RegisterGenerated` yourself; the generator registers one implementation per seam and PAUSE002 rejects duplicates. If you use Core.Pause without Audio, implement `IAudioPauseHandler` for your own audio system.
+
+The handler is constructed on the first request and reused within the session. Its constructor and transition callbacks run normally, but must not acquire or release requests reentrantly on the same seam: calling `Pause()` or disposing a live request while that seam is transitioning throws `InvalidOperationException`. This restriction applies to the constructor, `OnPause` and `OnResume`; the gameplay and audio seams have independent state.
+
+Constructor and callback exceptions propagate to the caller. A failed first acquisition resets the request count and returns no handle. On the last release, the handle is consumed before `OnResume` runs, so an exception from `OnResume` does not make that handle reusable. With the default handler, state validation happens before consuming a release; if validation fails, correct the external state and retry `Dispose()` on the same handle. A late-starting owner reads `IsPaused` before starting playback or gameplay. Each adapter preserves and restores the state of the systems it owns.
 
 Dev did not call `RegisterGenerated`; generator generates registration at `AfterAssembliesLoaded`, before the caller loads the scene. Generator blocks unsupported class types and multiple implementations in compilation; Editor checks the entire project before Play/build, including assemblies that do not reference each other. Each implementation must belong to the reference runtime assembly `RiseOn.Core.Pause`. Do not place implementation only in assembly Editor/test. Fixed registration in front of the first caller or `BeforeSceneLoad`; The system resets at each session, even when domain reload is turned off. When Unity reloads the script between Play, the pack resumes the requests that were held before the reload, disables the old handle, and re-registers the existing factories. The owner still needs to pause and must get a new handle after reloading; The callback after reload uses the correct project adapter.
 

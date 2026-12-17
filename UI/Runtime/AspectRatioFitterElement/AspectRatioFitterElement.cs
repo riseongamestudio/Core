@@ -36,10 +36,8 @@ namespace RiseOn.Core.UI {
         float ILayoutElement.flexibleWidth => -1;
         float ILayoutElement.preferredHeight => -1;
         float ILayoutElement.flexibleHeight => -1;
-#if UNITY_6000_7_OR_NEWER
         float ILayoutElement.maxWidth => -1;
         float ILayoutElement.maxHeight => -1;
-#endif
         int ILayoutElement.layoutPriority => 0;
 
         void ILayoutElement.CalculateLayoutInputHorizontal() {

@@ -15,6 +15,9 @@ namespace RiseOn.Core.Pause.Editor {
             AssemblyReloadEvents.beforeAssemblyReload += Release;
         }
 
+        [MenuItem("RiseOn/Pause", priority = 1000)]
+        private static void OpenSettings() { SettingsService.OpenProjectSettings("Project/RiseOn/Pause"); }
+
         [SettingsProvider]
         private static SettingsProvider Create() {
             return new SettingsProvider("Project/RiseOn/Pause", SettingsScope.Project) {

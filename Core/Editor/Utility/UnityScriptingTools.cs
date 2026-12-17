@@ -10,10 +10,10 @@ namespace RiseOn.Core.Editor {
         public static (string Dotnet, string Compiler, string Framework) Resolve() {
             var contents = EditorApplication.applicationContentsPath;
             var platform = Application.platform;
-            var (root, legacy) = CodeRename.BundledScripting(contents, platform);
+            var (root, bundledHost) = CodeRename.BundledScripting(contents, platform);
             foreach (var location in new[] { root, contents, Path.Combine(contents, "Resources") }.Distinct()) {
                 var sdk = Path.Combine(location, "DotNetSdk");
-                var host = Path.Combine(sdk, Path.GetFileName(legacy));
+                var host = Path.Combine(sdk, Path.GetFileName(bundledHost));
                 if (!File.Exists(host)) continue;
                 foreach (var version in Versions(Path.Combine(sdk, "sdk"))) {
                     var compiler = Path.Combine(version, "Roslyn", "bincore");
@@ -24,10 +24,6 @@ namespace RiseOn.Core.Editor {
                     }
                 }
             }
-            var oldCompiler = Path.Combine(root, "DotNetSdkRoslyn");
-            var oldFramework = Versions(Path.Combine(root, "NetCoreRuntime","shared","Microsoft.NETCore.App")).FirstOrDefault();
-            if (File.Exists(legacy) && File.Exists(Path.Combine(oldCompiler, "csc.dll")) && oldFramework != null)
-                return (legacy, oldCompiler, oldFramework);
             throw new DirectoryNotFoundException("Unity's bundled .NET host, Roslyn compiler and matching framework were not found under " + contents);
         }
         private static string[] Versions(string path) => !Directory.Exists(path) ? Array.Empty<string>() :

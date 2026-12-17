@@ -4,6 +4,8 @@ Installer and upgrader log, according to Keep a Changelog.
 
 ## [Unreleased]
 
+- **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
+
 ## [2.0.0] - 2026-12-16
 
 - Expose existing pause handler checks as read-only setup issues without constructing handlers.

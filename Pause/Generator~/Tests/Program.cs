@@ -12,22 +12,22 @@ internal static class Program {
     private static int checks;
     private static readonly CSharpParseOptions parse = new(LanguageVersion.CSharp9);
     private static readonly MetadataReference[] framework = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Select(path => MetadataReference.CreateFromFile(path)).ToArray();
-    private const string Stub = @"
-namespace UnityEngine {
- public enum RuntimeInitializeLoadType { AfterAssembliesLoaded }
- public sealed class RuntimeInitializeOnLoadMethodAttribute : System.Attribute { public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType t) {} }
- public static class Time { public static float timeScale {get;set;} }
- public static class AudioListener { public static bool pause {get;set;} }
- namespace Scripting { public sealed class AlwaysLinkAssemblyAttribute : System.Attribute {} }
-}
-namespace UnityEditor {
- public sealed class InitializeOnLoadMethodAttribute : System.Attribute {}
- public static class EditorApplication { public static bool isPlaying {get;set;} }
-}
-namespace RiseOn.Core.Pause {
- public interface IGameplayPauseHandler { protected void OnPause(); protected void OnResume(); public static void RegisterGenerated(System.Func<IGameplayPauseHandler> f) {} }
- public interface IAudioPauseHandler { protected void OnPause(); protected void OnResume(); public static void RegisterGenerated(System.Func<IAudioPauseHandler> f) {} }
-}";
+    private const string Stub = "\n" +
+        "namespace UnityEngine {\n" +
+        " public enum RuntimeInitializeLoadType { AfterAssembliesLoaded }\n" +
+        " public sealed class RuntimeInitializeOnLoadMethodAttribute : System.Attribute { public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType t) {} }\n" +
+        " public static class Time { public static float timeScale {get;set;} }\n" +
+        " public static class AudioListener { public static bool pause {get;set;} }\n" +
+        " namespace Scripting { public sealed class AlwaysLinkAssemblyAttribute : System.Attribute {} }\n" +
+        "}\n" +
+        "namespace UnityEditor {\n" +
+        " public sealed class InitializeOnLoadMethodAttribute : System.Attribute {}\n" +
+        " public static class EditorApplication { public static bool isPlaying {get;set;} }\n" +
+        "}\n" +
+        "namespace RiseOn.Core.Pause {\n" +
+        " public interface IGameplayPauseHandler { protected void OnPause(); protected void OnResume(); public static void RegisterGenerated(System.Func<IGameplayPauseHandler> f) {} }\n" +
+        " public interface IAudioPauseHandler { protected void OnPause(); protected void OnResume(); public static void RegisterGenerated(System.Func<IAudioPauseHandler> f) {} }\n" +
+        "}";
     private static MetadataReference contract;
 
     private static int Main() {

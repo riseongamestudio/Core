@@ -18,7 +18,7 @@ namespace RiseOn.Core.Tests {
             var scripting = CodeRename.BundledScripting(contents, platform);
             var root = relative.Length is 0 ? contents : Path.Combine(contents, relative);
             Assert.That(scripting.Root, Is.EqualTo(root));
-            Assert.That(scripting.Dotnet, Is.EqualTo(Path.Combine(root, "NetCoreRuntime", executable)));
+            Assert.That(scripting.Dotnet, Is.EqualTo(Path.Combine(root, "DotNetSdk", executable)));
             Assert.Throws<PlatformNotSupportedException>(() => CodeRename.BundledScripting(contents, UnityEngine.RuntimePlatform.OSXPlayer));
         }
 

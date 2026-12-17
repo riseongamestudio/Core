@@ -22,9 +22,13 @@ Package `com.riseon.core`, namespace `RiseOn.Core`.
 
 ## Requirements
 
+This major release requires Unity 6000.7.0f1 or newer. Earlier Editors are unsupported; upgrade the Editor before updating the package.
+
+Paint and Core.Renderer declare their own required Sprite Mask module dependency. Package Manager resolves it through package metadata for all installation routes; the Core package chooser does not supply a separate module-install workaround.
+
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.3 | | Version being used for development |
+| Unity 6000.7.0f1 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute Inspector in multiple layers, `EnumLabel`, `ForwardAttributesTo`, drawer and tool Editor |
 | `com.unity.modules.uielements` 1.0.0 (UI Toolkit) | Resolved automatically from `package.json`, available in Unity | Search window |
 | `com.unity.modules.physics2d` 1.0.0 | Resolved automatically from `package.json`  | 2D collider utility |
@@ -51,7 +55,7 @@ For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup
     }
   ],
   "dependencies": {
-    "com.riseon.core": "7.0.0"
+    "com.riseon.core": "8.0.0"
   }
 }
 ```
@@ -118,7 +122,7 @@ root.Add(done);
 
 Dev uses UXML to create `RiseOn.Core.IconElement` and set `shape`, `disk-color`; dev uses USS to set `color`, `width`, `height`. Icon only draws, ignores pointer by default; dev put it in a Button with a suitable tooltip/name for the operation.
 
-Dev selects `Check`, `Close`, `Clock`, `ChevronRight`, `ChevronLeft`, `ArrowUp`, `ArrowDown`, `ArrowRight`, `MoveVertical`, `TriangleRight` or `TriangleDown`. Dev set `DiskColor = Color.clear` to only draw strokes. Icons use standardized paths, circular stroke and anti-aliasing of [Painter2D](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/UIElements.Painter2D.html).
+Dev selects `Check`, `Close`, `Clock`, `ChevronRight`, `ChevronLeft`, `ArrowUp`, `ArrowDown`, `ArrowRight`, `MoveVertical`, `TriangleRight` or `TriangleDown`. Dev set `DiskColor = Color.clear` to only draw strokes. Icons use standardized paths, circular stroke and anti-aliasing of [Painter2D](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/UIElements.Painter2D.html).
 
 Dev writes IMGUI using `Section.Icon`/`Section.IconButton` with Odin `SdfIconType` ([instructions](Editor/Utility/README.md)). Dev writes uGUI using `IconGraphic` in [Core.UI](https://github.com/riseongamestudio/Core/blob/main/UI/README.md#icon-vector). Content writers keep ratings, contractions, and meaningful characters in sentences.
 
@@ -156,7 +160,7 @@ The maintainer runs `RiseOn.Core.Tests` in EditMode and `RiseOn.Core.PlayMode.Te
 
 | Menu | Job |
 |---|---|
-| *RiseOn → Utility → Capture Game View* (`Alt+Shift+C`) | Capture Game view to PNG in Editor |
+| *RiseOn → Tools → Capture Game View* (`Alt+Shift+C`) | Capture Game view to PNG in Editor |
 | *Find References In Scene BETTER* (right-click component or GameObject) | Find all components that are referencing the object |
 | *Replace Component* (right-click component) | Change component to another type, keep data and reference |
 | *Replace Type* (right-click field `[SerializeReference]`) | Change value to another type, including generic class, keep common data |
@@ -182,7 +186,7 @@ How to use each tool: [Tool in Editor](Editor/Tools/README.md).
 | Select value | All enum cells, both Odin and Unity, and all cells `[ValueDropdown]` of a drop-down open value `ChoiceSearchWindow`; `ChoiceFieldUtility` for hand drawing box | [Editor/Utility](Editor/Utility/README.md#select-value-choicefieldutility) |
 | Utility Editor | `PrefabUtility`, `InspectorPropertyUtility`, `RectFieldUtility`, `InlineEditorImitator` for writer drawer; `SettingsPage`, `SettingsTree`, `SettingsAssetUtility`, `SettingsAssetInspector`, `Section`, `SectionRows`, `SectionTabs`, shared cells (`PlatformFieldUtility`, `PlatformMarks`, `HelpBoxUtility`, `ScriptUtility`, `SpinnerUtility`), `RepaintUtility`, `IssueDescriptor`, `IssueService`, `SettingsFocus`, `PackAdapters`, `PackageRow`, `PackageJobs`, `DeferredSave`, `AssetFindUtility` for settings and inspector pages; `PixelUtility` for hand drawing control | [Editor/Utility](Editor/Utility/README.md) |
 
-The test writer references assembly Editor `RiseOn.Core.TestSupport`, then uses `using var guard = new RiseOn.Core.TestSupport.FileGuard(paths);` for files under Assets. Assembly support is outside of Tests; consumers do not need to add Utility to manifest.testables. The maintainer runs `tools/test_code_rename.py` and `tools/test_code_rename_conditions.py` with `--unity-data <Editor/Data> --workdir <test-directory-outside-repository>`, then runs EditMode `RiseOn.Core.Tests` and PlayMode according to the pack process.
+The test writer references assembly Editor `RiseOn.Core.TestSupport`, then uses `using var guard = new RiseOn.Core.TestSupport.FileGuard(paths);` for files under Assets. Assembly support is outside of Tests; consumers do not need to add Core to manifest.testables. The maintainer runs `tools/test_code_rename.py` and `tools/test_code_rename_conditions.py` with `--unity-data <Editor/Data> --workdir <test-directory-outside-repository>`, then runs EditMode `RiseOn.Core.Tests` and PlayMode according to the pack process.
 
 ## UI Toolkit control themes
 

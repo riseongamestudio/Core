@@ -16,15 +16,15 @@ Platform-faithful UI stand-ins and system feedback for RiseOn package authors.
 
 | Dependency | Version | Installation and purpose |
 |---|---|---|
-| Unity | 6000.3 | Editor and player APIs |
+| Unity | 6000.7.0f1 | Editor and player APIs |
 | Odin Inspector | Licensed installation | Install from the Asset Store before importing; all RiseOn implementation and test assemblies require Odin |
-| `com.riseon.core` | 7.0.0 | UPM dependency; shared Editor settings controls |
+| `com.riseon.core` | 8.0.0 | UPM dependency; shared Editor settings controls |
 | `com.unity.modules.uielements` | 1.0.0 | Built-in UPM dependency; drawn UI |
 | `com.unity.modules.androidjni` | 1.0.0 | Built-in UPM dependency; Android bridge |
 
 ## Installation
 
-Add the RiseOn scoped registry and package to `Packages/manifest.json`. Version 1.0.0 is the initial unreleased candidate; use the local path while developing it.
+Add the RiseOn scoped registry and package to `Packages/manifest.json`. Use the versioned dependency below, or an absolute local `file:` path while developing this candidate.
 
 <!-- riseon:self-install -->
 ```json
@@ -32,13 +32,13 @@ Add the RiseOn scoped registry and package to `Packages/manifest.json`. Version 
   "scopedRegistries": [
     { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
-  "dependencies": { "com.riseon.core.platformkit": "2.0.0" }
+  "dependencies": { "com.riseon.core.platformkit": "3.0.0" }
 }
 ```
 <!-- /riseon:self-install -->
 
 Git installation: `https://github.com/riseongamestudio/Core.git?path=/PlatformKit`.
-Local installation: `file:D:/Unity/Projects/Utility/PlatformKit` (use the PlatformKit worktree path when that branch is checked out separately).
+For local installation, use an absolute `file:` path to the `PlatformKit` subdirectory of your Core checkout (or a dedicated worktree).
 
 ## Overview
 

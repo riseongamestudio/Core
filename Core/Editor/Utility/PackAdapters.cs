@@ -13,7 +13,7 @@ namespace RiseOn.Core.Editor {
         internal const string ChangeId = "core.pack.change";
         static PackAdapterActions() {
             ProviderRegistry.Register<EmptyActionInput>(new ActionDescriptor { id = "core.pack.result", description = "Read the durable terminal package result after a reload", kind = ActionKind.Edit }, _ => null, _ => PackageJobs.LastResult());
-            ProviderRegistry.Register<PackageChangeInput>(new PackageChangeAction(ChangeId, "Change RiseOn adapter packages", name => name.StartsWith("com.riseon.", StringComparison.Ordinal), prepareBuiltIns: true));
+            ProviderRegistry.Register<PackageChangeInput>(new PackageChangeAction(ChangeId, "Change RiseOn adapter packages", name => name.StartsWith("com.riseon.", StringComparison.Ordinal), prepareDependencies: true));
         }
     }
     /// <summary>One of a pack's adapters: a package of its own, in a folder beside the pack's core in the pack's repo.</summary>

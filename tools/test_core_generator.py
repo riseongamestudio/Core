@@ -2,6 +2,7 @@
 
 Pass Editor/Data and a scratch directory outside the repo. No installed SDK is needed.
 """
+import os
 import argparse
 import json
 from pathlib import Path
@@ -14,12 +15,13 @@ import sys
 # Share process supervision with the Core maintenance tools, including under Python -I.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from process_progress import run_process
+from unity67_dotnet import Unity67Sdk
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--unity-data', type=Path, required=True)
     parser.add_argument('--workdir', type=Path, required=True)
-    parser.add_argument('--nuget-packages', type=Path, default=Path.home() / '.nuget/packages')
+    parser.add_argument('--nuget-packages', type=Path, required=True)
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[1]
     folder = args.workdir.resolve()
@@ -27,9 +29,11 @@ def main():
         parser.error('The scratch directory must be outside the repo.')
     folder.mkdir(parents=True, exist_ok=True)
     unity = args.unity_data
-    dotnet = unity / 'NetCoreRuntime' / ('dotnet.exe' if sys.platform == 'win32' else 'dotnet')
-    compiler = unity / 'DotNetSdkRoslyn'
-    framework, = (unity / 'NetCoreRuntime/shared/Microsoft.NETCore.App').iterdir()
+    sdk = Unity67Sdk(unity)
+    os.environ.update(sdk.environment(folder))
+    dotnet = sdk.dotnet
+    compiler = sdk.compiler
+    framework = sdk.framework
 
     def managed(path):
         data = path.read_bytes()

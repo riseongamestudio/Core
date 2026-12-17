@@ -1,6 +1,6 @@
 # PlatformKit
 
-`com.riseon.core.platformkit` provides alerts, content sheets, banners, scoped lists, approximate material, motion and system feedback for pack authors. Unity 6000.3 and Odin Inspector are required. Install Odin from the Asset Store before importing this package; every implementation/test assembly is gated and the package supplies its own missing-Odin diagnostic.
+`com.riseon.core.platformkit` provides alerts, content sheets, banners, scoped lists, approximate material, motion and system feedback for pack authors. Unity 6000.7 and Odin Inspector are required. Install Odin from the Asset Store before importing this package; every implementation/test assembly is gated and the package supplies its own missing-Odin diagnostic.
 
 ## Runtime use
 
@@ -24,7 +24,7 @@ Add these drawn elements to a themed UIDocument owned by your consumer. The pack
 
 ## Settings and customization
 
-Open **Project Settings > RiseOn > PlatformKit**. The single asset at `Assets/RiseOn/PlatformKit/Resources/PlatformKitSettings.asset` is included by Unity and loaded lazily after subsystem reset, including a fresh player. Opening the page only reads this location. Click **Create settings asset** to create it; existing assets elsewhere are never moved or selected automatically. Editing uses the shared Utility SettingsTree (Undo, choice controls and deferred save).
+Open **Project Settings > RiseOn > PlatformKit**. The single asset at `Assets/RiseOn/PlatformKit/Resources/PlatformKitSettings.asset` is included by Unity and loaded lazily after subsystem reset, including a fresh player. Opening the page only reads this location. Click **Create settings asset** to create it; existing assets elsewhere are never moved or selected automatically. Editing uses the shared Core SettingsTree (Undo, choice controls and deferred save).
 
 - **Customization prefab:** a prefab with a UIDocument and VisualTreeAsset containing a named `platformkit-content` slot. The builders clone this template and insert their surface into that slot, preserving its stylesheet resources. The emulation host instantiates the prefab and owns a cloned PanelSettings. Native mobile alerts continue to use the OS dialog.
 - **Sorting order:** defaults to 32000 in the native-emulation band 30000–32767. The emulation host applies this value to its owned panel.

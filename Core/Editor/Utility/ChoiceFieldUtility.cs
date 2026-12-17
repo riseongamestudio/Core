@@ -128,9 +128,20 @@ namespace RiseOn.Core.Editor {
 
         /// <summary>A choice's name as Unity's Inspector shows it: its [InspectorName], else its name made readable.</summary>
         public static string NameOf(Enum value) {
-            var field = value.GetType().GetField(value.ToString());
-            return field?.GetCustomAttribute<InspectorNameAttribute>()?.displayName ?? ObjectNames.NicifyVariableName(value.ToString());
+            var type = value.GetType();
+            if (names.TryGetValue(value, out var name)) return name;
+
+            var field = type.GetField(value.ToString());
+            // Only declared values enter the cache; arbitrary numeric and composite flags cannot grow it.
+            if (field == null) return ObjectNames.NicifyVariableName(value.ToString());
+
+            name = field.GetCustomAttribute<InspectorNameAttribute>()?.displayName ?? ObjectNames.NicifyVariableName(value.ToString());
+            names.Add(value, name);
+            return name;
         }
+
+        // Enum equality includes the enum type. Names and attributes change only on an assembly reload.
+        private static readonly Dictionary<Enum, string> names = new();
 
         // What a field shows for objects that hold different values, as Unity's own fields do.
         private const string MixedValue = "\u2014";

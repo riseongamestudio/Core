@@ -10,19 +10,19 @@ internal static class Program {
     private static readonly CSharpParseOptions parse = new(LanguageVersion.CSharp9);
     private static readonly MetadataReference[] framework = ((string) AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Select(path => MetadataReference.CreateFromFile(path)).ToArray();
     private static MetadataReference contract;
-    private const string Stub = @"
-namespace UnityEngine {
- public enum RuntimeInitializeLoadType { AfterAssembliesLoaded, SubsystemRegistration }
- public sealed class RuntimeInitializeOnLoadMethodAttribute : System.Attribute { public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType type) {} }
- namespace Scripting { public sealed class AlwaysLinkAssemblyAttribute : System.Attribute {} }
-}
-namespace UnityEditor { public sealed class InitializeOnLoadMethodAttribute : System.Attribute {} }
-namespace RiseOn.Core {
- public abstract class Singleton {}
- public abstract class Singleton<T> : Singleton, ISingleton<T> where T : class, ISingleton<T> {}
- public interface ISingleton<T> where T : class, ISingleton<T> { public static void RegisterGenerated() {} }
- public interface IEditorPauseHandler { public static void Register(System.Func<IEditorPauseHandler> factory) {} }
-}";
+    private const string Stub = "\n" +
+        "namespace UnityEngine {\n" +
+        " public enum RuntimeInitializeLoadType { AfterAssembliesLoaded, SubsystemRegistration }\n" +
+        " public sealed class RuntimeInitializeOnLoadMethodAttribute : System.Attribute { public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType type) {} }\n" +
+        " namespace Scripting { public sealed class AlwaysLinkAssemblyAttribute : System.Attribute {} }\n" +
+        "}\n" +
+        "namespace UnityEditor { public sealed class InitializeOnLoadMethodAttribute : System.Attribute {} }\n" +
+        "namespace RiseOn.Core {\n" +
+        " public abstract class Singleton {}\n" +
+        " public abstract class Singleton<T> : Singleton, ISingleton<T> where T : class, ISingleton<T> {}\n" +
+        " public interface ISingleton<T> where T : class, ISingleton<T> { public static void RegisterGenerated() {} }\n" +
+        " public interface IEditorPauseHandler { public static void Register(System.Func<IEditorPauseHandler> factory) {} }\n" +
+        "}";
 
     private static int Main() {
         try {

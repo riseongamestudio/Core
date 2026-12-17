@@ -56,7 +56,7 @@ namespace RiseOn.Core.Editor {
                 Undo.SetCurrentGroupName("Replace Component");
                 var undoGroup = Undo.GetCurrentGroup();
 
-                var refHolders = Object.FindObjectsByType<Component>(FindObjectsInactive.Include, FindObjectsSortMode.None).ToHashSet();
+                var refHolders = Object.FindObjectsByType<Component>(FindObjectsInactive.Include).ToHashSet();
                 foreach (var oldCpn in components) {
                     if (!oldCpn.TryGetRootPrefab(out var rootPrefab)) continue;
                     refHolders.UnionWith(rootPrefab.GetComponentsInChildren<Component>(includeInactive: true));

@@ -4,6 +4,10 @@ Any significant changes to `com.riseon.core.network` are noted here. Format acco
 
 ## [Unreleased]
 
+- **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
+
+- Keep network-time and reachability behavior unchanged while migrating to the Core package identity and Unity 6000.7-only baseline. No legacy identity aliases are provided.
+
 ## [4.0.0] - 2026-12-16
 
 - Rename the package family and repository from Utility to Core: use `com.riseon.core` package IDs and `RiseOn.Core` namespaces/assemblies, including subpackages. Update manifests, Git URLs and assembly references. No old-identity compatibility aliases are provided.

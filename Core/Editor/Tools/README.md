@@ -7,7 +7,7 @@
 Capture Game view to PNG file, at the correct resolution set for Game view in Unity Editor.
 
 1. Open Game view.
-2. Press `Alt+Shift+C`, or select *RiseOn → Utility → Capture Game View*.
+2. Press `Alt+Shift+C`, or select *RiseOn → Tools → Capture Game View*.
 3. Choose where to save (default Downloads folder).
 
 ## Find References In Scene BETTER

@@ -18,19 +18,20 @@ Package `com.riseon.core.renderer`, namespace `RiseOn.Core.Renderer`. Built on [
 
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.3 | | Version being used for development |
+| Unity 6000.7.0f1 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute and Inspector of components |
 | [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 7.0.0 | Resolved automatically from `package.json`  | Undo, extension |
-| `com.unity.ugui` 2.0.0 | Resolved automatically from `package.json`  | EventSystem and BaseRaycaster |
+| `com.unity.ugui` 2.7.0 | Resolved automatically from `package.json`  | EventSystem and BaseRaycaster |
 | `com.unity.modules.physics2d` 1.0.0 | Resolved automatically from `package.json`  | Collider2D Query |
+| `com.unity.modules.spritemask` 1.0.0 | Resolved automatically from `package.json` | Required SpriteMask adapters |
 
 "Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. Odin is not available on UPM so it must be installed previous project. If Odin is missing, the project reports a word error `RiseOn.Core.Renderer.Requirements`.
 
-### Optional Sprite Mask support
+### Required Sprite Mask module
 
-On Unity 6000.7 and newer, install the built-in `com.unity.modules.spritemask` 1.0.0 module to use `SpriteMaskAnchorer` and `SpriteMaskExt`. Only these two adapters are omitted when the module is absent; SpriteRenderer utilities and render-order raycasting remain available. The existing component scripts and GUIDs are retained.
+This major release requires Unity 6000.7.0f1 or newer. Earlier Editors are unsupported; upgrade the Editor before updating the package.
 
-Unity 6000.3 exposes SpriteMask without this separately installable module, so both adapters remain available there without adding an unavailable package dependency. Odin Inspector is required in either configuration.
+Core.Renderer declares `com.unity.modules.spritemask` 1.0.0 as a required dependency for `SpriteMaskAnchorer` and `SpriteMaskExt`. Package Manager resolves it for registry, Git and local installations. No Core chooser workaround or manual project-manifest addition is required. If resolution fails, repair the installation before using this package; omitting the adapters is not a supported configuration. Existing component scripts and GUIDs are retained. Odin Inspector is also required.
 
 ## Installation
 
@@ -47,7 +48,7 @@ Unity 6000.3 exposes SpriteMask without this separately installable module, so b
     }
   ],
   "dependencies": {
-    "com.riseon.core.renderer": "2.0.0"
+    "com.riseon.core.renderer": "3.0.0"
   }
 }
 ```
@@ -73,7 +74,7 @@ Dev uses renderer controller when needing to change pivot in parent object; Deve
 
 **Click the correct object at the top **: replace `Physics2DRaycaster` on Camera with `RenderOrder2DRaycaster`. Events going to Collider2D are plotted on top, in total SortingGroup, sorting layer and *Order in Layer*.
 
-Dev inherits and rearranges the hit after `base.Raycast` must update `depth`/`index` and target location priority lock set; only change `index` does not keep the new order when EventSystem reorders. See [rule subclass](Runtime/RenderOrder2DRaycaster/README.md#subclass-is-about-to-hit-again).
+If a subclass reorders hits after `base.Raycast`, update the destination priority keys, `depth` and `index` for this raycaster's appended range. EventSystem sorts the results again. See [Reordering hits in a subclass](Runtime/RenderOrder2DRaycaster/README.md#reordering-hits-in-a-subclass).
 
 ## Components
 
