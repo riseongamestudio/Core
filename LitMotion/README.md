@@ -20,7 +20,7 @@ Package `com.riseon.core.litmotion`, namespace `RiseOn.Core.LitMotion`. Built on
 |---|---|---|
 | Unity 6000.7.0f1 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Drawer |
-| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 6.1.0 | Resolved automatically from `package.json`  | `RectFieldUtility` and `Section.CutLabel` for the drawer |
+| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 8.0.0 | Resolved automatically from `package.json`  | `RectFieldUtility` and `Section.CutLabel` for the drawer |
 | [`com.annulusgames.lit-motion`](https://github.com/annulusgames/LitMotion) 2.0.2 | Resolved automatically from `package.json` , from OpenUPM | `Ease`, `EaseUtility` |
 
 "Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. Odin is not available on UPM so it must be installed previous project. If Odin is missing, the project reports a word error `RiseOn.Core.LitMotion.Requirements`.
