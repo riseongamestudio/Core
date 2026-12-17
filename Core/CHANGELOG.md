@@ -4,7 +4,7 @@ Release documentation records the current behavior and migration facts for this 
 Release documentation records the current behavior and migration facts for this version.
 [Semantic Versioning](https://semver.org/lang/vi/).
 
-## [6.1.4] - 2026-12-18
+## [6.1.5] - 2026-12-18
 
 ### Fixed
 

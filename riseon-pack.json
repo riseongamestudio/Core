@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "repository": "riseongamestudio/Utils",
+  "repository": "riseongamestudio/Core",
   "packages": [
     {
       "name": "com.riseon.utils",
