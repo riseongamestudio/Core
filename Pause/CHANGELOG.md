@@ -2,9 +2,10 @@
 
 Installer and upgrader log, according to Keep a Changelog.
 
-## [Unreleased]
+## [3.0.0] - 2026-12-18
 
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
+- **Breaking:** Core Pause now requires Core 8.0.0; no compatibility aliases are provided.
 
 ## [2.0.0] - 2026-12-16
 
