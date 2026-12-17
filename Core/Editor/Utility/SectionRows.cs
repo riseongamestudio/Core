@@ -259,7 +259,7 @@ namespace RiseOn.Core.Editor {
                 GUILayout.BeginVertical(content);
                 var hint = EditorGUILayout.GetControlRect();
                 hint.xMin = empty.x + handleColumn;
-                if (dropping.Count == 0) GUI.Label(hint, emptyHint, SirenixGUIStyles.LeftAlignedGreyMiniLabel);
+                if (dropping.Count == 0) GUI.Label(hint, SettingsLabels.Fit(new GUIContent(emptyHint), hint.width, SirenixGUIStyles.LeftAlignedGreyMiniLabel), SirenixGUIStyles.LeftAlignedGreyMiniLabel);
                 GUILayout.EndVertical();
                 EndItem(this);
                 EndFrame(this);
