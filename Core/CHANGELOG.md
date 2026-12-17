@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [8.0.0] - 2026-12-17
+
 - Add the RiseOn settings overview and bounded package catalog with dependency-aware changes, scoped-registry preparation, and deferred Package Manager operations.
 
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
