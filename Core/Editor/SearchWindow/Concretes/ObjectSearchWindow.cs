@@ -310,7 +310,11 @@ namespace RiseOn.Utils.Editor.SearchWindow {
 
                 static async Task LoadAssetsFromPathsAsync(ObjectSearchWindow context, List<string> paths, List<AssetMatch> results, SectionBuildContext ctx) {
                     var stopwatch = Stopwatch.StartNew();
+#if UNITY_6000_7_OR_NEWER
+                    var seen = new HashSet<UnityEngine.EntityId>(results.Select(match => match.Asset).Where(asset => asset != null).Select(asset => asset.GetEntityId()));
+#else
                     var seen = new HashSet<int>(results.Select(match => match.Asset).Where(asset => asset != null).Select(asset => asset.GetInstanceID()));
+#endif
 
                     for (int i = 0; i < paths.Count; i++) {
                         var path = paths[i];
@@ -322,13 +326,21 @@ namespace RiseOn.Utils.Editor.SearchWindow {
                         bool mainTypeMatches = TypeMatches(context, mainType);
                         if (mainTypeMatches) {
                             var asset = AssetDatabase.LoadMainAssetAtPath(path);
+#if UNITY_6000_7_OR_NEWER
+                            if (asset != null && seen.Add(asset.GetEntityId())) results.Add(new AssetMatch { Asset = asset, AssetPath = path });
+#else
                             if (asset != null && seen.Add(asset.GetInstanceID())) results.Add(new AssetMatch { Asset = asset, AssetPath = path });
+#endif
                         }
 
                         if (AssetDatabase.IsValidFolder(path)) continue;
 
                         foreach (var subAsset in AssetDatabase.LoadAllAssetRepresentationsAtPath(path)) {
+#if UNITY_6000_7_OR_NEWER
+                            if (subAsset != null && TypeMatches(context, subAsset.GetType()) && seen.Add(subAsset.GetEntityId())) {
+#else
                             if (subAsset != null && TypeMatches(context, subAsset.GetType()) && seen.Add(subAsset.GetInstanceID())) {
+#endif
                                 results.Add(new AssetMatch { Asset = subAsset, AssetPath = path });
                             }
                         }

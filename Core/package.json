@@ -1,10 +1,10 @@
 {
   "name": "com.riseon.utils",
-  "version": "6.1.3",
+  "version": "6.1.4",
   "displayName": "RiseOn Utils",
   "description": "Extensions and utilities shared by RiseOn packages: Singleton, Bounds2D, DirectionExt, undo and math utils, EnumLabel, ForwardAttributesTo, AllowGenerics, editor tools and search windows",
   "unity": "6000.3",
-  "documentationUrl": "https://github.com/riseongamestudio/Utils/blob/com.riseon.utils/6.1.3/Core/README.md",
+  "documentationUrl": "https://github.com/riseongamestudio/Utils/blob/com.riseon.utils/6.1.4/Core/README.md",
   "author": {
     "name": "RiseOn"
   },

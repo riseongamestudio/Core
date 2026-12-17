@@ -37,7 +37,11 @@ namespace RiseOn.Utils.Editor {
         }
 
         // By window, control and label: a window opening, or a page of it, starts its own pairs.
+#if UNITY_6000_7_OR_NEWER
+        private static readonly Dictionary<(UnityEngine.EntityId window, int control, string label), Pair> pairs = new();
+#else
         private static readonly Dictionary<(int window, int control, string label), Pair> pairs = new();
+#endif
 
         // By label, the width a pair had last in any window: a pair a window has not drawn yet starts as wide as it, which a window
         // opened again at the size it was left at is. By label, as a control's id differs from one window to the next.
@@ -70,7 +74,11 @@ namespace RiseOn.Utils.Editor {
             var id     = GUIUtility.GetControlID(FocusType.Passive);
             var window = GUIHelper.CurrentWindow;
             var name   = label?.text ?? "";
+#if UNITY_6000_7_OR_NEWER
+            var at     = (window ? window.GetEntityId() : default, id, name);
+#else
             var at     = (window ? window.GetInstanceID() : 0, id, name);
+#endif
             if (!pairs.TryGetValue(at, out var pair)) pairs[at] = pair = new Pair { Width = lastWidths.TryGetValue(name, out var last) ? last : -1 };
 
             var extra   = ToggleWidth(toggle);
