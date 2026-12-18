@@ -5,8 +5,8 @@ Author and reviewer read [RiseOn rule revision 1]( https://github.com/riseongame
 The author uses Python 3.11+, calls `python tools/riseon.py bootstrap` , then installs requirements in the returned command path. Launcher checks SHA/digest before running; People who have a UPM clone with the correct revision can use `--tooling-root <clone-upm>`. The integrator checks the bootstrap from the new cache-free copy and checks the battery is present on the remote before accepting the CI.
 
 ```text
-python tools/riseon.py check --all --worktree --repository riseongamestudio/Utils
-python tools/riseon.py check --all --ref HEAD --repository riseongamestudio/Utils
+python tools/riseon.py check --all --worktree --repository riseongamestudio/Core
+python tools/riseon.py check --all --ref HEAD --repository riseongamestudio/Core
 ```
 
 The author records the behavior and migration in `[Unreleased]` , checking links, dependencies, C# bytes BOM/CRLF/no last newline and keeping the existing GUID. Reviewer checks Unity log without Odin and with Odin Editor/Android/iOS on [new sandbox]( https://github.com/riseongamestudio/upm/blob/c4475601e87beb0143206e290fda1cf3bd292650/docs/sandbox.md ); UI/native editors add targeted images, actions, or builds/devices. Lint does not replace these tests.

@@ -5,7 +5,7 @@ using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     // Only settings pages and their trees opt in; ordinary inspectors keep their labels.
     internal sealed class SettingsLabels : IDisposable {
         private static int depth;

@@ -2,7 +2,7 @@
 using System.ComponentModel;
 using UnityEngine;
 
-namespace RiseOn.Utils.Pause {
+namespace RiseOn.Core.Pause {
     /// <summary>
     /// Pauses gameplay independently of audio.<br/>
     /// Use on Unity's main thread and dispose each request when its owner finishes.<br/>

@@ -1,9 +1,9 @@
-# RiseOn.Utils.Network
+# RiseOn.Core.Network
 
 Network utility: get the current time from the network, regardless of the device's clock, and
 Check if the device can actually access the internet or not.
 
-Package `com.riseon.utils.network` , namespace `RiseOn.Utils.Network` . Outside
+Package `com.riseon.core.network` , namespace `RiseOn.Core.Network` . Outside
 Odin, does not depend on any other packages, only uses Unity's available modules.
 
 ## Contents
@@ -23,7 +23,7 @@ Odin, does not depend on any other packages, only uses Unity's available modules
 |  `com.unity.modules.unitywebrequest` 1.0.0 | Self-installed under `package.json`, available in Unity | Send request via browser on WebGL |
 
 Odin is not available on UPM so it must be installed into the project first. If Odin is missing, the project reports error
-error from `RiseOn.Utils.Network.Requirements` .
+error from `RiseOn.Core.Network.Requirements` .
 
 On WebGL, the browser does not have UDP (NTP) and only reads domain responses
 permission (CORS), so both functions go over HTTPS to the read-permission endpoints. Above
@@ -47,7 +47,7 @@ available; otherwise, set *Internet Access* = *Require* in Player Settings.
     }
   ],
   "dependencies": {
-    "com.riseon.utils.network": "2.0.3"
+    "com.riseon.core.network": "2.0.3"
   }
 }
 ``` 
@@ -56,10 +56,10 @@ available; otherwise, set *Internet Access* = *Require* in Player Settings.
 **Git URL**: *Package Manager → + → Add package from git URL*:
 
  ```
-https://github.com/riseongamestudio/Utils.git?path=/Network
+https://github.com/riseongamestudio/Core.git?path=/Network
 ``` 
 
-**Local directory**: `"com.riseon.utils.network": "file:D:/path/to/Utils/Network"` .
+**Local directory**: `"com.riseon.core.network": "file:D:/path/to/Core/Network"` .
 
 ## Overview
 
@@ -70,7 +70,7 @@ Callers choose to check the connection when they need to know if the request can
 (gifts by day, cooldown time, limited event):
 
  ```csharp
-using RiseOn.Utils.Network;
+using RiseOn.Core.Network;
 
 try {
     DateTime utcNow = await NetworkTime.NowAsync();

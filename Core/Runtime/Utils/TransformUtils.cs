@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     public static partial class TransformUtils {
         public static void ResetLocalValues(this Transform target) {
             target.localPosition = Vector3.zero;

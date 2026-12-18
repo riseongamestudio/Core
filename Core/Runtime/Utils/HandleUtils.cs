@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     public static class HandleUtils {
         private const float DefaultWidth = 3;
         private const float DefaultOutlineWidth = 3;

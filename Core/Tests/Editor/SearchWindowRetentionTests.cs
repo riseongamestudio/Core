@@ -4,13 +4,13 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using NUnit.Framework;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Core.Tests {
     internal sealed class SearchWindowRetentionTests {
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
         private LifecycleHost host;

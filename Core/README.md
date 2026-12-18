@@ -1,6 +1,6 @@
 # RiseOn Utils Core
 
-Shared Unity utilities for `Singleton`, `Bounds2D`, direction and collection extensions, editor-safe helpers, Odin attributes, UI Toolkit themes, and editor tools. Package `com.riseon.utils`, namespace `RiseOn.Utils`.
+Shared Unity utilities for `Singleton`, `Bounds2D`, direction and collection extensions, editor-safe helpers, Odin attributes, UI Toolkit themes, and editor tools. Package `com.riseon.core`, namespace `RiseOn.Core`.
 
 ## Contents
 
@@ -24,13 +24,13 @@ Shared Unity utilities for `Singleton`, `Bounds2D`, direction and collection ext
 ```json
 {
   "scopedRegistries": [{"name":"RiseOn","url":"https://upm.riseongamestudio.com","scopes":["com.riseon"]}],
-  "dependencies": {"com.riseon.utils":"6.1.3"}
+  "dependencies": {"com.riseon.core":"6.1.3"}
 }
 ```
 <!-- /riseon:self-install -->
 
-Git: `https://github.com/riseongamestudio/Utils.git?path=/Core`  
-Local: `"com.riseon.utils": "file:D:/path/to/Utils/Core"`.
+Git: `https://github.com/riseongamestudio/Core.git?path=/Core`  
+Local: `"com.riseon.core": "file:D:/path/to/Core/Core"`.
 
 ## Overview
 
@@ -38,7 +38,7 @@ The runtime assembly is usable in Player and Editor. The editor assembly contain
 
 ## Quick start
 
-Install Odin and the package, then use `Singleton<T>`, `Bounds2D`, the extension methods, and the editor tools from the `RiseOn.Utils` namespace.
+Install Odin and the package, then use `Singleton<T>`, `Bounds2D`, the extension methods, and the editor tools from the `RiseOn.Core` namespace.
 
 ## Components
 

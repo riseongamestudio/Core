@@ -1,6 +1,6 @@
 ﻿#AllowGenerics
 
-[← RiseOn.Utils](../../README.md)
+[← RiseOn.Core](../../README.md)
 
 Odin's type selector for field `[SerializeReference]` does not list the generic class when
 Parameters cannot be inferred from the field's type. For example, field of type `IShape` is never

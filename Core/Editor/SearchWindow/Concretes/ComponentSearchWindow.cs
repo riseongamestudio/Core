@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor.SearchWindow {
+namespace RiseOn.Core.Editor.SearchWindow {
     /// <summary>
     /// Picks a component type from the same set Unity's Add Component offers, in the same folders: native components as the Component menu files them, scripts by their AddComponentMenu path or else by namespace.
     /// </summary>

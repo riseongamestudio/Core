@@ -1,13 +1,13 @@
 ﻿using System.Collections.Generic;
 using NUnit.Framework;
-using RiseOn.Utils.Editor;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Core.Tests {
     public class SettingsLabelDrawerTests {
         [TestCase(320, 0, true)]
         [TestCase(320, 1, true)]

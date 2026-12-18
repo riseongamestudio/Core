@@ -7,7 +7,7 @@ using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 
-namespace RiseOn.Utils.Pause.Editor {
+namespace RiseOn.Core.Pause.Editor {
     [InitializeOnLoad]
     internal sealed class HandlerValidation : IPreprocessBuildWithReport {
         static HandlerValidation() {

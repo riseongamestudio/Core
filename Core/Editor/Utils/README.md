@@ -1,8 +1,8 @@
 ﻿# Utils trong Editor
 
-[← RiseOn.Utils](../../README.md)
+[← RiseOn.Core](../../README.md)
 
-Namespace `RiseOn.Utils.Editor`.
+Namespace `RiseOn.Core.Editor`.
 
 - [PrefabUtils](#prefabutils)
 - [InspectorPropertyUtils](#inspectorpropertyutils)
@@ -216,7 +216,7 @@ causes Odin to give the field to Unity's drawer, the field loses its short label
 
 ### Attribute in the data layer
 
-The attributes in `RiseOn.Utils` (runtime, Editor only) place the page item right above the field:
+The attributes in `RiseOn.Core` (runtime, Editor only) place the page item right above the field:
 
 Developers use `Toggle` when they need to fill in settings before enabling features; item remains open and
 can be fixed when the cell is off. Dev only adds `ToggleShuts` if the setting is meaningless when disabled:

@@ -1,7 +1,7 @@
-﻿using RiseOn.Utils.Pause;
+﻿using RiseOn.Core.Pause;
 using UnityEngine;
 
-namespace RiseOn.Utils.Pause.ReloadTests {
+namespace RiseOn.Core.Pause.ReloadTests {
     public sealed class GameplayPauseManager : IGameplayPauseHandler {
         private float saved;
         public static int Pauses { get; private set; }

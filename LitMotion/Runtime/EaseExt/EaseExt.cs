@@ -2,7 +2,7 @@
 using LitMotion;
 using UnityEngine;
 
-namespace RiseOn.Utils.LitMotion {
+namespace RiseOn.Core.LitMotion {
     /// <summary>
     /// An <see cref="Ease"/> of LitMotion, or a curve drawn by hand when it is <see cref="Ease.CustomAnimationCurve"/>.
     /// </summary>

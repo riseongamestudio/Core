@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector.Editor;
 using Sirenix.OdinInspector.Editor.ValueResolvers;
 using Sirenix.Utilities.Editor;
@@ -9,7 +9,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>Draws <see cref="SectionListAttribute"/>: a <see cref="Section"/> with the items as <see cref="SectionRows"/> rows.</summary>
     internal sealed class SectionListAttributeDrawer<TList, TElement> : OdinAttributeDrawer<SectionListAttribute, TList> where TList : IList<TElement> {
         private readonly SectionRows rows = new();
@@ -106,13 +106,14 @@ namespace RiseOn.Utils.Editor {
             }
 
             var type = Event.current.type;
+            var count = Property.Children.Count;
             Rect bar;
             using (var section = Attribute.Foldable || titleField != null
-                       ? Section.Foldout(Property, label.text, label.tooltip, buttons: 1, padded: false, barValue: barField != null, titleField: titleField)
+                       ? Section.Foldout(Property, label.text, label.tooltip, buttons: 1, padded: false, barValue: barField != null, titleField: titleField, showArrow: count > 0)
                        : new Section(label.text, label.tooltip, buttons: 1, padded: false, barValue: barField != null)) {
                 bar = section.Bar;
                 if (barField != null) DrawBarField(this, section.BarValue);
-                DrawSection(this, section);
+                DrawSection(this, section, count);
             }
 
             HandleBarDrop(this, type, bar);
@@ -139,7 +140,7 @@ namespace RiseOn.Utils.Editor {
                 context.barField.Draw(label);
             }
 
-            static void DrawSection(SectionListAttributeDrawer<TList, TElement> context, Section section) {
+            static void DrawSection(SectionListAttributeDrawer<TList, TElement> context, Section section, int count) {
                 var list = context.ValueEntry.SmartValue;
                 var choices = context.set
                     ? ((TElement[]) Enum.GetValues(typeof(TElement))).Distinct().Where(value => context.ValueEntry.Values.Any(target => target == null || !target.Contains(value))).Select(value => new SearchChoice<TElement>(ChoiceFieldUtils.NameOf((Enum) (object) value), value)).ToList()
@@ -153,7 +154,6 @@ namespace RiseOn.Utils.Editor {
                 });
                 if (!section.Open) return;
 
-                var count = context.Property.Children.Count;
                 if (context.set) context.rows.Draw(count, i => EditorGUILayout.LabelField(ChoiceFieldUtils.NameOf((Enum) (object) list[i])), "None", remove: context.resolver.QueueRemoveAt, removeTooltip: $"Remove the {context.item}");
                 else if (context.take == null || context.dropped is { HasError: true }) context.rows.Draw(count, i => context.Property.Children[i].Draw(null), "None", (argument0, argument1) => Move(context, argument0, argument1), context.resolver.QueueRemoveAt, $"Remove the {context.item}");
                 else context.rows.Draw(count, i => context.Property.Children[i].Draw(null), "None", (argument0, argument1) => Move(context, argument0, argument1), context.resolver.QueueRemoveAt, $"Remove the {context.item}", takes: (argument0) => Takes(context, argument0), drop: (argument0, argument1) => Drop(context, argument0, argument1));

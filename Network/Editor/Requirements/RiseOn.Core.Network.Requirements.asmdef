@@ -1,0 +1,16 @@
+{
+    "name": "RiseOn.Core.Network.Requirements",
+    "rootNamespace": "RiseOn.Core.Network.Requirements",
+    "references": [],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

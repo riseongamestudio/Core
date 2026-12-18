@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utils.Pause {
+namespace RiseOn.Core.Pause {
     internal static class PauseSession {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         internal static void Reset() {

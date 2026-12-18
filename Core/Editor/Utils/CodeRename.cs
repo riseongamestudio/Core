@@ -11,7 +11,7 @@ using UnityEditor.PackageManager;
 using UnityEngine;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>Previews symbol-bound member renames, then applies only the files reviewed in that preview.</summary>
     public static class CodeRename {
         /// <summary>A frozen preview; Paths lists every file Apply may write.</summary>

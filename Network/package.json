@@ -1,10 +1,10 @@
 {
-  "name": "com.riseon.utils.network",
-  "version": "2.0.3",
-  "displayName": "RiseOn Utils Network",
+  "name": "com.riseon.core.network",
+  "version": "4.0.0",
+  "displayName": "RiseOn Core Network",
   "description": "Network utilities: current time from NTP with an HTTP Date fallback, and a real internet connectivity check",
-  "unity": "6000.3",
-  "documentationUrl": "https://github.com/riseongamestudio/Utils/blob/com.riseon.utils.network/2.0.3/Network/README.md",
+  "unity": "6000.7",
+  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.network/2.0.3/Network/README.md",
   "author": {
     "name": "RiseOn"
   },
@@ -13,7 +13,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/riseongamestudio/Utils.git",
+    "url": "https://github.com/riseongamestudio/Core.git",
     "directory": "Network"
   },
   "keywords": [

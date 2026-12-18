@@ -1,10 +1,10 @@
 # Search window
 
-[← RiseOn.Utils](../../README.md)
+[← RiseOn.Core](../../README.md)
 
 Three tree-shaped search windows, callable from the drawer or self-written editor window. Write
 using UI Toolkit: the list only builds the currently visible rows, so several thousand entries remain
-Smooth scrolling. Namespace `RiseOn.Utils.Editor.SearchWindow` .
+Smooth scrolling. Namespace `RiseOn.Core.Editor.SearchWindow` .
 
 The picker writer can pass `tooltip:` into `SearchChoice<T>` for interpretation
 line by line in plain text. Tooltip is shared when browsing trees and searching; cancel
@@ -36,7 +36,7 @@ Tooltip adds style and label to the full name or individual tooltip. Hover using
 Unity's hover; Arrow keys use a custom color.
 
 ```csharp
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 
 // Select a component type, same list and folder as Unity's Add Component.
 if (GUI.Button(buttonRect, "Add")) {

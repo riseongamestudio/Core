@@ -1,13 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector.Editor;
 using UnityEngine;
 using UnityEditor;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     internal static class ReplaceComponentTool {
         private static bool isHandlingCommand;
         private static int totalCommandAmount;
@@ -26,7 +26,9 @@ namespace RiseOn.Utils.Editor {
         /// <summary>
         /// Caution: References to the old component are only replaced within the currently active scene.
         /// </summary>
+#if !RISEON_UTILITY_CAPTURE_MENU
         [MenuItem("CONTEXT/Component/Replace Component")]
+#endif
         private static void ReplaceComponent(MenuCommand command) {
             if (!isHandlingCommand) {
                 isHandlingCommand  = true;

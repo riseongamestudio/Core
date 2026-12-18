@@ -5,7 +5,7 @@ using UnityEditor.PackageManager;
 using UnityEditorInternal;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// The package changes settings pages ask for, one at a time, as Unity's Package Manager window takes one: from the press until the Package Manager is done, every button that changes packages waits, since the Package Manager resolves every package again before anything compiles, and the one pressed spins in place of its text.<br/>
     /// A domain reload, which a change ends with, clears it.

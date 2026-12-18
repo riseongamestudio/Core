@@ -5,7 +5,7 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Tabs across an unpadded <see cref="Section"/>, drawn as Unity draws a settings page's platform tabs: the selected tab in the page's color, opening into it, the others darker and closed off by a line.<br/>
     /// A tab not selected lights under the mouse; the selected one stays as it is, as Unity's do.<br/>

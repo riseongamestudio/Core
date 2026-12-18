@@ -1,6 +1,6 @@
 # EditorPauseHandler
 
-[← RiseOn.Utils](../../README.md)
+[← RiseOn.Core](../../README.md)
 
 Stop the game in Editor at the exact moment Unity stops: when a full-screen ad appears
 image, or iOS ATT popup. On the machine, the operating system or SDK stops the entire Unity loop;

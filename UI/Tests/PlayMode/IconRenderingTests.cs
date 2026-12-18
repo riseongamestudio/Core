@@ -6,7 +6,7 @@ using UnityEngine.TestTools;
 using UnityEngine.UI;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utils.UI.Tests.PlayMode {
+namespace RiseOn.Core.UI.Tests.PlayMode {
     public class IconRenderingTests {
         [UnityTest]
         public IEnumerator TranslucentCrossingsMatchBranchesAndBothRenderers() {

@@ -405,7 +405,7 @@ Release documentation records the current behavior and migration facts for this 
   Release documentation records the current behavior and migration facts for this version.
   Release documentation records the current behavior and migration facts for this version.
   Release documentation records the current behavior and migration facts for this version.
-  [Trang settings](Editor/Utils/README.md#trang-settings).
+  [Trang settings](Editor/Core/README.md#trang-settings).
 - Release documentation records the current behavior and migration facts for this version.
   Release documentation records the current behavior and migration facts for this version.
   Release documentation records the current behavior and migration facts for this version.

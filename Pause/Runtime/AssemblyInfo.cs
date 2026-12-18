@@ -2,6 +2,6 @@
 using UnityEngine.Scripting;
 
 [assembly: AlwaysLinkAssembly]
-[assembly: InternalsVisibleTo("RiseOn.Utils.Pause.Editor")]
-[assembly: InternalsVisibleTo("RiseOn.Utils.Pause.Tests.EditMode")]
-[assembly: InternalsVisibleTo("RiseOn.Utils.Pause.Tests.PlayMode")]
+[assembly: InternalsVisibleTo("RiseOn.Core.Pause.Editor")]
+[assembly: InternalsVisibleTo("RiseOn.Core.Pause.Tests.EditMode")]
+[assembly: InternalsVisibleTo("RiseOn.Core.Pause.Tests.PlayMode")]

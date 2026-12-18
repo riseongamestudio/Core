@@ -28,7 +28,7 @@ Runner uses Roslyn 4.3.0 from cache, writes commands, exit code and log to the t
 outside the repo. Control includes emission Editor/Player, multiple keys, inherited/generic/nested,
 multiple assemblies, diagnostic Singleton/Editor pauses and does not generate duplicate assembly linker attributes with other generators.
 
-The maintainer runs additional assembly `RiseOn.Utils.Tests` using Unity batchmode: fixture
+The maintainer runs additional assembly `RiseOn.Core.Tests` using Unity batchmode: fixture
 Singleton checks lifecycle, duplicate instances, destroyed cache objects and two Play Mode sessions
 Turn off domain reload. Compile Player Android/iOS has a consumer component for testing
 Generate code outside the Editor. Devs using Singleton read [instructions](../Runtime/Singleton/README.md).

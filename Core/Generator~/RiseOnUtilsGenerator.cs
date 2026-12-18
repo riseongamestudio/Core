@@ -6,7 +6,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 
-namespace RiseOn.Utils.Generator {
+namespace RiseOn.Core.Generator {
     /// <summary>
     /// Compiles into the game's assembly, for the one class implementing IEditorPauseHandler, the registration that makes it the Editor's pause handler.<br/>
     /// A second handler or an interface extending IEditorPauseHandler is an error.<br/>
@@ -16,28 +16,28 @@ namespace RiseOn.Utils.Generator {
     /// </summary>
     [Generator]
     public sealed class RiseOnUtilsGenerator : ISourceGenerator {
-        private const string PackAssembly = "RiseOn.Utils";
-        private const string HandlerType  = "RiseOn.Utils.IEditorPauseHandler";
+        private const string PackAssembly = "RiseOn.Core";
+        private const string HandlerType  = "RiseOn.Core.IEditorPauseHandler";
 
         private static readonly DiagnosticDescriptor cannotMake = new(
             "RISEONUTILS001", "Editor pause handler the pack cannot make", "{0} implements IEditorPauseHandler, so it must be a class the Utils pack can make: neither abstract, generic nor nested, with a constructor taking no parameters accessible to a top-level class in the same assembly (public, internal or protected internal)",
-            "RiseOn.Utils", DiagnosticSeverity.Error, true);
+            "RiseOn.Core", DiagnosticSeverity.Error, true);
 
         private static readonly DiagnosticDescriptor notAlone = new(
             "RISEONUTILS002", "Several Editor pause handlers", "{0} implements IEditorPauseHandler, and so does {1}; the Editor pauses the game one way, so only one class may",
-            "RiseOn.Utils", DiagnosticSeverity.Error, true);
+            "RiseOn.Core", DiagnosticSeverity.Error, true);
 
         private static readonly DiagnosticDescriptor subInterface = new(
             "RISEONUTILS003", "Interface extends IEditorPauseHandler", "{0} extends IEditorPauseHandler; the handler class implements IEditorPauseHandler itself, so no interface may extend it",
-            "RiseOn.Utils", DiagnosticSeverity.Error, true);
+            "RiseOn.Core", DiagnosticSeverity.Error, true);
 
         private static readonly DiagnosticDescriptor invalidSingleton = new(
             "RISEONUTILS004", "Singleton cannot be assigned to its key", "{0} implements ISingleton<{1}> but is not assignable to {1}",
-            "RiseOn.Utils", DiagnosticSeverity.Error, true);
+            "RiseOn.Core", DiagnosticSeverity.Error, true);
 
         private static readonly DiagnosticDescriptor inaccessibleSingleton = new(
             "RISEONUTILS005", "Singleton key cannot be registered", "{0} uses singleton key {1}; generated registration needs a closed key accessible to a top-level class in the same assembly (make the key and its containing types internal or public, and use a concrete nongeneric component)",
-            "RiseOn.Utils", DiagnosticSeverity.Error, true);
+            "RiseOn.Core", DiagnosticSeverity.Error, true);
 
         public void Initialize(GeneratorInitializationContext context) {
             context.RegisterForSyntaxNotifications(() => new Receiver());
@@ -104,7 +104,7 @@ namespace RiseOn.Utils.Generator {
                 code.Append("#if UNITY_EDITOR\n");
                 code.Append($"internal static class RiseOnEditorPauseHandler_{identifier} {{\n");
                 code.Append("    [global::UnityEngine.RuntimeInitializeOnLoadMethod(global::UnityEngine.RuntimeInitializeLoadType.AfterAssembliesLoaded)]\n");
-                code.Append($"    private static void Register() => global::RiseOn.Utils.IEditorPauseHandler.Register(() => new {name}());\n");
+                code.Append($"    private static void Register() => global::RiseOn.Core.IEditorPauseHandler.Register(() => new {name}());\n");
                 code.Append("}\n");
                 code.Append("#endif\n");
                 return code.ToString();
@@ -139,8 +139,8 @@ namespace RiseOn.Utils.Generator {
 
 
             static void RegisterSingletons(GeneratorExecutionContext context) {
-                var root = context.Compilation.GetTypeByMetadataName("RiseOn.Utils.ISingleton`1");
-                var singleton = context.Compilation.GetTypeByMetadataName("RiseOn.Utils.Singleton");
+                var root = context.Compilation.GetTypeByMetadataName("RiseOn.Core.ISingleton`1");
+                var singleton = context.Compilation.GetTypeByMetadataName("RiseOn.Core.Singleton");
                 if (root == null || singleton == null || context.SyntaxReceiver is not Receiver receiver) return;
 
                 var keys = new HashSet<ITypeSymbol>(SymbolEqualityComparer.Default);
@@ -180,7 +180,7 @@ namespace RiseOn.Utils.Generator {
                 code.Append("#endif\n");
                 code.Append("    internal static void Register() {\n");
                 foreach (var key in keys.Select(key => key.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)).OrderBy(name => name, System.StringComparer.Ordinal)) {
-                    code.Append($"        global::RiseOn.Utils.ISingleton<{key}>.RegisterGenerated();\n");
+                    code.Append($"        global::RiseOn.Core.ISingleton<{key}>.RegisterGenerated();\n");
                 }
                 code.Append("    }\n}\n");
                 context.AddSource("SingletonKeys.g.cs", SourceText.From(code.ToString(), Encoding.UTF8));

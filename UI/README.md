@@ -1,10 +1,10 @@
-# RiseOn.Utils.UI
+# RiseOn.Core.UI
 
 Utilities for UGUI: container safe area, keep aspect ratio in layout group, force layout
 Nested and reconstructed correctly, raycast blocking area and extension for `Image` .
 
-Package `com.riseon.utils.ui` , namespace `RiseOn.Utils.UI` . Build on
-[RiseOn.Utils]( https://github.com/riseongamestudio/Utils/blob/main/Core/README.md ).
+Package `com.riseon.core.ui` , namespace `RiseOn.Core.UI` . Build on
+[RiseOn.Core]( https://github.com/riseongamestudio/Core/blob/main/Core/README.md ).
 
 ## Contents
 - [Request](#requirements)
@@ -20,7 +20,7 @@ Package `com.riseon.utils.ui` , namespace `RiseOn.Utils.UI` . Build on
 |---|---|---|
 | Unity 6000.3 | | Version being used for development |
 | [Odin Inspector]( https://odininspector.com ) | Handset from Asset Store | Attribute Inspector of components |
-| [ `com.riseon.utils` ]( https://github.com/riseongamestudio/Utils/blob/main/Core/README.md ) 5.1.3 | Self-installed by `package.json`, from RiseOn | registry Undo, extensions and Inspector tools |
+| [ `com.riseon.core` ]( https://github.com/riseongamestudio/Core/blob/main/Core/README.md ) 5.1.3 | Self-installed by `package.json`, from RiseOn | registry Undo, extensions and Inspector tools |
 |  `com.unity.ugui` 2.0.0 | Self-install according to `package.json` | UGUI |
 | [ `com.cysharp.unitask` ]( https://github.com/Cysharp/UniTask ) 2.5.11 | Self-installed according to `package.json`, from OpenUPM | Wait for frame in `AspectRatioFitterElement` |
 
@@ -28,12 +28,12 @@ Package `com.riseon.utils.ui` , namespace `RiseOn.Utils.UI` . Build on
 in the manifest, even when installing the package using git URL. The project has installed UniTask using git URL
 That version can be used immediately, no need for scope `com.cysharp`. Odin is not on UPM so yes
 Install it into the project first. If Odin is missing, the project reports a word error
- `RiseOn.Utils.UI.Requirements` .
+ `RiseOn.Core.UI.Requirements` .
 
 ## Installation
 **Registry RiseOn** (recommended): add Registry RiseOn with scope `com.riseon` , and
 OpenUPM registry with scope `com.cysharp` to `Packages/manifest.json` , then add package.
- `com.riseon.utils` and UniTask are pulled back automatically:
+ `com.riseon.core` and UniTask are pulled back automatically:
 
  <!-- riseon:self-install --> 
  ```json
@@ -51,21 +51,21 @@ OpenUPM registry with scope `com.cysharp` to `Packages/manifest.json` , then add
     }
   ],
   "dependencies": {
-    "com.riseon.utils.ui": "2.1.2"
+    "com.riseon.core.ui": "2.1.2"
   }
 }
 ``` 
  <!-- /riseon:self-install --> 
 
 **Git URL**: dependencies are still taken by version from the registry, so the manifest needs OpenUPM as an example
-above example;  `com.riseon.utils` taken from RiseOn registry, or installed using git URL first. Okay
+above example;  `com.riseon.core` taken from RiseOn registry, or installed using git URL first. Okay
 *Package Manager → + → Add package from git URL*:
 
  ```
-https://github.com/riseongamestudio/Utils.git?path=/UI
+https://github.com/riseongamestudio/Core.git?path=/UI
 ``` 
 
-**Local directory**: `"com.riseon.utils.ui": "file:D:/path/to/Utils/UI"` .
+**Local directory**: `"com.riseon.core.ui": "file:D:/path/to/Core/UI"` .
 
 ## Overview
 
@@ -75,7 +75,7 @@ dev switched to uGUI 2.6's `UnityEngine.UI.SafeArea` accordingly
 [migration instructions](Runtime/SafeArea/README.md#switch-to-unity-67--ugui-26).
 
 ## Quick start
-**Content to avoid rabbit ears**: attach `RiseOn.Utils.UI.SafeArea` to the towing container
+**Content to avoid rabbit ears**: attach `RiseOn.Core.UI.SafeArea` to the towing container
 Expand the parent, select Reference Orientation and turn on the edges in Edges. Keep the background and
 The dark layer in the sibling overflows the screen. For example, the Widget bar only turns on Top for content;
 The background still covers the notch area. The parent SafeArea consumes each edge so that the child does not apply it twice;
@@ -96,14 +96,14 @@ cover the area to be blocked. It receives raycast but doesn't draw anything.
 **Change image alpha**:
 
  ```csharp
-using RiseOn.Utils.UI;
+using RiseOn.Core.UI;
 
 icon.SetColorA(0.5f);
 ``` 
 
 ## Vector icons
 
-Dev writes uGUI and attaches `RiseOn.Utils.UI.IconGraphic` to RectTransform, selects `Shape` 
+Dev writes uGUI and attaches `RiseOn.Core.UI.IconGraphic` to RectTransform, selects `Shape` 
 and set `color` for sharpness. Dev set `DiskColor` to add round disk background; transparent color
 just draw lines. The icon stays circular when the RectTransform width/height is different.
 
@@ -115,14 +115,14 @@ icon.DiskColor = Color.red;
 icon.raycastTarget = false;
 ``` 
 
-Dev uses `using RiseOn.Utils; using RiseOn.Utils.UI;` for the above example. Dev sets the icon
+Dev uses `using RiseOn.Core; using RiseOn.Core.UI;` for the above example. Dev sets the icon
 in Button when interaction is needed; pack does not create an EventSystem. Dev has available Mask or
 RectMask2D continues to use them. Icon self-leveling material/shader; each component has
 separate material to change the image/background color independently, so the dev should consider the number of icons when
 Optimize batching Canvas. Shaders are packaged in Resources to be included in the build.
 
 Dev writes UI Toolkit using `IconElement` from Core
-([Core instructions]( https://github.com/riseongamestudio/Utils/blob/main/Core/README.md#icon-vector ));
+([Core instructions]( https://github.com/riseongamestudio/Core/blob/main/Core/README.md#icon-vector ));
 dev writes IMGUI using the available Section.Icon/IconButton. The maintainer keeps the definition
 path in Core, so that the two renderers have the same geometry. Dev local uses Core dependency
  `file:` in this checkout; The publisher changes to the Core version containing the icon API.
@@ -135,7 +135,7 @@ path in Core, so that the two renderers have the same geometry. Dev local uses C
 |  `AspectRatioFitterElement` | Layout element keeps aspect ratio | [Runtime/AspectRatioFitterElement](Runtime/AspectRatioFitterElement/README.md) |
 |  `RebuildLayoutFixer` | Force layout to rebuild when | is enabled [Runtime/RebuildLayoutFixer](Runtime/RebuildLayoutFixer/README.md) |
 |  `RaycastBlocker` | Transparent area blocks raycast | [Runtime/RaycastBlocker](Runtime/RaycastBlocker/README.md) |
-|  `ImageUtils` | Change a color channel of `Image` | [Runtime/Utils](Runtime/Utils/README.md) |
+|  `ImageUtils` | Change a color channel of `Image` | [Runtime/Utils](Runtime/Core/README.md) |
 
 ## Change log
 See [CHANGELOG.md](CHANGELOG.md).

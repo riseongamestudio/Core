@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Something a pack's setup lacks: a box at the top of its settings page, with a button that fixes it and one that goes to the field to fix by hand, and, when <see cref="Blocking"/>, a reason the pack's build check stops the build.<br/>
     /// Or, made by <see cref="Info"/>, a note on how the setup runs, which lacks nothing: an info box, with a button for what the note offers, that a build check passes by.

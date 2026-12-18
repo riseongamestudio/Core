@@ -1,7 +1,7 @@
 ﻿using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Unity's own wait spinner, the WaitSpin icons, beside a text, for work still running.<br/>
     /// Each draw asks the window to repaint, so the spinner turns while it shows and stops costing anything once it goes.

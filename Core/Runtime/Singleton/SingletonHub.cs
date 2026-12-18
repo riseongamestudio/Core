@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     internal static class SingletonHub {
         public enum RegisterResult {
             Registered

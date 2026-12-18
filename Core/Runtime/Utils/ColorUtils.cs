@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     /// <summary>
     /// Copies of a color with one channel replaced, as VectorUtils.With does for vectors.<br/>
     /// An index counts like the color's own indexer: 0 is r, 1 g, 2 b, 3 a; any other index throws, as the indexer does.

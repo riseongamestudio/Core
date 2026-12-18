@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 
-namespace RiseOn.Utils.TestSupport {
+namespace RiseOn.Core.TestSupport {
     /// <summary>Restores project file and meta bytes and removes only the empty asset folders created by this scope.</summary>
     public sealed class FileGuard : IDisposable {
         private readonly Dictionary<string, byte[]> originals = new(StringComparer.OrdinalIgnoreCase);

@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// The margins of a settings page, as Unity's Player page keeps them: the page's title, the labels of plain rows and the edges of <see cref="Section"/> boxes share one line, and the right edge mirrors the left.<br/>
     /// Wrap a SettingsProvider's guiHandler in it.

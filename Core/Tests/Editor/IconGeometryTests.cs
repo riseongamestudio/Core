@@ -4,7 +4,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Core.Tests {
     public class IconGeometryTests {
         [TestCase(16)] [TestCase(24)] [TestCase(32)] [TestCase(48)]
         public void EveryPathStaysInsideItsCenteredSquare(float size) {

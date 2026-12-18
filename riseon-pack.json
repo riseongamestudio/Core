@@ -1,36 +1,36 @@
 {
   "schemaVersion": 1,
-  "repository": "riseongamestudio/Utils",
+  "repository": "riseongamestudio/Core",
   "packages": [
     {
-      "name": "com.riseon.utils",
+      "name": "com.riseon.core",
       "path": "Core",
-      "namespace": "RiseOn.Utils"
+      "namespace": "RiseOn.Core"
     },
     {
-      "name": "com.riseon.utils.ui",
+      "name": "com.riseon.core.ui",
       "path": "UI",
-      "namespace": "RiseOn.Utils.UI"
+      "namespace": "RiseOn.Core.UI"
     },
     {
-      "name": "com.riseon.utils.renderers",
+      "name": "com.riseon.core.renderer",
       "path": "Renderers",
-      "namespace": "RiseOn.Utils.Renderers"
+      "namespace": "RiseOn.Core.Renderer"
     },
     {
-      "name": "com.riseon.utils.network",
+      "name": "com.riseon.core.network",
       "path": "Network",
-      "namespace": "RiseOn.Utils.Network"
+      "namespace": "RiseOn.Core.Network"
     },
     {
-      "name": "com.riseon.utils.litmotion",
+      "name": "com.riseon.core.litmotion",
       "path": "LitMotion",
-      "namespace": "RiseOn.Utils.LitMotion"
+      "namespace": "RiseOn.Core.LitMotion"
     },
     {
-      "name": "com.riseon.utils.pause",
+      "name": "com.riseon.core.pause",
       "path": "Pause",
-      "namespace": "RiseOn.Utils.Pause"
+      "namespace": "RiseOn.Core.Pause"
     }
   ]
 }

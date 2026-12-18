@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     /// <summary>
     /// Extensions that change a struct in place, called on the variable itself: <c>height.RaiseTo(next)</c>.<br/>
     /// Only structs can take a ref receiver; <see cref="ValueUtils"/> has the static forms for any type.

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace RiseOn.Utils.Pause {
+namespace RiseOn.Core.Pause {
     internal sealed class EmptyPause : IDisposable {
         internal static readonly EmptyPause instance = new();
 

@@ -5,11 +5,11 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using NUnit.Framework;
-using RiseOn.Utils.Editor;
-using RiseOn.Utils.TestSupport;
+using RiseOn.Core.Editor;
+using RiseOn.Core.TestSupport;
 using UnityEditor;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Core.Tests {
     public class CodeRenameProcessTests {
         private string folder;
         private string dotnet;
@@ -241,9 +241,9 @@ internal static class Child {
             AssetDatabase.StartAssetEditing();
             try {
                 var documentation = cref ? "/// <summary><see cref=\"CodeRenameCountFixture.Original\"/> <see cref=\"CodeRenameCountFixture.Original\"/></summary>\n" : "";
-                var source = "using RiseOn.Utils.Tests;\n" + documentation + "internal static class First { const CodeRenameCountFixture A = CodeRenameCountFixture.Original; const CodeRenameCountFixture B = CodeRenameCountFixture.Original; const string Comment = \"CodeRenameCountFixture.Original\"; }";
+                var source = "using RiseOn.Core.Tests;\n" + documentation + "internal static class First { const CodeRenameCountFixture A = CodeRenameCountFixture.Original; const CodeRenameCountFixture B = CodeRenameCountFixture.Original; const string Comment = \"CodeRenameCountFixture.Original\"; }";
                 File.WriteAllText(first, source);
-                File.WriteAllText(second, "using RiseOn.Utils.Tests; internal static class Second { const CodeRenameCountFixture A = CodeRenameCountFixture.Original; }");
+                File.WriteAllText(second, "using RiseOn.Core.Tests; internal static class Second { const CodeRenameCountFixture A = CodeRenameCountFixture.Original; }");
                 foreach (var path in new[] { first, second }) File.WriteAllText(path + ".meta", "fileFormatVersion: 2\nguid: " + Guid.NewGuid().ToString("N") + "\n");
                 var paths = new[] { first, second }.Select(Path.GetFullPath).ToArray();
                 var before = paths.ToDictionary(path => path, File.ReadAllBytes);

@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     /// <summary>
     /// Draws a list or array as a section of a settings page, the same bar, border and fold as <see cref="SectionGroupAttribute"/>'s, in place of Odin's list: + on the bar adds, x on a row removes, and a row's grip drags it to another place.<br/>
     /// Objects dragged onto the list from elsewhere, such as assets from the Project window, land between two items where they are let go: over a row's handle or x, the edge between two rows, or past the last; over a row's content they go to its fields, as an object field takes them.<br/>
@@ -12,8 +12,8 @@ namespace RiseOn.Utils {
     [Conditional("UNITY_EDITOR")]
     [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
     public sealed class SectionListAttribute : Attribute {
-        /// <summary>The bar folds the section: only for one worth putting away, long or seldom used.</summary>
-        public bool Foldable;
+        /// <summary>The bar folds the section by default, keeping its items and operations together. Set false only for a list deliberately kept open.</summary>
+        public bool Foldable = true;
 
         /// <summary>A foldable section starts folded the first time it shows in a session: for one seldom used.</summary>
         public bool Closed;

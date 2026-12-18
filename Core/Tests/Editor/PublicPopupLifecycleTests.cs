@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 
 internal sealed class PublicPopupLifecycleProbe : EditorWindow {
     private static PublicPopupLifecycleProbe host;
@@ -109,7 +109,7 @@ internal sealed class PublicPopupLifecycleProbe : EditorWindow {
 }
 
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Core.Tests {
     internal sealed class PublicPopupLifecycleTests {
         [UnityEngine.TestTools.UnityTest]
         public System.Collections.IEnumerator SelectionBeforeSettlingTickCloses() => Check(false);

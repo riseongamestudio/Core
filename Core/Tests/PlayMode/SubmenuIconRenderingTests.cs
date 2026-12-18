@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 using UnityEngine.TestTools;
 using UnityEngine.UIElements;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Core.Tests {
     public class SubmenuIconRenderingTests {
         [UnityTest] public IEnumerator TriangleHasCenteredAntialiasedPixelsInBothThemes() {
             Assert.That(SystemInfo.graphicsDeviceType, Is.Not.EqualTo(GraphicsDeviceType.Null), "Run with graphics for pixel verification.");

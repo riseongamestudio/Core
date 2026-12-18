@@ -1,7 +1,7 @@
 ﻿using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Puts GUI coordinates on the screen's pixel grid.<br/>
     /// Two rects that meet then neither leave a gap nor overlap by a pixel at 125% or 150%, and a one-pixel line stays sharp.<br/>

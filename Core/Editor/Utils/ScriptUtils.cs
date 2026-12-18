@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// The script file of a C# type, shown as the Inspector shows a component's script.
     /// </summary>
@@ -64,9 +64,11 @@ namespace RiseOn.Utils.Editor {
             var content = script ? new GUIContent(script.name, AssetPreview.GetMiniThumbnail(script)) : new GUIContent("None");
             using (new EditorGUI.DisabledScope(true)) {
                 // The icon at the size Unity's object fields give it.
-                EditorGUIUtility.SetIconSize(new Vector2(12, 12));
-                EditorStyles.objectField.Draw(field, content, false, false, false, false);
-                EditorGUIUtility.SetIconSize(Vector2.zero);
+                var previousIconSize = EditorGUIUtility.GetIconSize();
+                try {
+                    EditorGUIUtility.SetIconSize(new Vector2(12, 12));
+                    EditorStyles.objectField.Draw(field, content, false, false, false, false);
+                } finally { EditorGUIUtility.SetIconSize(previousIconSize); }
             }
         }
 

@@ -1,6 +1,6 @@
 # AspectRatioFitterElement
 
-[← RiseOn.Utils.UI](../../README.md)
+[← RiseOn.Core.UI](../../README.md)
 
 Keep the aspect ratio of an element within `HorizontalLayoutGroup` /
  `VerticalLayoutGroup` .

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     /// <summary>
     /// Lets the type picker of a <c>[SerializeReference]</c> field also offer generic types whose type arguments cannot be inferred from the field, and build one by picking each argument in turn, as deep as generic arguments nest.<br/>
     /// The arguments the field does fix are inferred, through variance too, so only the rest are asked for.<br/>

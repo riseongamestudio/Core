@@ -4,14 +4,18 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     internal static class FindReferencesTool {
+#if !RISEON_UTILITY_CAPTURE_MENU
         [MenuItem("CONTEXT/Component/Find References In Scene BETTER")]
+#endif
         private static void FindReferences(MenuCommand command) {
             FindAndSelectReferences(command.context as Component);
         }
 
+#if !RISEON_UTILITY_CAPTURE_MENU
         [MenuItem("GameObject/Find References In Scene BETTER")]
+#endif
         private static void FindReferencesGameObject(MenuCommand command) {
             FindAndSelectReferences(Selection.activeGameObject);
         }

@@ -1,0 +1,12 @@
+{
+  "name": "RiseOn.Core.TestSupport",
+  "rootNamespace": "RiseOn.Core.TestSupport",
+  "references": [],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "autoReferenced": false
+}

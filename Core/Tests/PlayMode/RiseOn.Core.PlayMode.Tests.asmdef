@@ -1,0 +1,14 @@
+{
+  "name": "RiseOn.Core.PlayMode.Tests",
+  "rootNamespace": "RiseOn.Core.PlayMode.Tests",
+  "references": [
+    "RiseOn.Core"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

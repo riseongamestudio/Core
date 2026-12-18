@@ -1,6 +1,6 @@
 # RiseOn Utils Pause
 
-Independent gameplay and audio pause lifetimes for Unity. Package `com.riseon.utils.pause`.
+Independent gameplay and audio pause lifetimes for Unity. Package `com.riseon.core.pause`.
 
 ## Contents
 
@@ -16,18 +16,18 @@ Independent gameplay and audio pause lifetimes for Unity. Package `com.riseon.ut
 
 - Unity 6000.3.
 - Licensed [Odin Inspector](https://odininspector.com).
-- `com.riseon.utils` 6.1.3 and `com.unity.modules.audio` 1.0.0.
+- `com.riseon.core` 6.1.3 and `com.unity.modules.audio` 1.0.0.
 
 ## Installation
 
 <!-- riseon:self-install -->
 ```json
-{"dependencies":{"com.riseon.utils.pause":"1.0.5"}}
+{"dependencies":{"com.riseon.core.pause":"1.0.5"}}
 ```
 <!-- /riseon:self-install -->
 
-Git: `https://github.com/riseongamestudio/Utils.git?path=/Pause`  
-Local: `"com.riseon.utils.pause": "file:D:/path/to/Utils/Pause"`.
+Git: `https://github.com/riseongamestudio/Core.git?path=/Pause`  
+Local: `"com.riseon.core.pause": "file:D:/path/to/Core/Pause"`.
 
 ## Overview
 

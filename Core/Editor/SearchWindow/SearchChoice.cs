@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor.SearchWindow {
+namespace RiseOn.Core.Editor.SearchWindow {
     /// <summary>
     /// One choice of a <see cref="ChoiceSearchWindow"/>: where it is listed, what picking it gives back, and why it cannot be picked when it cannot.
     /// </summary>

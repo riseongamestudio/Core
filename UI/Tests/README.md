@@ -1,13 +1,13 @@
 # Check Utils.UI
 
 Maintainer installs Odin, Unity Test Framework 1.6 and more
- Try `"testables": ["com.riseon.utils.ui"]` in the project manifest. Turn on
+ Try `"testables": ["com.riseon.core.ui"]` in the project manifest. Turn on
  `ODIN_INSPECTOR` for the platform under test. Run Test Runner in EditMode and PlayMode,
-filter `RiseOn.Utils.UI.Tests` , or use Unity batchmode:
+filter `RiseOn.Core.UI.Tests` , or use Unity batchmode:
 
  ```text
-Unity.exe -batchmode -nographics -projectPath <project-copy> -runTests -testPlatform EditMode -testFilter RiseOn.Utils.UI.Tests -testResults <edit.xml> -logFile <edit.log>
-Unity.exe -batchmode -nographics -projectPath <project-copy> -runTests -testPlatform PlayMode -testFilter RiseOn.Utils.UI.Tests -testResults <play.xml> -logFile <play.log>
+Unity.exe -batchmode -nographics -projectPath <project-copy> -runTests -testPlatform EditMode -testFilter RiseOn.Core.UI.Tests -testResults <edit.xml> -logFile <edit.log>
+Unity.exe -batchmode -nographics -projectPath <project-copy> -runTests -testPlatform PlayMode -testFilter RiseOn.Core.UI.Tests -testResults <play.xml> -logFile <play.log>
 ``` 
 
 Notch, Dynamic Island and punch-hole simulation testing using synthetic rect, both vertical/horizontal,

@@ -1,0 +1,21 @@
+{
+  "name": "RiseOn.Core.UI.Tests.EditMode",
+  "rootNamespace": "RiseOn.Core.UI.Tests.EditMode",
+  "references": [
+    "RiseOn.Core.UI",
+    "RiseOn.Core.UI.Tests.Shared",
+    "Unity.ugui",
+    "RiseOn.Core"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "ODIN_INSPECTOR",
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

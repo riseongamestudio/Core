@@ -7,7 +7,7 @@ using UnityEngine.TestTools;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace RiseOn.Utils.Pause.Tests {
+namespace RiseOn.Core.Pause.Tests {
     public class PauseTests {
         private float timeScale;
         private bool audioPause;

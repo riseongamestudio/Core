@@ -1,6 +1,6 @@
 ﻿using Sirenix.OdinInspector.Editor;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     public static class InspectorPropertyUtils {
         /// <summary>
         /// Opens or closes <paramref name="property"/> and every property under it.

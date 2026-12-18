@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using Sirenix.OdinInspector.Editor;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// Gives a field the <see cref="AllowGenericsAttribute"/> of the type it is declared as, unless the field has one of its own.
     /// </summary>

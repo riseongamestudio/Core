@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     // Run after label attributes and before terminal drawers, including ValueDropdown (2003).
     [DrawerPriority(0, 0, 2004)]
     internal sealed class SettingsLabelDrawer : OdinDrawer {

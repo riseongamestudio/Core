@@ -2,11 +2,11 @@
 using System.IO;
 using System.Linq;
 using NUnit.Framework;
-using RiseOn.Utils.Editor;
-using RiseOn.Utils.TestSupport;
+using RiseOn.Core.Editor;
+using RiseOn.Core.TestSupport;
 using UnityEditor;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Core.Tests {
     public enum CodeRenameNameofFixture { Max }
 
     public sealed class CodeRenameSnapshotTests {
@@ -25,8 +25,8 @@ namespace RiseOn.Utils.Tests {
             EditorApplication.LockReloadAssemblies();
             AssetDatabase.StartAssetEditing();
             try {
-                var aliases = conflict ? "#if RENAME_TARGET\nusing K = RiseOn.Utils.Tests.CodeRenameNameofFixture;\n#else\nusing K = System.Math;\n#endif\n" : "using K = System.Math;\n";
-                var original = aliases + "using Keys = RiseOn.Utils.Tests.CodeRenameNameofFixture;\ninternal class NameofCaller { public Keys Value = Keys.Max; public string Label = nameof(K.Max); }";
+                var aliases = conflict ? "#if RENAME_TARGET\nusing K = RiseOn.Core.Tests.CodeRenameNameofFixture;\n#else\nusing K = System.Math;\n#endif\n" : "using K = System.Math;\n";
+                var original = aliases + "using Keys = RiseOn.Core.Tests.CodeRenameNameofFixture;\ninternal class NameofCaller { public Keys Value = Keys.Max; public string Label = nameof(K.Max); }";
                 File.WriteAllText(path, original);
                 if (conflict) {
                     var error = Assert.Throws<InvalidOperationException>(() => CodeRename.Preview(typeof(CodeRenameNameofFixture), new[] { ("Max", "Maximum") }));
@@ -75,7 +75,7 @@ namespace RiseOn.Utils.Tests {
             EditorApplication.LockReloadAssemblies();
             AssetDatabase.StartAssetEditing();
             try {
-                var original = new byte[] { 239, 187, 191 }.Concat(System.Text.Encoding.UTF8.GetBytes("using RiseOn.Utils.Tests; internal class InverseCaller { const CodeRenameCountFixture Value = CodeRenameCountFixture.Original; }" )).ToArray();
+                var original = new byte[] { 239, 187, 191 }.Concat(System.Text.Encoding.UTF8.GetBytes("using RiseOn.Core.Tests; internal class InverseCaller { const CodeRenameCountFixture Value = CodeRenameCountFixture.Original; }" )).ToArray();
                 File.WriteAllBytes(path, original);
                 var plan = CodeRename.Preview(typeof(CodeRenameCountFixture), new[] { ("Original", "Renamed") });
                 if (failPersistence) {

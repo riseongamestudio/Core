@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace RiseOn.Utils.Network {
+namespace RiseOn.Core.Network {
     /// <summary>
     /// Whether the device can actually reach the internet, not just whether it has a network interface.
     /// </summary>

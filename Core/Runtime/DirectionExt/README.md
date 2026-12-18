@@ -1,6 +1,6 @@
 # DirectionExt
 
-[← RiseOn.Utils](../../README.md)
+[← RiseOn.Core](../../README.md)
 
 A serializable direction: `Left` , `Right` , `Up` , `Down` , or `Custom` with an angle in degrees.
 

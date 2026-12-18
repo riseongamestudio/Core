@@ -1,4 +1,4 @@
-﻿namespace RiseOn.Utils {
+﻿namespace RiseOn.Core {
     public interface ISingleton<T> where T : class, ISingleton<T> {
         /// <summary>Called by the Utils source generator to register this singleton key.</summary>
         public static void RegisterGenerated() {

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     /// <summary>
     /// Edits of one or two components of a transform's position, scale or Euler angles, keeping the rest.<br/>
     /// An index counts like Vector3's indexer: 0 is x, 1 y, 2 z; any other index throws.<br/>

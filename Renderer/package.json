@@ -1,0 +1,26 @@
+{
+  "name": "com.riseon.core.renderer",
+  "version": "2.0.0",
+  "displayName": "RiseOn Core Renderer",
+  "description": "Renderer utilities: RendererAnchorer, RendererExt, RenderOrder2DRaycaster, SpriteRenderer color utilities",
+  "unity": "6000.7",
+  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.renderer/1.1.3/Renderers/README.md",
+  "author": {
+    "name": "RiseOn"
+  },
+  "dependencies": {
+    "com.riseon.core": "8.0.0",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.modules.physics2d": "1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/riseongamestudio/Core.git",
+    "directory": "Renderers"
+  },
+  "keywords": [
+    "rendering",
+    "raycasting",
+    "sorting"
+  ]
+}

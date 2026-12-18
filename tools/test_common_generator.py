@@ -47,7 +47,7 @@ def main():
         stage=Path(temp); specs=[('utils',a.utils_root,a.utils_ref,'Core/Generator~/RiseOnUtilsGenerator.cs'),('utils.pause',a.utils_root,a.utils_ref,'Pause/Generator~/PauseGenerator.cs'),('bootstrapper',a.bootstrapper_root,a.bootstrapper_ref,'Generator~/BootGenerator.cs'),('debug',a.debug_root,a.debug_ref,'Generator~/DebugGenerator.cs')]; sources=[]
         for name,root,ref,rel in specs:
             src,sha=snapshot(root,ref,rel,stage); sources.append(src); receipt['sources'][name]={'root':str(Path(root).resolve()),'revision':ref or 'HEAD','sha':sha,'path':rel}
-        binary_specs=[('utils',a.utils_root,a.utils_ref,'Core/Runtime/Generator/RiseOnUtilsGenerator.dll'),('utils.pause',a.utils_root,a.utils_ref,'Pause/Analyzer/RiseOnPauseGenerator.dll'),('bootstrapper',a.bootstrapper_root,a.bootstrapper_ref,'Runtime/Analyzer/RiseOn.Bootstrapper.Generator.dll'),('debug',a.debug_root,a.debug_ref,'Analyzer/RiseOnDebugGenerator.dll')]
+        binary_specs=[('utils',a.utils_root,a.utils_ref,'Core/Runtime/Generator/RiseOnUtilsGenerator.dll'),('utils.pause',a.utils_root,a.utils_ref,'Pause/Analyzer/RiseOnPauseGenerator.dll'),('bootstrapper',a.bootstrapper_root,a.bootstrapper_ref,'Runtime/Analyzer/RiseOn.Bootstrap.Generator.dll'),('debug',a.debug_root,a.debug_ref,'Analyzer/RiseOnDebugGenerator.dll')]
         binaries=[]
         for name,root,ref,rel in binary_specs:
             binary,sha=snapshot(root,ref,rel,stage); binaries.append(binary)

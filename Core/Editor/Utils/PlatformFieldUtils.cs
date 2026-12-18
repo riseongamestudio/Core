@@ -3,7 +3,7 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// A text value for Android and one for iOS under one label, each after its platform's mark (<see cref="PlatformMarks"/>): both on the label's row, the two fields as wide as each other, while each is at least <see cref="FieldMinWidth"/> wide, else a row each, as Unity drops a vector's fields to a row of their own in a narrow Inspector.<br/>
     /// Between one row and two the iOS field slides to its place and the rows below with it, as <see cref="SectionTabs"/> slides, repainting every frame of it on any window; a window opening shows the pair in its place at once.<br/>
@@ -37,7 +37,11 @@ namespace RiseOn.Utils.Editor {
         }
 
         // By window, control and label: a window opening, or a page of it, starts its own pairs.
+#if UNITY_6000_7_OR_NEWER
+        private static readonly Dictionary<(UnityEngine.EntityId window, int control, string label), Pair> pairs = new();
+#else
         private static readonly Dictionary<(int window, int control, string label), Pair> pairs = new();
+#endif
 
         // By label, the width a pair had last in any window: a pair a window has not drawn yet starts as wide as it, which a window
         // opened again at the size it was left at is. By label, as a control's id differs from one window to the next.
@@ -70,7 +74,11 @@ namespace RiseOn.Utils.Editor {
             var id     = GUIUtility.GetControlID(FocusType.Passive);
             var window = GUIHelper.CurrentWindow;
             var name   = label?.text ?? "";
+#if UNITY_6000_7_OR_NEWER
+            var at     = (window ? window.GetEntityId() : default, id, name);
+#else
             var at     = (window ? window.GetInstanceID() : 0, id, name);
+#endif
             if (!pairs.TryGetValue(at, out var pair)) pairs[at] = pair = new Pair { Width = lastWidths.TryGetValue(name, out var last) ? last : -1 };
 
             var extra   = ToggleWidth(toggle);

@@ -1,13 +1,13 @@
 #Connectivity
 
-[← RiseOn.Utils.Network](../../README.md)
+[← RiseOn.Core.Network](../../README.md)
 
 Check whether the device has a network, and whether it can access the real internet or not.
 
 ## How to use
 
  ```csharp
-using RiseOn.Utils.Network;
+using RiseOn.Core.Network;
 
 if (!Connectivity.IsNetworkReachable) {
     // Machine has no connection: ignore request, report offline

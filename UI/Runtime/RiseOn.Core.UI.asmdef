@@ -1,0 +1,20 @@
+{
+    "name": "RiseOn.Core.UI",
+    "rootNamespace": "RiseOn.Core.UI",
+    "references": [
+        "GUID:be7950620ed931c4aae4bf81e3d71075",
+        "GUID:2bafac87e7f4b9b418d9448d219b01ab",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "ODIN_INSPECTOR"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

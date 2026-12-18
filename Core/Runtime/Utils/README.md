@@ -1,8 +1,8 @@
 ﻿#Utils
 
-[← RiseOn.Utils](../../README.md)
+[← RiseOn.Core](../../README.md)
 
-Static class ending in `Utils` , all in namespace `RiseOn.Utils` . Mostly
+Static class ending in `Utils` , all in namespace `RiseOn.Core` . Mostly
 extension method, called directly on the object; The rest are called by class name.
 
 - [Vector and Transform](#vector-and-transform)
@@ -277,7 +277,7 @@ dot. Read in sentences: return `false` with an error log.
 - `WithLogAssertion` and `WithLogAssertionFormat` directly call the function of `Debug`, so they are also removed from the version.
   build does not have `UNITY_ASSERTIONS` . The value is still returned.
 - Extension on all types, so all variables will see these functions in code suggestions when available
-   `using RiseOn.Utils` .
+   `using RiseOn.Core` .
 - Function `void` cannot be used: C# does not allow `return` to include expressions in function `void`.
   Write `if (cond) { Debug.LogWarning(...); return; }` .
 - Functions marked `[HideInCallstack]`: enable **Strip logging callstack** in the menu

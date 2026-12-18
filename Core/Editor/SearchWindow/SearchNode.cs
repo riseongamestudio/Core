@@ -6,7 +6,7 @@ using UnityEditor;
 using UnityEngine;
 using FuzzySearch = UnityEditor.Search.FuzzySearch;
 
-namespace RiseOn.Utils.Editor.SearchWindow {
+namespace RiseOn.Core.Editor.SearchWindow {
     public class SearchNode {
         // A term found in the name always outranks one found only elsewhere in the label.
         private const long NameBonus = 1_000_000;

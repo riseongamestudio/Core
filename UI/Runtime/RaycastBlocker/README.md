@@ -1,6 +1,6 @@
 #RaycastBlocker
 
-[← RiseOn.Utils.UI](../../README.md)
+[← RiseOn.Core.UI](../../README.md)
 
 The transparent area receives the raycast but does not draw anything. Used to block down clicks
 background element (popup background, wait block) without a `Image` 

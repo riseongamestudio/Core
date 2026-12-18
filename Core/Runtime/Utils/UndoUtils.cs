@@ -3,7 +3,7 @@ using System.Diagnostics;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     /// <remarks>
     /// uGUI ships a public <c>MarkDirty(this Object)</c> extension in namespace TMPro, so <c>obj.MarkDirty()</c> is ambiguous in a file that has <c>using TMPro</c>.<br/>
     /// Call <c>UndoUtils.MarkDirty(obj)</c> there instead.

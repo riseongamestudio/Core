@@ -8,7 +8,7 @@ using UnityEditorInternal;
 using UnityEngine;
 using PackageInfo = UnityEditor.PackageManager.PackageInfo;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>One of a pack's adapters: a package of its own, in a folder beside the pack's core in the pack's repo.</summary>
     public readonly struct PackAdapter {
         /// <summary>What the page shows, such as "MAX".</summary>

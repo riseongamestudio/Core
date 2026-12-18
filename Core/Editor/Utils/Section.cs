@@ -8,7 +8,7 @@ using Sirenix.Utilities.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// A section of a settings page, drawn as Odin draws its groups: a rounded box in Odin's colors under a header bar.<br/>
     /// The bar's tooltip carries the explanation, and its right end holds buttons from <see cref="Button"/>.<br/>
@@ -114,7 +114,7 @@ namespace RiseOn.Utils.Editor {
         /// <summary>A section that stays open.</summary>
         /// <param name="buttons">How many buttons <see cref="Button"/> puts at the bar's right end.</param>
         /// <param name="padded">False for content with a frame of its own, or rows from <see cref="SectionRows"/>, which then meet the border.</param>
-        /// <param name="barValue">As <see cref="Foldout(string,string,string,bool,int,bool,bool,Action{bool,bool})"/>'s.</param>
+        /// <param name="barValue">As <see cref="Foldout(string,string,string,bool,int,bool,bool,Action{bool,bool},bool)"/>'s.</param>
         /// <param name="barOnly">The section is its bar, with no content under it, shaped as a folded section is: for one among foldouts of its kind.</param>
         public Section(string title, string tooltip = null, int buttons = 0, bool padded = true, bool barValue = false, bool barOnly = false) {
             Begin(out bar);
@@ -150,12 +150,14 @@ namespace RiseOn.Utils.Editor {
         /// The title keeps to the label column and leaves the value column to a field drawn in <see cref="BarValue"/>.<br/>
         /// Use for a value the section always has, such as the default varied by its rows.
         /// </param>
-        public static Section Foldout(string key, string title, string tooltip = null, bool open = true, int buttons = 0, bool padded = true, bool barValue = false, Action<bool, bool> onFold = null) {
+        /// <param name="showArrow">False for an empty list: hides its fold control, keeps the title column and leaves its hint and drop surface open.</param>
+        public static Section Foldout(string key, string title, string tooltip = null, bool open = true, int buttons = 0, bool padded = true, bool barValue = false, Action<bool, bool> onFold = null, bool showArrow = true) {
             Begin(out var bar);
             var before = SessionState.GetBool(key, open);
             var alt = Event.current.alt;
-            open = Fold(Title(bar, buttons, barValue), before, new GUIContent(title, tooltip));
-            if (open != before) onFold?.Invoke(open, alt);
+            open = showArrow ? Fold(Title(bar, buttons, barValue), before, new GUIContent(title, tooltip))
+                : NoArrowTitle(Title(bar, buttons, barValue), new GUIContent(title, tooltip));
+            if (showArrow && open != before) onFold?.Invoke(open, alt);
             SessionState.SetBool(key, open);
             return new Section(bar, barValue ? BarValueRect(bar, buttons) : default, key, open, padded);
         }
@@ -186,13 +188,15 @@ namespace RiseOn.Utils.Editor {
         /// Off, the <paramref name="toggle"/> section is shut: folded, and its arrow and title do not open it, as <see cref="SectionGroupAttribute.ToggleShuts"/>.<br/>
         /// A locked toggle shuts it too; a mixed one leaves it free.
         /// </param>
+        /// <param name="showArrow">False for an empty list: hides its fold control, keeps the title column and leaves its hint and drop surface open. Applies to plain and editable titles.</param>
         public static Section Foldout(InspectorProperty property, string title, string tooltip = null, int buttons = 0, bool padded = true, bool barValue = false, InspectorProperty toggle = null,
-                                      InspectorProperty titleField = null, bool toggleShuts = false) {
+                                      InspectorProperty titleField = null, bool toggleShuts = false, bool showArrow = true) {
             Begin(out var bar);
             var content = new GUIContent(title, tooltip);
             var open = toggle != null ? ToggleTitle(bar, buttons, property, toggle, content, toggleShuts)
-                : titleField != null  ? FieldTitle(Title(bar, buttons, barValue), property, titleField)
-                : property.State.Expanded = Fold(Title(bar, buttons, barValue), property.State.Expanded, content);
+                : titleField != null  ? FieldTitle(Title(bar, buttons, barValue), property, titleField, showArrow)
+                : showArrow ? property.State.Expanded = Fold(Title(bar, buttons, barValue), property.State.Expanded, content)
+                : property.State.Expanded = NoArrowTitle(Title(bar, buttons, barValue), content);
             // Every draw: an Alt+click on an outer section sets this one's state without its bar.
             SessionState.SetBool(Key(property), property.State.Expanded);
             return new Section(bar, barValue ? BarValueRect(bar, buttons) : default, $"{RuntimeHelpers.GetHashCode(property.Tree)}/{property.Path}", open, padded);
@@ -239,10 +243,11 @@ namespace RiseOn.Utils.Editor {
 
             // The arrow, then the field, where a click edits rather than folds; the title's place past the field folds, as a title does.
             // Written through the value entry, so it reaches every object edited, with undo.
-            static bool FieldTitle(Rect title, InspectorProperty property, InspectorProperty field) {
+            static bool FieldTitle(Rect title, InspectorProperty property, InspectorProperty field, bool showArrow) {
                 const float Arrow = 14;
                 var line = RowContent(title, EditorGUIUtility.singleLineHeight);
-                property.State.Expanded = Fold(new Rect(line.x, line.y, Arrow, line.height), property.State.Expanded, GUIContent.none);
+                if (showArrow) property.State.Expanded = Fold(new Rect(line.x, line.y, Arrow, line.height), property.State.Expanded, GUIContent.none);
+                else property.State.Expanded = true;
 
                 // As wide as its text, at least as wide as most names need so that a list's names line up, and never closer than the inset to what follows on the bar,
                 // even where the column is narrower than that least.
@@ -262,6 +267,8 @@ namespace RiseOn.Utils.Editor {
                     GUIHelper.PopIndentLevel();
                 }
                 if (field.GetAttribute<TooltipAttribute>() is { } tip) GUI.Label(rect, new GUIContent("", tip.tooltip));
+
+                if (!showArrow) return true;
 
                 var rest = Rect.MinMaxRect(rect.xMax, title.y, title.xMax, title.yMax);
                 var e    = Event.current;
@@ -365,12 +372,15 @@ namespace RiseOn.Utils.Editor {
         public static Rect RowButton(Rect row, int slot) {
             // A group such as a fade's clip starts on a whole pixel, which can move what it holds by part of a pixel from the bar.
             var right = drawing.Count > 0 ? drawing.Peek().barOnScreen.xMax - PixelUtils.Origin().x : row.xMax;
+            // A nested scroll view can be narrower than its section header. Keep subpixel alignment only within the row.
+            if (right > row.xMax + 1f / EditorGUIUtility.pixelsPerPoint) right = row.xMax;
             return new Rect(right - 1 - ButtonWidth * (slot + 1), row.y + 1, ButtonWidth, row.height - 2);
         }
 
         /// <summary>A row's drag handle, the mirror of <see cref="RowButton"/>'s first slot at the bar's left end, so the two sides keep the same square.</summary>
         public static Rect RowHandle(Rect row) {
             var left = drawing.Count > 0 ? drawing.Peek().barOnScreen.xMin - PixelUtils.Origin().x : row.x;
+            if (left < row.xMin - 1f / EditorGUIUtility.pixelsPerPoint) left = row.xMin;
             return new Rect(left + 1, row.y + 1, ButtonWidth, row.height - 2);
         }
 
@@ -552,6 +562,15 @@ namespace RiseOn.Utils.Editor {
             Round(BoxRect(box), SirenixGUIStyles.BoxBackgroundColor, 0, Radius, Radius);
             Round(shown, SirenixGUIStyles.HeaderBoxBackgroundColor, 0, Radius, Mathf.Clamp(Radius - below, 0, Radius));
             if (below >= 1) EditorGUI.DrawRect(new Rect(shown.x, shown.yMax - PixelUtils.Pixel, shown.width, PixelUtils.Pixel), SirenixGUIStyles.BorderColor);
+        }
+
+        // Empty lists still reserve the foldout's arrow column so the title, value field and + button do not move when the first row appears.
+        // The list is always open in this state: the empty hint and its add/drop surface must remain reachable without an invisible fold.
+        private static bool NoArrowTitle(Rect bar, GUIContent title) {
+            var line = RowContent(bar, EditorGUIUtility.singleLineHeight);
+            var text = Rect.MinMaxRect(line.x + EditorStyles.foldout.padding.left - CutLabel.padding.left, line.y, line.xMax, line.yMax);
+            GUI.Label(text, SettingsLabels.Fit(title, text.width), CutLabel);
+            return true;
         }
 
         // The bar's foldout, its arrow inside the rect: an Inspector turns hierarchy mode on, which moves a foldout's arrow out to the left of

@@ -3,7 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace RiseOn.Utils.UI.Tests {
+namespace RiseOn.Core.UI.Tests {
     public sealed class SafeAreaRig : IDisposable {
         public const SafeArea.SafeAreaMode All = SafeArea.SafeAreaMode.Top | SafeArea.SafeAreaMode.Right |
             SafeArea.SafeAreaMode.Bottom | SafeArea.SafeAreaMode.Left;

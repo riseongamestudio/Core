@@ -1,6 +1,6 @@
 # EnumLabel
 
-[← RiseOn.Utils](../../README.md)
+[← RiseOn.Core](../../README.md)
 
 Attribute for Odin: label array elements according to the names of the values of an enum.
 

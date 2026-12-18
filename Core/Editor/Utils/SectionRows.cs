@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor.SearchWindow;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities.Editor;
 using UnityEditor;
@@ -9,7 +9,13 @@ using UnityEditorInternal;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-namespace RiseOn.Utils.Editor {
+#if UNITY_6000_7_OR_NEWER
+using ViewKey = UnityEngine.EntityId;
+#else
+using ViewKey = System.Int32;
+#endif
+
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// The items of a list as the rows of an unpadded <see cref="Section"/>, which draws the list's title bar and frame: every list of a RiseOn page or inspector draws with it.<br/>
     /// Items are striped, as Odin's lists are, and not lit under the pointer; an empty list shows a hint.<br/>
@@ -30,7 +36,7 @@ namespace RiseOn.Utils.Editor {
     /// }
     /// </code></example>
     public sealed class SectionRows {
-        /// <summary>Every other row is shaded, so a row reads across; false for rows that are sections of their own (see <see cref="RiseOn.Utils.NoRowShadeAttribute"/>).</summary>
+        /// <summary>Every other row is shaded, so a row reads across; false for rows that are sections of their own (see <see cref="RiseOn.Core.NoRowShadeAttribute"/>).</summary>
         public bool Shaded { get; set; } = true;
 
         // Where the rows below a first row marked by the item start: under the handle's middle; in a nested list, where the first row starts,
@@ -111,13 +117,13 @@ namespace RiseOn.Utils.Editor {
 
         // Kept on the outermost list: the view being drawn, as a list drawn in two views, such as two Project Settings windows, keeps the
         // frames of each.
-        private int view;
+        private ViewKey view;
 
         // For each view and each item, the frames of the sections in it on the last repaint: its stripe goes around them, as a section's
         // background is a faint white over what is under it, and would take the item's stripe. The item is striped before what is in it is
         // drawn, so the frames are the last repaint's, kept by their distance from the item's four edges: a section that grows as the view
         // narrows grows the item with it.
-        private readonly Dictionary<(int View, int Index), List<FrameInset>> sectionFrames = new();
+        private readonly Dictionary<(ViewKey View, int Index), List<FrameInset>> sectionFrames = new();
 
         /// <param name="drawItem">Lays out one item with GUILayout, with the label column set so its values line up with the page's.</param>
         /// <param name="emptyHint">Shown grayed out while the list has no item, such as what + adds.</param>
@@ -229,8 +235,12 @@ namespace RiseOn.Utils.Editor {
             DrawDragged(this, isNested);
             RunPending(this);
 
-            static int CurrentView() {
-                return GUIHelper.CurrentWindow is { } window ? window.GetInstanceID() : 0;
+            static ViewKey CurrentView() {
+#if UNITY_6000_7_OR_NEWER
+                return GUIHelper.CurrentWindow is { } window ? window.GetEntityId() : default;
+#else
+                return GUIHelper.CurrentWindow is { } window ? window.GetInstanceID() : default;
+#endif
             }
 
             // The stripe, or the selection's color, drawn on whole pixels so items meet edge to edge.

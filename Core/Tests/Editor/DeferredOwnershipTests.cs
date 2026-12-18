@@ -2,12 +2,12 @@
 using System.Linq;
 using System.Reflection;
 using NUnit.Framework;
-using RiseOn.Utils.Editor;
-using RiseOn.Utils.Editor.SearchWindow;
+using RiseOn.Core.Editor;
+using RiseOn.Core.Editor.SearchWindow;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Tests {
+namespace RiseOn.Core.Tests {
     internal sealed class DeferredOwnershipTests {
         [Test]
         public void ReplacedPackageCompletionCannotEndNewJob() {

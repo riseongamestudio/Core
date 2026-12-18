@@ -1,6 +1,6 @@
 # RebuildLayoutFixer
 
-[← RiseOn.Utils.UI](../../README.md)
+[← RiseOn.Core.UI](../../README.md)
 
 Dev places the component in the root RectTransform of the nested layout cluster when the frame size
 Head is not stable. With layouts that change multiple frames, developers should change the order of updates or calls

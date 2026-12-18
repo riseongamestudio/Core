@@ -4,9 +4,9 @@ using System.Linq;
 using System.Reflection;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using RiseOn.Utils.Generator;
-using RiseOn.Utils.Pause.Generator;
-using RiseOn.Bootstrapper.Generator;
+using RiseOn.Core.Generator;
+using RiseOn.Core.Pause.Generator;
+using RiseOn.Bootstrap.Generator;
 using RiseOn.Debug.Generator;
 
 internal static class CommonGeneratorTest {
@@ -19,17 +19,17 @@ namespace UnityEngine {
  namespace UIElements { public class VisualElement { public void Add(VisualElement element) {} } public class Label : VisualElement { public Label(string text) {} } }
 }
 namespace UnityEditor { public sealed class InitializeOnLoadMethodAttribute : System.Attribute {} public static class EditorApplication { public static bool isPlaying; } }
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
  public abstract class Singleton {}
  public abstract class Singleton<T> : Singleton, ISingleton<T> where T : class, ISingleton<T> {}
  public interface ISingleton<T> where T : class, ISingleton<T> { public static void RegisterGenerated() { Counts.Singleton++; } }
  public interface IEditorPauseHandler { public static void Register(System.Func<IEditorPauseHandler> factory) { if (factory() == null) throw new System.Exception(); Counts.EditorPause++; } }
 }
-namespace RiseOn.Utils.Pause {
+namespace RiseOn.Core.Pause {
  public interface IGameplayPauseHandler { public static void RegisterGenerated(System.Func<IGameplayPauseHandler> factory) { if (factory() == null) throw new System.Exception(); Counts.Gameplay++; } }
  public interface IAudioPauseHandler { public static void RegisterGenerated(System.Func<IAudioPauseHandler> factory) { if (factory() == null) throw new System.Exception(); Counts.Audio++; } }
 }
-namespace RiseOn.Bootstrapper {
+namespace RiseOn.Bootstrap {
  public abstract class BootStep {}
  public static class BootCatalog {
   public static void Register(string id, System.Func<BootStep> factory, bool editor) { if (factory() == null) throw new System.Exception(); Counts.Boot++; }
@@ -57,9 +57,9 @@ namespace RiseOn.Debug {
 }
 ";
     private static readonly string[] consumers = {
-        "using Alias = RiseOn.Utils.Singleton<GameSingleton>; public sealed class GameSingleton : Alias {} public sealed class EditorPause : RiseOn.Utils.IEditorPauseHandler {}",
-        "using Gameplay = RiseOn.Utils.Pause.IGameplayPauseHandler; using Audio = RiseOn.Utils.Pause.IAudioPauseHandler; public sealed class GameplayPause : Gameplay {} public sealed class AudioPause : Audio {}",
-        "using Base = RiseOn.Bootstrapper.BootStep; using Declaration = RiseOn.Bootstrapper.BootDeclaration; public sealed class Step : Base {} public enum Phase { First, Last } public sealed class Setup { public void Add(Declaration declaration) { declaration.Stages<Phase>(); } }",
+        "using Alias = RiseOn.Core.Singleton<GameSingleton>; public sealed class GameSingleton : Alias {} public sealed class EditorPause : RiseOn.Core.IEditorPauseHandler {}",
+        "using Gameplay = RiseOn.Core.Pause.IGameplayPauseHandler; using Audio = RiseOn.Core.Pause.IAudioPauseHandler; public sealed class GameplayPause : Gameplay {} public sealed class AudioPause : Audio {}",
+        "using Base = RiseOn.Bootstrap.BootStep; using Declaration = RiseOn.Bootstrap.BootDeclaration; public sealed class Step : Base {} public enum Phase { First, Last } public sealed class Setup { public void Add(Declaration declaration) { declaration.Stages<Phase>(); } }",
         "using Action = RiseOn.Debug.DebugActionAttribute; using Result = RiseOn.Debug.DebugResult; public static partial class Dev { [Action(\"Run\")] public static Result Run() => default; }"
     };
     private static readonly MetadataReference[] references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")).Split(Path.PathSeparator).Select(path => MetadataReference.CreateFromFile(path)).ToArray();

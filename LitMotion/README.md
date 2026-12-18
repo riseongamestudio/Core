@@ -1,10 +1,10 @@
-# RiseOn.Utils.LitMotion
+# RiseOn.Core.LitMotion
 
 Utility for [LitMotion]( https://github.com/annulusgames/LitMotion ): a selectable ease
 in the Inspector, or a self-drawn curve.
 
-Package `com.riseon.utils.litmotion` , namespace `RiseOn.Utils.LitMotion` . Build on
-[RiseOn.Utils]( https://github.com/riseongamestudio/Utils/blob/main/Core/README.md ).
+Package `com.riseon.core.litmotion` , namespace `RiseOn.Core.LitMotion` . Build on
+[RiseOn.Core]( https://github.com/riseongamestudio/Core/blob/main/Core/README.md ).
 
 ## Contents
 - [Request](#requirements)
@@ -20,18 +20,18 @@ Package `com.riseon.utils.litmotion` , namespace `RiseOn.Utils.LitMotion` . Buil
 |---|---|---|
 | Unity 6000.3 | | Version being used for development |
 | [Odin Inspector]( https://odininspector.com ) | Handset from Asset Store | Drawers |
-| [ `com.riseon.utils` ]( https://github.com/riseongamestudio/Utils/blob/main/Core/README.md ) 6.1.0 | Self-install according to `package.json` |  `RectFieldUtils` and `Section.CutLabel` for drawer |
+| [ `com.riseon.core` ]( https://github.com/riseongamestudio/Core/blob/main/Core/README.md ) 6.1.0 | Self-install according to `package.json` |  `RectFieldUtils` and `Section.CutLabel` for drawer |
 | [ `com.annulusgames.lit-motion` ]( https://github.com/annulusgames/LitMotion ) 2.0.2 | Self-installed according to `package.json`, from OpenUPM |  `Ease` , `EaseUtility` |
 
 "Auto-install" means the Package Manager automatically gets the version from the Unity Registry and declared registry entries
 in the manifest, even when installing the package using git URL. Odin is not available on UPM so it must be installed
 previous project. If Odin is missing, the project reports a word error
- `RiseOn.Utils.LitMotion.Requirements` .
+ `RiseOn.Core.LitMotion.Requirements` .
 
 ## Installation
 **Registry RiseOn** (recommended): add Registry RiseOn with scope `com.riseon` , and
 OpenUPM registry with scope `com.annulusgames` into `Packages/manifest.json` , then add
-package. package.  `com.riseon.utils` and LitMotion are pulled back automatically:
+package. package.  `com.riseon.core` and LitMotion are pulled back automatically:
 
  <!-- riseon:self-install --> 
  ```json
@@ -49,21 +49,21 @@ package. package.  `com.riseon.utils` and LitMotion are pulled back automaticall
     }
   ],
   "dependencies": {
-    "com.riseon.utils.litmotion": "2.0.2"
+    "com.riseon.core.litmotion": "2.0.2"
   }
 }
 ``` 
  <!-- /riseon:self-install --> 
 
 **Git URL**: dependencies are still taken by version from the registry, so the manifest needs OpenUPM as an example
-above example;  `com.riseon.utils` taken from RiseOn registry, or installed using git URL first. Okay
+above example;  `com.riseon.core` taken from RiseOn registry, or installed using git URL first. Okay
 *Package Manager → + → Add package from git URL*:
 
  ```
-https://github.com/riseongamestudio/Utils.git?path=/LitMotion
+https://github.com/riseongamestudio/Core.git?path=/LitMotion
 ``` 
 
-**Local directory**: `"com.riseon.utils.litmotion": "file:D:/path/to/Utils/LitMotion"` .
+**Local directory**: `"com.riseon.core.litmotion": "file:D:/path/to/Core/LitMotion"` .
 
 ## Overview
 
@@ -74,7 +74,7 @@ A `Ease` from LitMotion, plus a `AnimationCurve` when choosing the `CustomAnimat
 
  ```csharp
 using LitMotion;
-using RiseOn.Utils.LitMotion;
+using RiseOn.Core.LitMotion;
 using UnityEngine;
 
 [SerializeField] private EaseExt ease = new(Ease.OutCubic);

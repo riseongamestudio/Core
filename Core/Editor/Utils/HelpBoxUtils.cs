@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace RiseOn.Utils.Editor {
+namespace RiseOn.Core.Editor {
     /// <summary>
     /// A help box in the size of the page's labels, rather than the smaller text of Unity's, with its icon one line of that text tall, so a one-line message takes one line rather than the height of Unity's large icon.<br/>
     /// Buttons sit beside the text or below it, choosing the shorter layout when they fit in one row.<br/>

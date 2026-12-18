@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace RiseOn.Utils {
+namespace RiseOn.Core {
     /// <summary>
     /// The same helpers on every vector type: With replaces one component, Mul and Div work component by component.<br/>
     /// Mul and Div exist on all of them even where Unity has an operator for one type and not the next, so the call looks the same everywhere.<br/>
