@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Publish Core with the Odin Inspector 4.1 tooling pin.
+
 - Publish the Odin Inspector 4.1 tooling migration with the corrected registry gate.
 
 ## [8.0.7] - 2026-12-18
