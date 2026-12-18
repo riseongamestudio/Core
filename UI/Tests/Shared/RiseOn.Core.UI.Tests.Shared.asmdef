@@ -1,6 +1,6 @@
 {
-  "name": "RiseOn.Core.UI.Tests.PlayMode",
-  "rootNamespace": "RiseOn.Core.UI.Tests.PlayMode",
+  "name": "RiseOn.Core.UI.Tests.Shared",
+  "rootNamespace": "RiseOn.Core.UI.Tests.Shared",
   "references": [
     "RiseOn.Core.UI",
     "RiseOn.Core",
@@ -8,8 +8,8 @@
   ],
   "includePlatforms": [],
   "defineConstraints": [
-    "ODIN_INSPECTOR",
-    "UNITY_INCLUDE_TESTS"
+    "UNITY_INCLUDE_TESTS",
+    "ODIN_INSPECTOR_4"
   ],
   "optionalUnityReferences": [
     "TestAssemblies"
