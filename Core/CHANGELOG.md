@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Publish Core 8.0.11 with corrected Odin 4.1 metadata.
+
 - Publish this patch with the full UPM tooling commit 1640fe3.
 
 - Publish Core with the Odin Inspector 4.1 tooling pin.
