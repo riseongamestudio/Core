@@ -4,7 +4,7 @@ Any significant changes to `com.riseon.core.renderer` are noted here. Format acc
 
 ## [Unreleased]
 
-## [2.0.1] - 2026-12-19
+## [2.0.2] - 2026-12-19
 
 - Require Odin Inspector through the single `ODIN_INSPECTOR_4_1` define.
 

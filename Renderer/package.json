@@ -1,11 +1,11 @@
 {
   "name": "com.riseon.core.renderer",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "displayName": "RiseOn Core Renderer",
   "description": "Renderer utilities: RendererAnchorer, RendererExt, RenderOrder2DRaycaster, SpriteRenderer color utilities.",
   "unity": "6000.7",
   "unityRelease": "0f1",
-  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.renderer/2.0.1/Renderer/README.md",
+  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.renderer/2.0.2/Renderer/README.md",
   "author": {
     "name": "RiseOn"
   },
