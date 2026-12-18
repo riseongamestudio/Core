@@ -29,7 +29,7 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
 |---|---|---|
 | Unity 6000.7.0f1 | | Version being used for development |
 | [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute Inspector of components |
-| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 7.0.0 | Resolved automatically from `package.json` , from the RiseOn registry | Undo, extension and Inspector tool |
+| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 8.0.13 | Resolved automatically from `package.json` , from the RiseOn registry | Undo, extension and Inspector tool |
 | `com.unity.ugui` 2.7.0 | Resolved automatically from `package.json`  | UGUI |
 | [`com.cysharp.unitask`](https://github.com/Cysharp/UniTask) 2.5.11 | Resolved automatically from `package.json` , from OpenUPM | Waiting for frame in `AspectRatioFitterElement` |
 
@@ -55,7 +55,7 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
     }
   ],
   "dependencies": {
-    "com.riseon.core.ui": "4.0.0"
+    "com.riseon.core.ui": "3.0.1"
   }
 }
 ```
