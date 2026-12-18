@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [8.0.7] - 2026-12-18
+
+- Update every Core Odin gate and generated test contract to `ODIN_INSPECTOR_4_1` for Odin Inspector 4.1.
+
 ## [8.0.6] - 2026-12-18
 
 - Remove retired Utils paths and publish the Odin Inspector 4 tooling release.
