@@ -45,7 +45,7 @@ Package `com.riseon.core.litmotion`, namespace `RiseOn.Core.LitMotion`. Built on
     }
   ],
   "dependencies": {
-    "com.riseon.core.litmotion": "4.0.2"
+    "com.riseon.core.litmotion": "4.0.4"
   }
 }
 ```
