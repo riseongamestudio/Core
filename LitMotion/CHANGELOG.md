@@ -2,7 +2,7 @@
 
 Any significant changes to `com.riseon.core.litmotion` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
 
-## [4.0.2] - 2026-12-19
+## [4.0.4] - 2026-12-19
 
 - Require Odin Inspector 4.1 through `ODIN_INSPECTOR_4_1`.
 
