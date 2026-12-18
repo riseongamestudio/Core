@@ -2,7 +2,11 @@
 
 Installer and upgrader log, according to Keep a Changelog.
 
-## [3.0.2] - 2026-12-19`r`n`r`n- Require Odin Inspector 4.1 with the `ODIN_INSPECTOR_4_1` define.`r`n`r`n## [3.0.0] - 2026-12-18
+## [3.0.2] - 2026-12-19
+
+- Require Odin Inspector 4.1 with the `ODIN_INSPECTOR_4_1` define.
+
+## [3.0.0] - 2026-12-18
 
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
 - **Breaking:** Core Pause now requires Core 8.0.0; no compatibility aliases are provided.
