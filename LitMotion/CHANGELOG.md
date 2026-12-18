@@ -2,7 +2,7 @@
 
 Any significant changes to `com.riseon.core.litmotion` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
 
-## [4.0.0] - 2026-12-17
+## [4.0.2] - 2026-12-19`r`n`r`n- Require Odin Inspector 4.1 through `ODIN_INSPECTOR_4_1`.`r`n`r`n## [4.0.0] - 2026-12-17
 
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
 
