@@ -4,7 +4,7 @@
 
 ## [8.0.7] - 2026-12-18
 
-- Update every Core Odin gate and generated test contract to `ODIN_INSPECTOR_4_1` for Odin Inspector 4.1.
+- Update every Core Odin gate and generated test contract to `ODIN_INSPECTOR_4_1_1` for Odin Inspector 4.1.
 
 ## [8.0.6] - 2026-12-18
 
@@ -473,7 +473,7 @@ ew PackAdapters(core, all)` are not recognized `owner` too; `DrawRunning(owner)`
 
 ### Fix
 
-- Odin Inspector is missing, or define `ODIN_INSPECTOR_4` is missing on the selected platform, then project indicates an explicit error from assembly `RiseOn.Core.Requirements` instead of a series of compilation errors. Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR_4`.
+- Odin Inspector is missing, or define `ODIN_INSPECTOR_4_1` is missing on the selected platform, then project indicates an explicit error from assembly `RiseOn.Core.Requirements` instead of a series of compilation errors. Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR_4_1`.
 
 ## [1.0.0] - 2026-09-23
 
