@@ -4,6 +4,12 @@ Any significant changes to `com.riseon.core.network` are noted here. Format acco
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-19
+
+- Require Odin Inspector through the single `ODIN_INSPECTOR_4_1` define.
+
+
+
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version.
 
 - Keep network-time and reachability behavior unchanged while migrating to the Core package identity and Unity 6000.7-only baseline. No legacy identity aliases are provided.

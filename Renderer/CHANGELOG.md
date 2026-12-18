@@ -4,6 +4,12 @@ Any significant changes to `com.riseon.core.renderer` are noted here. Format acc
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-19
+
+- Require Odin Inspector through the single `ODIN_INSPECTOR_4_1` define.
+
+
+
 - **Breaking:** Unity 6000.7.0f1 is now the minimum supported Editor version. UPM resolves the Sprite Mask module directly.
 
 ## [2.0.0] - 2026-12-16
