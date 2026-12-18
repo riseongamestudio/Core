@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [8.0.12] - 2026-12-18
+
 - Publish Core 8.0.11 with corrected Odin 4.1 metadata.
 
 - Publish this patch with the full UPM tooling commit 1640fe3.
@@ -496,4 +498,3 @@ ew PackAdapters(core, all)` are not recognized `owner` too; `DrawRunning(owner)`
 - Fuzzy search using Unity Search's `FuzzySearch` and ranking results: match on name (`SearchNode.SearchName`) matches before the path, the word matches exactly before the prefix.
 - `ObjectSearchWindow` pre-paints the value being assigned (`current`), remembers the tab according to filter style, writes style on asset line, shows sub-asset by its name, scans child components in the prefab, and lists GameObject when filtering `GameObject` or `Object`.
 - `ComponentSearchWindow` only lists Unity Add Components for mounting, sorted by folder of menu Component.
-
