@@ -55,7 +55,7 @@ For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup
     }
   ],
   "dependencies": {
-    "com.riseon.core": "8.0.17"
+    "com.riseon.core": "8.0.18"
   }
 }
 ```
