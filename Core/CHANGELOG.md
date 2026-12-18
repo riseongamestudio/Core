@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Publish this patch with the full UPM tooling commit 1640fe3.
+
 - Publish Core with the Odin Inspector 4.1 tooling pin.
 
 - Publish the Odin Inspector 4.1 tooling migration with the corrected registry gate.
