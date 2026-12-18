@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Publish the Odin Inspector 4 gate migration with the refreshed release tooling pin.
+
 - Publish the Odin Inspector 4 gate migration for Unity 6000.7.
 
 ## [8.0.0] - 2026-12-17
