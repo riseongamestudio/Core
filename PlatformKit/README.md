@@ -32,7 +32,7 @@ Add the RiseOn scoped registry and package to `Packages/manifest.json`. Use the 
   "scopedRegistries": [
     { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
-  "dependencies": { "com.riseon.core.platformkit": "3.0.0" }
+  "dependencies": { "com.riseon.core.platformkit": "3.0.1" }
 }
 ```
 <!-- /riseon:self-install -->

@@ -41,7 +41,7 @@ Developers add the dependency to the `dependencies`:
 
 <!-- riseon:self-install -->
 ```json
-"com.riseon.core.pause": "3.0.0"
+"com.riseon.core.pause": "3.0.1"
 ```
 <!-- /riseon:self-install -->
 

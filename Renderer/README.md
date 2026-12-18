@@ -48,7 +48,7 @@ Core.Renderer declares `com.unity.modules.spritemask` 1.0.0 as a required depend
     }
   ],
   "dependencies": {
-    "com.riseon.core.renderer": "3.0.0"
+    "com.riseon.core.renderer": "2.0.1"
   }
 }
 ```
