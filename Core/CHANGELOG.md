@@ -453,7 +453,7 @@ Large version because `PackageJobs` and `PackAdapters` omit parameter `owner` (s
 
 ### Fix
 
-- Odin Inspector is missing, or define `ODIN_INSPECTOR_4` is missing on the selected platform, then project indicates an explicit error from assembly `RiseOn.Core.Requirements` instead of a series of compilation errors. Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR_4`.
+- Odin Inspector is missing, or define `ODIN_INSPECTOR_4_1` is missing on the selected platform, then project indicates an explicit error from assembly `RiseOn.Core.Requirements` instead of a series of compilation errors. Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR_4_1`.
 
 ## [1.0.0] - 2026-09-23
 

@@ -15,7 +15,7 @@
   "rootNamespace": "RiseOn.Core.PlatformKit.Tests",
   "defineConstraints": [
     "UNITY_INCLUDE_TESTS",
-    "ODIN_INSPECTOR_4"
+    "ODIN_INSPECTOR_4_1"
   ],
   "overrideReferences": true,
   "precompiledReferences": [
