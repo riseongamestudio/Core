@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Publish the Odin Inspector 4.1 tooling migration with the corrected registry gate.
+
 ## [8.0.7] - 2026-12-18
 
 - Update every Core Odin gate and generated test contract to `ODIN_INSPECTOR_4_1_1` for Odin Inspector 4.1.
