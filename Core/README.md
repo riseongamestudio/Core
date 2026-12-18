@@ -55,7 +55,7 @@ For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup
     }
   ],
   "dependencies": {
-    "com.riseon.core": "8.0.0"
+    "com.riseon.core": "8.0.13"
   }
 }
 ```
@@ -203,3 +203,6 @@ MIT; see [LICENSE.md](LICENSE.md).
 ### Naming shared helpers
 
 Use the singular suffix `Utility` for a static group of related operations, including extension methods. Keep overloads and paired conversions together regardless of whether their first parameter uses `this`. For example, `UndoUtility` owns both the single-object extension and the multi-object overload. The package and namespace are `Core`.
+
+
+

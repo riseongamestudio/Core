@@ -2,6 +2,34 @@
 
 ## [Unreleased]
 
+## [8.0.13] - 2026-12-18
+
+## [8.0.12] - 2026-12-18
+
+- Publish Core 8.0.11 with corrected Odin 4.1 metadata.
+
+- Publish this patch with the full UPM tooling commit 1640fe3.
+
+- Publish Core with the Odin Inspector 4.1 tooling pin.
+
+- Publish the Odin Inspector 4.1 tooling migration with the corrected registry gate.
+
+## [8.0.7] - 2026-12-18
+
+- Update every Core Odin gate and generated test contract to `ODIN_INSPECTOR_4_1` for Odin Inspector 4.1.
+
+## [8.0.6] - 2026-12-18
+
+- Remove retired Utils paths and publish the Odin Inspector 4 tooling release.
+
+- Publish the corrected package version for the immutable release tag.
+
+- Publish this patch with the corrected UPM release workflow pin.
+
+- Publish the Odin Inspector 4 gate migration with the refreshed release tooling pin.
+
+- Publish the Odin Inspector 4 gate migration for Unity 6000.7.
+
 ## [8.0.0] - 2026-12-17
 
 - Add the RiseOn settings overview and bounded package catalog with dependency-aware changes, scoped-registry preparation, and deferred Package Manager operations.
@@ -90,7 +118,8 @@ Any significant changes to `com.riseon.core` are noted here. Format according [K
 
 - Dev refactor uses file-based reference metadata; scanner does not copy the entire PE of every DLL to the heap, reducing I/O and unnecessary memory needed for semantic binding.
 
-- Dev uses Preview/Refactor with a key with the same valid overload group name in `nameof` to get the correct references of the target type; Unrelated groups remain the same. Preview still rejects binding that is ambiguous, unresolved, or different between conditional branches.
+- Dev uses Preview/Refactor with a key with the same valid overload group name in 
+ameof` to get the correct references of the target type; Unrelated groups remain the same. Preview still rejects binding that is ambiguous, unresolved, or different between conditional branches.
 
 ### Change
 
@@ -185,7 +214,8 @@ Dev updates patch 5.1.2 keeping the public API intact.
 
 ### Added
 
-- Dev creates Custom direction using `new DirectionExt(customAngle)` with angle in degrees, counterclockwise from the right side; This public constructor is included with the next Core major release.
+- Dev creates Custom direction using 
+ew DirectionExt(customAngle)` with angle in degrees, counterclockwise from the right side; This public constructor is included with the next Core major release.
 
 ### Fix
 
@@ -218,7 +248,8 @@ Dev updates patch 5.1.2 keeping the public API intact.
 
 ### Fix
 
-- Dev uses CodeRename to receive reference by identity of Roslyn symbol, including `using static`, alias, generic/nested, `nameof`, argument of attribute and XML `cref`; Selecting an enum in a closed generic type will change the member on all constructions of the same definition.
+- Dev uses CodeRename to receive reference by identity of Roslyn symbol, including `using static`, alias, generic/nested, 
+ameof`, argument of attribute and XML `cref`; Selecting an enum in a closed generic type will change the member on all constructions of the same definition.
 - The maintainer looks for a helper that only serves a function right at the end of that function as a static local that receives explicit context/data, including Editor, runtime and source generator helpers; callback holds the correct delegate when registering and removing the event.
 
 - Dev names pause handler or namespace with C# keyword but still receives valid registration code; generator uses persistently encoded metadata names for hints and registration classes.
@@ -279,7 +310,8 @@ Large version because `PackageJobs` and `PackAdapters` omit parameter `owner` (s
 - Bar with name box ( `titleField` of `Section.Foldout` , `TitleField` of `[SectionList]` , like plan collapsible): click on the empty part of the title column after the name box to also fold open, like a regular bar; Previously, it showed an open and folded arrow.
 - The button in the message box ( `HelpBoxUtility.Draw` ) is at least `ButtonWidth` wide. Buttons with longer labels are as wide as the label, instead of cutting the label.
 - Alarm box with button (`HelpBoxUtility.Draw`): when placing the button below the text, the box is lower, like in a narrow window, the button goes down to the right corner below the text and the text takes up the entire width of the box; change accordingly even while dragging the window.
-- `PackageJobs`: button pressed (Install, Update, Uninstall, Update All, select version) rotates waits in place until Package Manager finishes, hovering to show the job is running; line private wait loop in drop section. The start button changes the package drawn with `PackageJobs.Button(rect, label, key)`; Another control calls `Press(key)` and asks for `Spins(key)`. `Change(what, add, remove)`, `Begin(what)` and `new PackAdapters(core, all)` are not recognized `owner` too; `DrawRunning(owner)` and `PackAdapters.Owner` dropped. Pack calls them and then leaves them `owner`, uncall `DrawRunning`, and draw the package change button with `PackageJobs.Button`.
+- `PackageJobs`: button pressed (Install, Update, Uninstall, Update All, select version) rotates waits in place until Package Manager finishes, hovering to show the job is running; line private wait loop in drop section. The start button changes the package drawn with `PackageJobs.Button(rect, label, key)`; Another control calls `Press(key)` and asks for `Spins(key)`. `Change(what, add, remove)`, `Begin(what)` and 
+ew PackAdapters(core, all)` are not recognized `owner` too; `DrawRunning(owner)` and `PackAdapters.Owner` dropped. Pack calls them and then leaves them `owner`, uncall `DrawRunning`, and draw the package change button with `PackageJobs.Button`.
 
 ### Fix
 
