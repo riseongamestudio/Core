@@ -52,7 +52,7 @@ Any significant changes to `com.riseon.core.network` are noted here. Format acco
 
 ### Change
 
-- Needs Odin Inspector like all RiseOn packs: all assemblies only compile when available `ODIN_INSPECTOR`, without Odin, the project reports an error from `RiseOn.Core.Network.Requirements`. Pack does not use Odin; general law to all pack installs the same.
+- Needs Odin Inspector like all RiseOn packs: all assemblies only compile when available `ODIN_INSPECTOR_4`, without Odin, the project reports an error from `RiseOn.Core.Network.Requirements`. Pack does not use Odin; general law to all pack installs the same.
 
 ## [1.0.2] - 2026-10-14
 
