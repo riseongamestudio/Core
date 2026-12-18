@@ -45,7 +45,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
             }
         }
 
-        /// <summary>Optional plain text in the shared badge column, styled by Utils.</summary>
+        /// <summary>Optional plain text in the shared badge column, styled by Core.</summary>
         public string BadgeLabel {
             get => badgeLabel;
             set {

@@ -5,7 +5,7 @@ namespace RiseOn.Core.Renderer {
     /// Sets one channel of <c>SpriteRenderer.color</c>, keeping the others.<br/>
     /// An index counts like Color's indexer: 0 is r, 1 g, 2 b, 3 a.
     /// </summary>
-    public static class SpriteRendererUtils {
+    public static class SpriteRendererUtility {
         public static void SetColor(this SpriteRenderer sprite, int index, float value) => sprite.color = sprite.color.With(index, value);
 
         public static void SetColorR(this SpriteRenderer sprite, float r) => sprite.color = sprite.color.WithR(r);

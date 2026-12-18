@@ -9,13 +9,13 @@ using Debug = UnityEngine.Debug;
 namespace RiseOn.Core.Renderer {
     [ExecuteAlways]
     [HideMonoScript]
-    public abstract partial class RendererExt<TRenderer> : MonoBehaviour where TRenderer : Renderer {
+    public abstract partial class RendererExt<TRenderer> : MonoBehaviour where TRenderer : UnityEngine.Renderer {
         #region CREATE & SETUP RENDERER
 
         protected virtual Vector3 RdrNomLocScale => Vector3.one;
 
         private void CreateRenderer() {
-            Rdr = UndoUtils.CreateGameObjectUndo(nameof(Renderer)).AddComponentUndo<TRenderer>();
+            Rdr = UndoUtility.CreateGameObjectUndo(nameof(UnityEngine.Renderer)).AddComponentUndo<TRenderer>();
 
             SetParentRdrThenUpdate(resetScale: true);
         }
@@ -39,18 +39,18 @@ namespace RiseOn.Core.Renderer {
 
         protected void TryApplyRdrLocScaleToThis() {
             if (IsNeedApplyRdrLocScaleToThis()) {
-                UndoUtils.RecordForUndo(transform, Rdr.transform);
+                UndoUtility.RecordForUndo(transform, Rdr.transform);
 
                 transform.localScale     = Vector3.Scale(transform.localScale, Rdr.transform.localScale.Div(RdrNomLocScale));
                 Rdr.transform.localScale = RdrNomLocScale;
 
-                UndoUtils.MarkDirty(transform, Rdr.transform);
+                UndoUtility.MarkDirty(transform, Rdr.transform);
             }
         }
 
         protected virtual void Reset() {
             if (null == Rdr
-             && null == (Rdr = transform.Find(nameof(Renderer))?.GetComponent<TRenderer>())) {
+             && null == (Rdr = transform.Find(nameof(UnityEngine.Renderer))?.GetComponent<TRenderer>())) {
                 CreateRenderer();
             }
         }

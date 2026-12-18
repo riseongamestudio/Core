@@ -1,70 +1,48 @@
-#RenderOrder2DRaycaster
+# RenderOrder2DRaycaster
 
-[← RiseOn.Core.Renderer](../../README.md)
+[Back to RiseOn.Core.Renderer](../../README.md)
 
-Raycaster for EventSystem, used instead of `Physics2DRaycaster` . When multiple Collider2D
-overlap under the cursor, the object that is **drawn on top** receives the event first,
-instead of the order that `Physics2DRaycaster` returns.
+An EventSystem raycaster that replaces `Physics2DRaycaster`. It orders overlapping `Collider2D` hits using the SortingGroup, SpriteRenderer and transform keys below, rather than relying on the physics query's hit order.
 
-## How to use
+## Usage
 
-1. Scene has `EventSystem` ; The object that needs to receive clicks has `Collider2D` and the installed script
-    `IPointerClickHandler` , `IPointerDownHandler` ...
-2. Add `RenderOrder2DRaycaster` to Camera.
-3. Remove `Physics2DRaycaster` on that Camera if any, otherwise each hit will be returned two
-   times.
+1. Add an `EventSystem` to the scene. Each clickable object needs a `Collider2D` and an event handler such as `IPointerClickHandler` or `IPointerDownHandler`.
+2. Add `RenderOrder2DRaycaster` to the Camera.
+3. Remove `Physics2DRaycaster` from that Camera to avoid duplicate hits.
 
-Whether or not the trigger is calculated according to `Physics2D.queriesHitTriggers` , according to Physics2D's rails query. Devs can use Camera perspective or orthographic;
-Only layers belonging to both Event Mask and Camera Culling Mask will receive hits.
+Both perspective and orthographic cameras are supported. Hits must belong to both the Event Mask and the Camera Culling Mask. Trigger inclusion follows `Physics2D.queriesHitTriggers`. Queries outside the camera's pixel rectangle return no hits.
 
 ## Comparison order
 
-The two objects are compared in the correct way. Unity decides which one to draw later:
+`Compare(a, b)` returns a negative value when `a` has higher interaction priority than `b`, a positive value when `b` has higher priority, and zero for an unresolved tie. The raycaster uses the same comparison for its collider hits.
 
-1. String `SortingGroup` from root down (respecting *Sort At Root*), compared at first level
-   different fairies.
-2. Sorting layer, then *Order in Layer*, then z position.
-3. Tied all: the child object receives before the containing object; object has
-    `SpriteRenderer` pre-received object is not available.
-4. Still tied: Unity does not define the drawing order for this case, so the function returns 0.
-   Set different *Order in Layer* to identify.
+1. Build each target's chain of enabled `SortingGroup` components, including the target itself. Walk up the parents until the root or a group with **Sort At Root**, then compare the resulting chains from the outermost group inward. Shared groups are skipped. Ancestor groups above **Sort At Root** do not participate.
+2. At the first level that differs, use that level's group as the key. If a target has no remaining group, use the `SpriteRenderer` on the target itself. Without either, use a virtual renderer with sorting-layer value 0, order 0 and the target's world z.
+3. Compare sorting-layer **value** first (higher first), then **Order in Layer** (higher first), then world z (lower first). A group supplies its own layer, order and world z; a sprite supplies its renderer's layer, order and world z. The z comparison is exact, not approximate and not camera distance.
+4. If those keys tie, a descendant target precedes its ancestor. Next, a target with a `SpriteRenderer` precedes one without a `SpriteRenderer`.
+5. If neither rule resolves the tie, return zero. Set distinct sorting keys, such as **Order in Layer**, when interaction needs a unique priority; do not depend on a tie's query order.
 
-The comparison function can be reused for other purposes:
+For reuse outside the raycaster:
 
- ```csharp
-// negative if a is drawn after b (a is on top)
+```csharp
+using RiseOn.Core.Renderer;
+
+// Negative means a has higher interaction priority than b.
 int order = RenderOrder2DRaycaster.Compare(a.transform, b.transform);
-``` 
+```
 
 ## Use with other UI or raycaster
 
-Dev uses UI Screen Space Camera or World Space to set Canvas with `GraphicRaycaster` 
-In a separate hierarchy with Camera containing `RenderOrder2DRaycaster` , then assign that Camera
- `Canvas.worldCamera` . Raycasters still share the same camera. With camera priority and
-sorting layer/order equally, the closer UI hit is considered before the rear collider;
-The order of colliders still follows the renderer and SortingGroup.
+Other active raycasters must have a different `rootRaycaster`: the topmost `BaseRaycaster` in their parent chain. A Screen Space Camera or World Space Canvas with `GraphicRaycaster` can share this raycaster's event camera. A simple setup places the Canvas and Camera in separate scene-root branches and assigns the Camera to `Canvas.worldCamera`.
 
-Dev gets error `require separate hierarchy roots` when a raycaster is active
-share root with `RenderOrder2DRaycaster`. Take the Canvas outside of the Camera hierarchy
-(i.e. set both as the scene's root objects) and keep the assigned camera. If an object
-The common parent has raycaster, taking Canvas outside that parent branch. With other raycaster,
-separation of similar hierarchy; Remove the raycaster if it has the same mission as this raycaster.
-Dev needs to fix the configuration before receiving the event: if the query encounters a conflict, it will report an error
-before adding hit collider. The test also applies when turning on or changing the raycaster parent
-while running.
+If an active raycaster shares this raycaster's root, the query throws an error containing `require separate hierarchy roots` before adding collider hits. Move the Canvas or other raycaster outside the shared raycaster ancestor, or remove a redundant raycaster. An ordinary common parent without a raycaster does not by itself create this conflict. The check runs on queries, so fix conflicts introduced by enabling or reparenting raycasters at runtime too.
 
-## Subclass is about to hit again
+EventSystem compares different modules' camera depth and module priorities before renderer sorting layer and order. It compares `depth` only when the results share a `rootRaycaster`; with separate roots and equal earlier keys, the nearer hit precedes the farther one. This keeps the collider rank separate from UI graphic depth while permitting a shared camera.
 
-Dev overrides `Raycast` and rearranges hits after `base.Raycast` must update
- `RaycastResult.depth` (descending in new priority order) and `index` for hits
-of this raycaster. Just reposition in `resultAppendList` or just record
- `index` is not enough: EventSystem compared sorting layer, sorting order, `depth` when together
-root raycaster, then `distance` and finally `index` .
+## Reordering hits in a subclass
 
-When moving a hit to another position to change the priority order, the dev takes the set with him
- `sortingLayer` , `sortingOrder` , `distance` of **target position** and `depth` and
- New `index`; holds object information, collision point/normal of the transferred hit.
-If you keep the old object's sorting layer/order, those keys can still overcome `depth` 
-and reverse the order you just sorted. Base records `depth = hitCount - i` , `distance` as
-actual collision distance; subclass only replaces priority keys when intended
-override the order of interactions, do not reinterpret them as physical distance.
+When overriding `Raycast`, record `resultAppendList.Count` before calling `base.Raycast` and restrict changes to this raycaster's appended range. EventSystem sorts the results again, so changing list positions or rewriting only `index` does not establish a new priority.
+
+For an intentional priority override, move each hit's identity and geometry to its desired slot, then copy that destination slot's `sortingLayer`, `sortingOrder`, `distance` and `depth`, and assign its new `index`. Keep the moved hit's `gameObject`, `module`, world position and normal. Assign descending `depth` values within the new order. Keeping the moved object's old layer/order can override the new depth; retaining its old distance can also affect ordering against other raycasters.
+
+The base implementation writes `depth = hitCount - i`, the actual ray-hit `distance`, and the append position as `index`. Its `sortingGroupID` is the invalid sentinel, so uGUI's optional sorting-group comparison does not participate for these hits. Replacing `distance` for an explicit priority override makes it an ordering key; use the preserved world position and normal for the moved hit's physical geometry.

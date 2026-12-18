@@ -27,11 +27,11 @@ namespace RiseOn.Core.LitMotion.Editor {
             GUIHelper.PushIndentLevel(0);
             try {
                 if (ValueEntry.SmartValue.IsCustom) {
-                    RectFieldUtils.Split(value, out var left, out var right);
-                    RectFieldUtils.Draw(ease, left);
-                    RectFieldUtils.Draw(curve, right);
+                    RectFieldUtility.Split(value, out var left, out var right);
+                    RectFieldUtility.Draw(ease, left);
+                    RectFieldUtility.Draw(curve, right);
                 } else {
-                    RectFieldUtils.Draw(ease, value);
+                    RectFieldUtility.Draw(ease, value);
                 }
             } finally {
                 GUIHelper.PopIndentLevel();

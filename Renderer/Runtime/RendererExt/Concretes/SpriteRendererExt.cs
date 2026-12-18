@@ -16,13 +16,13 @@ namespace RiseOn.Core.Renderer {
             set {
                 if (Rdr.drawMode == value) return;
 
-                UndoUtils.RecordForUndo(transform, Rdr, Rdr.transform);
+                UndoUtility.RecordForUndo(transform, Rdr, Rdr.transform);
 
                 Rdr.drawMode = value;
 
                 TryApplyRdrLocScaleToThis();
 
-                UndoUtils.MarkDirty(transform, Rdr, Rdr.transform);
+                UndoUtility.MarkDirty(transform, Rdr, Rdr.transform);
 
                 UpdateRdrPosFromPivot();
             }

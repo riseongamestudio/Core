@@ -19,10 +19,11 @@ namespace RiseOn.Core.Tests {
             try {
                 PackageJobs.Begin("First");
                 var first = token.GetValue(null);
+                PackageJobs.End();
                 PackageJobs.Begin("Second");
                 EditorApplication.update += callback;
                 // A stale request must be ignored even before its result is read.
-                wait.Invoke(null, new object[] { null, null, "First", (Action<bool>)(_ => done++), callback, first });
+                wait.Invoke(null, new object[] { null, null, null, "First", (Action<bool>)(_ => done++), callback, first });
                 Assert.That(PackageJobs.Running, Is.EqualTo("Second"));
                 Assert.That(done, Is.Zero);
                 Assert.That(EditorApplication.update.GetInvocationList().Contains(callback), Is.False);

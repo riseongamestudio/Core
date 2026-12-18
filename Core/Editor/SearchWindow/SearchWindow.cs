@@ -192,7 +192,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
         /// <param name="search">False for a short list that shows whole: no search field, the keys still move through it.</param>
         /// <param name="defaultSize">
         /// Size of the first open of a <see cref="SearchWindowMode.Window"/>; later opens reuse whatever size it was left at.<br/>
-        /// A <see cref="SearchWindowMode.DropDown"/> is as wide as <paramref name="btnRect"/>, widens for its longest row up to twice that width or the host screen's work area, whichever is smaller, and fits its height to its rows.
+        /// A <see cref="SearchWindowMode.DropDown"/> is as wide as <paramref name="btnRect"/>, widens for its longest row within the host work area, allowing at least 180 points for choices opened by icons, and fits its height to its rows.
         /// </param>
         protected void Show(
             Rect btnRect
@@ -391,6 +391,8 @@ namespace RiseOn.Core.Editor.SearchWindow {
                 outgoingContent  = content;
                 foreach (var old in new[] { controls, content }) Fade(old, 1f, 0f, () => RemoveContent(this, old));
             } else {
+                // Move keyboard focus off the outgoing search box before detaching its visual tree.
+                rootVisualElement.Focus();
                 rootVisualElement.Clear();
             }
 
@@ -602,12 +604,13 @@ namespace RiseOn.Core.Editor.SearchWindow {
 
         #region Placement
 
-        // Widens both windows for the longest row, up to twice the opening width and the host screen's work area; true when it did,
+        // Widens both windows for the longest row, within the opening field or icon budget and the work area; true when it did,
         // so the fit waits for the layout of the new width.
         internal bool WidenToRows() {
             if (!IsOpen || page == null) return false;
             var bounds   = dropDownBounds;
-            var maxWidth = Mathf.Min(button.width * DropDownWidthFactor, bounds.width);
+            // A narrow icon button must still be able to show a complete choice.
+            var maxWidth = Mathf.Min(Mathf.Max(180f, button.width * DropDownWidthFactor), bounds.width);
             if (frameWidth >= maxWidth || page.List.Q(className: Uss.Row) is not { } row) return false;
 
             var label  = (Label) row[1];

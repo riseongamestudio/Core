@@ -10,20 +10,23 @@ import os
 os.environ['DOTNET_gcServer'] = '0'
 
 
-# Share process supervision with the Utils maintenance tools, including under Python -I.
+# Share process supervision with the Core maintenance tools, including under Python -I.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from process_progress import run_process
+from unity67_dotnet import Unity67Sdk
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--workdir', required=True)
-    parser.add_argument('--unity-data', default='C:/Program Files/Unity/Hub/Editor/6000.3.19f1/Editor/Data')
+    parser.add_argument('--unity-data', default='C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data')
     args = parser.parse_args()
     root = Path(__file__).resolve().parent.parent
     work, unity = Path(args.workdir), Path(args.unity_data)
     work.mkdir(parents=True, exist_ok=True)
-    roslyn, runtime = unity/'DotNetSdkRoslyn', unity/'NetCoreRuntime'
-    framework = next((runtime/'shared/Microsoft.NETCore.App').iterdir())
+    sdk = Unity67Sdk(unity)
+    os.environ.update(sdk.environment(work))
+    roslyn, runtime = sdk.compiler, sdk.root
+    framework = sdk.framework
 
     def managed(path):
         data = path.read_bytes()

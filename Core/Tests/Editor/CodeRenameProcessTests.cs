@@ -20,44 +20,43 @@ namespace RiseOn.Core.Tests {
         public void CompileChild() {
             folder = Path.Combine(Path.GetTempPath(), "RiseOn.CodeRename.Tests", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(folder);
-            var data = EditorApplication.applicationContentsPath;
-            var runtime = Path.Combine(data, "NetCoreRuntime");
-            dotnet = Path.Combine(runtime, UnityEngine.Application.platform is UnityEngine.RuntimePlatform.WindowsEditor ? "dotnet.exe" : "dotnet");
-            var compiler = Path.Combine(data, "DotNetSdkRoslyn");
-            var framework = Directory.GetDirectories(Path.Combine(runtime, "shared/Microsoft.NETCore.App")).Single();
+            var scripting = UnityScriptingTools.Resolve();
+            dotnet = scripting.Dotnet;
+            var compiler = scripting.Compiler;
+            var framework = scripting.Framework;
             child = Path.Combine(folder, "Child.dll");
             var source = Path.Combine(folder, "Child.cs");
-            File.WriteAllText(source, @"using System;
-using System.IO;
-using System.Threading;
-internal static class Child {
-    private static int Main(string[] args) {
-        try {
-            if (args[1] == ""gc"") return System.Runtime.GCSettings.IsServerGC ? 1 : 0;
-            if (args[1] == ""heartbeat"") {
-                for (int i = 0; i < 650; i++) { Console.WriteLine(""step "" + i); Thread.Sleep(100); }
-                return 0;
-            }
-            if (args[1] == ""cpu"") {
-                var clock = System.Diagnostics.Stopwatch.StartNew();
-                while (clock.Elapsed.TotalSeconds < 2) { }
-                return 0;
-            }
-            if (args[1] == ""hang"") {
-                File.WriteAllText(args[0] + "".ready"", ""ready"");
-                Thread.Sleep(Timeout.Infinite);
-            }
-            Console.WriteLine(""child output"");
-            Console.Error.WriteLine(""child error"");
-            File.WriteAllText(args[0] + "".ready"", ""ready"");
-            while (!File.Exists(args[0])) Thread.Sleep(10);
-            return int.Parse(args[1]);
-        } catch (Exception exception) {
-            Console.Error.WriteLine(exception);
-            return 99;
-        }
-    }
-}");
+            File.WriteAllText(source, "using System;\n" +
+                "using System.IO;\n" +
+                "using System.Threading;\n" +
+                "internal static class Child {\n" +
+                "    private static int Main(string[] args) {\n" +
+                "        try {\n" +
+                "            if (args[1] == \"gc\") return System.Runtime.GCSettings.IsServerGC ? 1 : 0;\n" +
+                "            if (args[1] == \"heartbeat\") {\n" +
+                "                for (int i = 0; i < 650; i++) { Console.WriteLine(\"step \" + i); Thread.Sleep(100); }\n" +
+                "                return 0;\n" +
+                "            }\n" +
+                "            if (args[1] == \"cpu\") {\n" +
+                "                var clock = System.Diagnostics.Stopwatch.StartNew();\n" +
+                "                while (clock.Elapsed.TotalSeconds < 2) { }\n" +
+                "                return 0;\n" +
+                "            }\n" +
+                "            if (args[1] == \"hang\") {\n" +
+                "                File.WriteAllText(args[0] + \".ready\", \"ready\");\n" +
+                "                Thread.Sleep(Timeout.Infinite);\n" +
+                "            }\n" +
+                "            Console.WriteLine(\"child output\");\n" +
+                "            Console.Error.WriteLine(\"child error\");\n" +
+                "            File.WriteAllText(args[0] + \".ready\", \"ready\");\n" +
+                "            while (!File.Exists(args[0])) Thread.Sleep(10);\n" +
+                "            return int.Parse(args[1]);\n" +
+                "        } catch (Exception exception) {\n" +
+                "            Console.Error.WriteLine(exception);\n" +
+                "            return 99;\n" +
+                "        }\n" +
+                "    }\n" +
+                "}");
             var response = Path.Combine(folder, "build.rsp");
             File.WriteAllLines(response, new[] { "-nologo", "-nostdlib", "-target:exe", "-out:" + Quote(child), Quote(source) }
                 .Concat(new[] { "System.Private.CoreLib.dll", "System.Runtime.dll", "System.Console.dll", "System.Threading.Thread.dll", "System.Diagnostics.Process.dll", "System.ComponentModel.Primitives.dll" }

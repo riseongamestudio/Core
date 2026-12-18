@@ -1,78 +1,122 @@
-"""Run the cross-pack generator regression against pinned repository revisions."""
+"""Execute cross-pack generator contracts against explicitly frozen inputs.
+
+Inputs are either pinned Git objects or files listed with their SHA256 in a frozen
+manifest. Neither route writes a source checkout or changes Git metadata.
+"""
 from pathlib import Path
-import argparse, hashlib, json, shutil, struct, subprocess, sys, tempfile
-ROOT = Path(__file__).resolve().parent
-DEFAULT_UNITY = Path(r"C:/Program Files/Unity/Hub/Editor/6000.3.19f1/Editor/Data")
-DEFAULT_NUGET = Path(r"C:/Users/NGDtuanh/.nuget/packages")
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import struct
+import subprocess
+import sys
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from unity67_dotnet import Unity67Sdk
+from process_progress import run_process
+
+DEFAULT_UNITY=Path('C:/Program Files/Unity/Hub/Editor/6000.7.0f1/Editor/Data')
+SPECS={
+ 'core':('core','Core/Generator~/RiseOnCoreGenerator.cs','Core/Runtime/Generator/RiseOnCoreGenerator.dll'),
+ 'core.pause':('core','Pause/Generator~/PauseGenerator.cs','Pause/Analyzer/RiseOnPauseGenerator.dll'),
+ 'bootstrap':('bootstrap','Generator~/BootGenerator.cs','Runtime/Analyzer/RiseOn.Bootstrap.Generator.dll'),
+ 'debug':('debug','Generator~/DebugGenerator.cs','Analyzer/RiseOnDebugGenerator.dll')}
+
+def sha(data): return hashlib.sha256(data).hexdigest()
+
+def snapshot(root, revision, relative, stage):
+    if not revision or not revision.strip(): raise ValueError('An explicit nonempty commit revision is required')
+    relative_path=Path(relative)
+    if relative_path.is_absolute() or '..' in relative_path.parts:
+        raise ValueError('Snapshot path must remain inside its stage')
+    root=Path(root).resolve()
+    def git(*args):
+        return subprocess.run(['git','-C',str(root),*args],check=True,capture_output=True,timeout=30,
+                              creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0).stdout
+    commit=git('rev-parse','--verify',revision+'^{commit}').decode().strip()
+    target=stage/root.name/relative
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_bytes(git('show',commit+':'+relative))
+    return target,commit
+
+def frozen(manifest,key,stage):
+    record=manifest[key]
+    path=Path(record['path']).resolve()
+    data=path.read_bytes()
+    if sha(data)!=record['sha256']: raise ValueError('Frozen input hash mismatch: '+key)
+    target=stage/key.replace('.','_')/path.name
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_bytes(data)
+    return target,{'path':str(path),'sha256':sha(data)}
 
 def managed(path):
     try:
-        data=path.read_bytes(); pe=struct.unpack_from("<I",data,0x3c)[0]; magic=struct.unpack_from("<H",data,pe+24)[0]
-        return magic in (0x10b,0x20b) and struct.unpack_from("<I",data,pe+24+(112 if magic==0x20b else 96)+112)[0] != 0
+        data=path.read_bytes(); pe=struct.unpack_from('<I',data,0x3c)[0]
+        magic=struct.unpack_from('<H',data,pe+24)[0]
+        return magic in (0x10b,0x20b) and struct.unpack_from('<I',data,pe+24+(112 if magic==0x20b else 96)+112)[0]!=0
     except (OSError,struct.error): return False
-
-def q(path): return '"'+str(path).replace('\\','/')+'"'
-def git(root,*args): return subprocess.run(['git','-C',str(root),*args],check=True,capture_output=True,text=True,timeout=30).stdout.strip()
-def snapshot(root, revision, relative, stage):
-    if not revision.strip(): raise ValueError('An explicit nonempty commit revision is required')
-    root=Path(root).resolve(); sha=git(root,'rev-parse','--verify',f'{revision}^{{commit}}')
-    target=stage/root.name/relative
-    target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_bytes(subprocess.run(['git','-C',str(root),'show',f'{sha}:{relative}'],check=True,capture_output=True,timeout=30).stdout)
-    return target,sha
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ('utils','bootstrapper','debug','achievement'):
-        p.add_argument(f'--{name}-root',required=True, type=Path); p.add_argument(f'--{name}-ref',required=True)
-    p.add_argument('--unity-data',type=Path,default=DEFAULT_UNITY); p.add_argument('--nuget-packages',type=Path,default=DEFAULT_NUGET)
-    p.add_argument('--mode', choices=('source','packaged'), default='packaged')
-    p.add_argument('--tooling-root', type=Path, required=True, help='UPM checkout containing dotnet_env and tooling_test_support')
-    p.add_argument('--receipt',type=Path,default=ROOT/'common_generator_test.receipt.json'); p.add_argument('--log',type=Path,default=ROOT/'common_generator_test.log')
-    a=p.parse_args(); unity=a.unity_data.resolve(); dotnet=unity/'NetCoreRuntime/dotnet.exe'; csc=unity/'DotNetSdkRoslyn/csc.dll'; config=unity/'DotNetSdkRoslyn/csc.runtimeconfig.json'; frameworks=list((unity/'NetCoreRuntime/shared/Microsoft.NETCore.App').iterdir())
-    if len(frameworks)!=1: raise SystemExit(f'expected one framework, found {frameworks}')
-    refs=[x for x in frameworks[0].glob('*.dll') if managed(x)]+[a.nuget_packages/'microsoft.codeanalysis.common/4.3.1/lib/netstandard2.0/Microsoft.CodeAnalysis.dll',a.nuget_packages/'microsoft.codeanalysis.csharp/4.3.1/lib/netstandard2.0/Microsoft.CodeAnalysis.CSharp.dll',a.nuget_packages/'system.collections.immutable/6.0.0/lib/netstandard2.0/System.Collections.Immutable.dll']
-    for x in [dotnet,csc,config,*refs]:
-        if not x.is_file(): raise SystemExit(f'missing compiler input: {x}')
-    a.receipt=a.receipt.resolve(); a.log=a.log.resolve(); a.receipt.parent.mkdir(parents=True,exist_ok=True); a.log.parent.mkdir(parents=True,exist_ok=True)
-    sys.path[:0] = [str(a.tooling_root/'tools'), str(a.tooling_root/'tests')]
-    from riseon.dotnet_process import dotnet_env
-    from tooling_test_support import guard_user_wide_state, finish_user_wide_guard
-    import unittest
-    guard=unittest.FunctionTestCase(lambda: None); guard_user_wide_state(guard)
-    env=dotnet_env(NUGET_PACKAGES=str(a.nuget_packages), DOTNET_CLI_HOME=str(a.receipt.parent/'dotnet-home'))
-    receipt={'command':['python',str(Path(__file__).resolve()),*sys.argv[1:]],'mode':a.mode,'sources':{},'status':'started'}
+    p.add_argument('--unity-data',type=Path,default=DEFAULT_UNITY)
+    p.add_argument('--frozen-inputs',type=Path)
+    for owner in ('core','bootstrap','debug','achievement'):
+        p.add_argument('--'+owner+'-root',type=Path); p.add_argument('--'+owner+'-ref')
+    p.add_argument('--mode',choices=('source','packaged'),default='packaged')
+    p.add_argument('--workdir',type=Path,required=True)
+    p.add_argument('--receipt',type=Path,required=True)
+    a=p.parse_args(); work=a.workdir.resolve(); repo=Path(__file__).resolve().parents[1]
+    if work==repo or repo in work.parents: p.error('Scratch must be outside the repository')
+    if work.exists() and any(work.iterdir()): p.error('Scratch must be empty')
+    work.mkdir(parents=True,exist_ok=True); sdk=Unity67Sdk(a.unity_data); env=sdk.environment(work)
+    manifest=json.loads(a.frozen_inputs.read_text(encoding='utf-8')) if a.frozen_inputs else None
+    receipt={'mode':a.mode,'status':'started','sources':{},'commands':[]}
     try:
-      with tempfile.TemporaryDirectory(prefix='g_linkfix_common_') as temp:
-        stage=Path(temp); specs=[('utils',a.utils_root,a.utils_ref,'Core/Generator~/RiseOnUtilsGenerator.cs'),('utils.pause',a.utils_root,a.utils_ref,'Pause/Generator~/PauseGenerator.cs'),('bootstrapper',a.bootstrapper_root,a.bootstrapper_ref,'Generator~/BootGenerator.cs'),('debug',a.debug_root,a.debug_ref,'Generator~/DebugGenerator.cs')]; sources=[]
-        for name,root,ref,rel in specs:
-            src,sha=snapshot(root,ref,rel,stage); sources.append(src); receipt['sources'][name]={'root':str(Path(root).resolve()),'revision':ref or 'HEAD','sha':sha,'path':rel}
-        binary_specs=[('utils',a.utils_root,a.utils_ref,'Core/Runtime/Generator/RiseOnUtilsGenerator.dll'),('utils.pause',a.utils_root,a.utils_ref,'Pause/Analyzer/RiseOnPauseGenerator.dll'),('bootstrapper',a.bootstrapper_root,a.bootstrapper_ref,'Runtime/Analyzer/RiseOn.Bootstrap.Generator.dll'),('debug',a.debug_root,a.debug_ref,'Analyzer/RiseOnDebugGenerator.dll')]
-        binaries=[]
-        for name,root,ref,rel in binary_specs:
-            binary,sha=snapshot(root,ref,rel,stage); binaries.append(binary)
-            receipt['sources'][name]['binary_sha256']=hashlib.sha256(binary.read_bytes()).hexdigest()
-        cloud,sha=snapshot(a.achievement_root,a.achievement_ref,'Cloud/Editor/Generation/CloudArtifacts.cs',stage); text=cloud.read_text(encoding='utf-8-sig'); receipt['sources']['achievement.cloud']={'root':str(a.achievement_root.resolve()),'revision':a.achievement_ref or 'HEAD','sha':sha,'path':'Cloud/Editor/Generation/CloudArtifacts.cs','static_attribute_check':'pass' if 'AlwaysLinkAssembly' not in text else 'fail'}
-        if 'AlwaysLinkAssembly' in text: raise RuntimeError('Achievement.Cloud codegen still emits AlwaysLinkAssembly')
-        harness,_=snapshot(a.utils_root,a.utils_ref,'tools/common_generator_test.cs',stage)
-        receipt['harness_sha256']=hashlib.sha256(harness.read_bytes()).hexdigest()
-        out=stage/'common_generator_test.dll'; rsp=stage/'common_generator_test.rsp'; rsp.write_text('\n'.join(['-nologo','-nostdlib','-target:exe','-langversion:9',f'-out:{q(out)}',*[f'-reference:{q(x)}' for x in refs],q(harness),*([f'-reference:{q(x)}' for x in binaries] if a.mode=='packaged' else [q(x) for x in sources])]),encoding='utf-8')
-        comp=subprocess.run([str(dotnet),'exec',str(csc),f'@{rsp}'],capture_output=True,text=True,timeout=600,env=env); run=None
-        if comp.returncode==0:
-            shutil.copyfile(config,out.with_suffix('.runtimeconfig.json'))
-            for ref in refs[-3:]: shutil.copyfile(ref,stage/ref.name)
-            if a.mode=='packaged':
-                for binary in binaries: shutil.copyfile(binary,stage/binary.name)
-            run=subprocess.run([str(dotnet),str(out)],capture_output=True,text=True,timeout=600,env=env)
-        output=comp.stdout+comp.stderr+((run.stdout+run.stderr) if run else ''); a.log.write_text(output,encoding='utf-8'); receipt.update({'compile_exit':comp.returncode,'run_exit':None if run is None else run.returncode,'output':output})
-        if comp.returncode: receipt['status']='compile_failed'; return comp.returncode
-        if run is None or run.returncode: receipt['status']='run_failed'; return 1 if run is None else run.returncode
-        receipt['status']='passed'; print(output,end=''); return 0
-    except Exception as exc:
-      receipt.update({'status':'error','error':repr(exc)}); raise
+        def input_file(key,owner,relative):
+            if manifest is not None:
+                path,info=frozen(manifest,key,work/'inputs')
+            else:
+                root=getattr(a,owner+'_root'); revision=getattr(a,owner+'_ref')
+                if root is None or revision is None: raise ValueError('Pinned roots/refs required without --frozen-inputs')
+                path,commit=snapshot(root,revision,relative,work/'inputs')
+                info={'root':str(root),'commit':commit,'relative':relative,'sha256':sha(path.read_bytes())}
+            receipt['sources'][key]=info; return path
+        sources=[]; binaries=[]
+        for key,(owner,source,binary) in SPECS.items():
+            sources.append(input_file(key+'.source',owner,source))
+            binaries.append(input_file(key+'.binary',owner,binary))
+        cloud=input_file('achievement.cloud','achievement','Cloud/Editor/Generation/CloudArtifacts.cs')
+        if 'AlwaysLinkAssembly' in cloud.read_text(encoding='utf-8-sig'): raise ValueError('Achievement.Cloud still emits AlwaysLinkAssembly')
+        harness=Path(__file__).with_name('common_generator_test.cs')
+        receipt['harness_sha256']=sha(harness.read_bytes())
+        references=[path for path in sdk.framework.glob('*.dll') if managed(path)]
+        roslyn=[sdk.compiler/'Microsoft.CodeAnalysis.dll',sdk.compiler/'Microsoft.CodeAnalysis.CSharp.dll']
+        references+=roslyn
+        def q(path): return '"'+str(path).replace('\\','/')+'"'
+        output=work/'common_generator_test.dll'; response=work/'compile.rsp'
+        lines=['-nologo','-nostdlib','-target:exe','-langversion:9','-out:'+q(output)]
+        lines+=['-reference:'+q(path) for path in references]
+        lines+=[q(harness)]
+        lines+=['-reference:'+q(path) for path in binaries] if a.mode=='packaged' else [q(path) for path in sources]
+        response.write_text('\n'.join(lines),encoding='utf-8')
+        def run(command,label):
+            result=run_process(list(map(str,command)),env=env,capture_output=True)
+            (work/(label+'.log')).write_bytes(result.stdout+result.stderr)
+            receipt['commands'].append({'label':label,'command':list(map(str,command)),'exit':result.returncode})
+            if result.returncode: raise RuntimeError(label+' failed; see '+str(work/(label+'.log')))
+        run([sdk.dotnet,'exec',sdk.compiler/'csc.dll','-noconfig','@'+str(response)],'compile')
+        shutil.copyfile(sdk.compiler/'csc.runtimeconfig.json',output.with_suffix('.runtimeconfig.json'))
+        for ref in roslyn: shutil.copyfile(ref,work/ref.name)
+        if a.mode=='packaged':
+            for binary in binaries: shutil.copyfile(binary,work/binary.name)
+        run([sdk.dotnet,output],'execute')
+        receipt['status']='passed'; print((work/'execute.log').read_text(encoding='utf-8')); return 0
+    except Exception as error:
+        receipt.update(status='failed',error=repr(error)); raise
     finally:
-      receipt['user_wide_guard']=finish_user_wide_guard(guard)
-      if not receipt['user_wide_guard']['ok']: receipt['status']='guard_failed'
-      a.receipt.write_text(json.dumps(receipt,ensure_ascii=False,indent=2),encoding='utf-8')
-      if not receipt['user_wide_guard']['ok']: raise RuntimeError('User-wide state guard failed')
+        a.receipt.parent.mkdir(parents=True,exist_ok=True)
+        a.receipt.write_text(json.dumps(receipt,indent=2),encoding='utf-8')
+
 if __name__=='__main__': raise SystemExit(main())

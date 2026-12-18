@@ -7,8 +7,8 @@ from test_pack_contract import check_csharp, check_document, check_manifest
 
 class ContractChecks(unittest.TestCase):
     def test_package_identity_comes_from_manifest_values(self):
-        for repo, directory, name in [('Utils', 'Core', 'com.riseon.core'), ('Utils', 'Pause', 'com.riseon.core.pause'),
-                                      ('Bootstrapper', '', 'com.riseon.bootstrap'), ('Debug', '', 'com.riseon.debug'),
+        for repo, directory, name in [('Core', 'Core', 'com.riseon.core'), ('Core', 'Pause', 'com.riseon.core.pause'),
+                                      ('Bootstrap', '', 'com.riseon.bootstrap'), ('Debug', '', 'com.riseon.debug'),
                                       ('Achievement', 'Cloud', 'com.riseon.achievement.cloud')]:
             tag = name + '/1.2.3' if directory else 'v1.2.3'
             prefix = f'https://github.com/riseongamestudio/{repo}/blob/'

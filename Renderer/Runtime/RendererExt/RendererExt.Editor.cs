@@ -9,7 +9,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 
 namespace RiseOn.Core.Renderer {
-    public partial class RendererExt<TRenderer> where TRenderer : Renderer {
+    public partial class RendererExt<TRenderer> where TRenderer : UnityEngine.Renderer {
         private UnityEditor.Editor rdrEditor;
         private TRenderer blockedRenderer;
         private HideFlags addedTransformFlags;
@@ -46,17 +46,17 @@ namespace RiseOn.Core.Renderer {
             }
 
             if (invalidTargets.Count > 0) {
-                var message = isSingle ? $"No {nameof(Renderer)} is set." : $"{invalidTargets.Count} objects have no {nameof(Renderer)}.";
-                if (HelpBoxUtils.Draw(message, MessageType.Error, new GUIContent(isSingle ? "Create" : $"Create {invalidTargets.Count}"))) {
+                var message = isSingle ? $"No {nameof(UnityEngine.Renderer)} is set." : $"{invalidTargets.Count} objects have no {nameof(UnityEngine.Renderer)}.";
+                if (HelpBoxUtility.Draw(message, MessageType.Error, new GUIContent(isSingle ? "Create" : $"Create {invalidTargets.Count}"))) {
                     foreach (var invalidTarget in invalidTargets) invalidTarget.CreateRenderer();
                 }
             }
 
             if (indirectTargets.Count > 0) {
                 var message = isSingle
-                    ? $"The {nameof(Renderer)} is not a direct child of this object, which it needs to be to work."
-                    : $"{indirectTargets.Count} {nameof(Renderer)}s are not direct children of their objects, which they need to be to work.";
-                if (HelpBoxUtils.Draw(message, MessageType.Warning, new GUIContent(isSingle ? "Make it a child" : $"Fix {indirectTargets.Count}"))) {
+                    ? $"The {nameof(UnityEngine.Renderer)} is not a direct child of this object, which it needs to be to work."
+                    : $"{indirectTargets.Count} {nameof(UnityEngine.Renderer)}s are not direct children of their objects, which they need to be to work.";
+                if (HelpBoxUtility.Draw(message, MessageType.Warning, new GUIContent(isSingle ? "Make it a child" : $"Fix {indirectTargets.Count}"))) {
                     foreach (var indirectTarget in indirectTargets) indirectTarget.SetParentRdrThenUpdate(resetScale: false);
                 }
             }

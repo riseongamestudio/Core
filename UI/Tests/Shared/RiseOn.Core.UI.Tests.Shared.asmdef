@@ -1,9 +1,10 @@
 {
-  "name": "RiseOn.Core.UI.Tests.Shared",
-  "rootNamespace": "RiseOn.Core.UI.Tests.Shared",
+  "name": "RiseOn.Core.UI.Tests.PlayMode",
+  "rootNamespace": "RiseOn.Core.UI.Tests.PlayMode",
   "references": [
     "RiseOn.Core.UI",
-    "Unity.ugui"
+    "RiseOn.Core",
+    "UnityEngine.UI"
   ],
   "includePlatforms": [],
   "defineConstraints": [

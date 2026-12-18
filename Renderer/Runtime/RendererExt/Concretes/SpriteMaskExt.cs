@@ -49,7 +49,7 @@ namespace RiseOn.Core.Renderer {
             Rdr.transform.RecordForUndo();
             Rdr.transform.localScale = RdrNomLocScale;
             UpdateRdrPosFromPivot();
-            UndoUtils.MarkDirty(this, Rdr.transform);
+            UndoUtility.MarkDirty(this, Rdr.transform);
         }
 
         protected override Vector3 RdrNomLocScale => new(

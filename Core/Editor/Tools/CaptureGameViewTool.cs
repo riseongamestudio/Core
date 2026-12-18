@@ -6,9 +6,7 @@ using Random = UnityEngine.Random;
 
 namespace RiseOn.Core.Editor {
     internal static class CaptureGameViewTool {
-#if !RISEON_UTILITY_CAPTURE_MENU
         [MenuItem("RiseOn/Tools/Capture Game View &#c", priority = 2000)]
-#endif
         private static void CaptureGameView(MenuCommand cmd) {
             string storePath = EditorUtility.SaveFilePanel(
                 title: "Save Unity Screenshot"

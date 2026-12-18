@@ -9,8 +9,9 @@ using UnityEngine;
 
 namespace RiseOn.Core.Pause.Tests {
     public class PauseTests {
-        private float timeScale;
-        private bool audioPause;
+        // UTF serializes the fixture when pending compilation reloads the domain.
+        [SerializeField] private float timeScale;
+        [SerializeField] private bool audioPause;
 
         [SetUp]
         public void SetUp() {
@@ -167,25 +168,59 @@ namespace RiseOn.Core.Pause.Tests {
         }
 
 
+        private sealed class PlayBoundaries {
+            internal int enteredPlay;
+            internal int enteredEdit;
+
+            internal void Observe(PlayModeStateChange state) {
+                if (state is PlayModeStateChange.EnteredPlayMode) ++enteredPlay;
+                if (state is PlayModeStateChange.EnteredEditMode) ++enteredEdit;
+            }
+        }
+
         [UnityTest]
         public IEnumerator RealPlaySessionsResetWhenDomainReloadIsDisabled() {
+            // Earlier EditMode tests can leave a script reload pending behind UTF's reload lock.
+            // Consume it before saving options or subscribing to either Play session.
+            if (EditorApplication.isCompiling) yield return new WaitForDomainReload();
+            Assert.That(EditorApplication.isCompiling, Is.False, "Script compilation is still pending before Play.");
+            Assert.That(EditorUtility.scriptCompilationFailed, Is.False, "Script compilation failed before Play.");
+
             bool enabled = EditorSettings.enterPlayModeOptionsEnabled;
             var options = EditorSettings.enterPlayModeOptions;
-            EditorSettings.enterPlayModeOptionsEnabled = true;
-            EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+            var boundaries = new PlayBoundaries();
+            EditorApplication.playModeStateChanged += boundaries.Observe;
             try {
-                yield return new EnterPlayMode();
+                EditorSettings.enterPlayModeOptionsEnabled = true;
+                EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+                yield return new EnterPlayMode(false);
+                var deadline = EditorApplication.timeSinceStartup + 10;
+                while (boundaries.enteredPlay < 1 && EditorApplication.timeSinceStartup < deadline) yield return null;
+                Assert.That(boundaries.enteredPlay, Is.EqualTo(1), "First Play entry did not complete.");
+                Assert.That(EditorApplication.isPlaying, Is.True);
                 var oldGame = IGameplayPauseHandler.Pause();
                 var oldAudio = IAudioPauseHandler.Pause();
                 yield return new ExitPlayMode();
+                deadline = EditorApplication.timeSinceStartup + 10;
+                while (boundaries.enteredEdit < 1 && EditorApplication.timeSinceStartup < deadline) yield return null;
+                Assert.That(boundaries.enteredEdit, Is.EqualTo(1), "First Play exit did not complete.");
                 Assert.That(IGameplayPauseHandler.IsPaused || IAudioPauseHandler.IsPaused, Is.False);
-                yield return new EnterPlayMode();
+                yield return new EnterPlayMode(false);
+                deadline = EditorApplication.timeSinceStartup + 10;
+                while (boundaries.enteredPlay < 2 && EditorApplication.timeSinceStartup < deadline) yield return null;
+                Assert.That(boundaries.enteredPlay, Is.EqualTo(2), "Second Play entry did not complete.");
+                Assert.That(EditorApplication.isPlaying, Is.True);
                 using (IGameplayPauseHandler.Pause()) using (IAudioPauseHandler.Pause()) {
                     oldGame.Dispose(); oldAudio.Dispose();
                     Assert.That(IGameplayPauseHandler.IsPaused && IAudioPauseHandler.IsPaused, Is.True);
                 }
                 yield return new ExitPlayMode();
+                deadline = EditorApplication.timeSinceStartup + 10;
+                while (boundaries.enteredEdit < 2 && EditorApplication.timeSinceStartup < deadline) yield return null;
+                Assert.That(boundaries.enteredEdit, Is.EqualTo(2), "Second Play exit did not complete.");
+                Assert.That(IGameplayPauseHandler.IsPaused || IAudioPauseHandler.IsPaused, Is.False);
             } finally {
+                EditorApplication.playModeStateChanged -= boundaries.Observe;
                 EditorSettings.enterPlayModeOptionsEnabled = enabled;
                 EditorSettings.enterPlayModeOptions = options;
             }

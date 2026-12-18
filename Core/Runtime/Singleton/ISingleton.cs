@@ -1,6 +1,6 @@
 ﻿namespace RiseOn.Core {
     public interface ISingleton<T> where T : class, ISingleton<T> {
-        /// <summary>Called by the Utils source generator to register this singleton key.</summary>
+        /// <summary>Called by the Core source generator to register this singleton key.</summary>
         public static void RegisterGenerated() {
             SingletonHub.AddType<T>();
         }

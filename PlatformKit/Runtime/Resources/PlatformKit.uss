@@ -1,0 +1,22 @@
+.platform-sheet__toolbar, .platform-list-sheet__toolbar { flex-direction: row; align-items: center; min-height: 48px; }
+.platform-sheet__toolbar #page { flex-grow: 1; }
+.platform-sheet #content { flex-grow: 1; padding: 16px; }
+.platform-list-sheet { min-height: 240px; }
+.platform-list-sheet .unity-list-view { flex-grow: 1; min-height: 176px; }
+.platform-list-sheet__self { background-color: rgba(75, 93, 139, 0.16); border-left-width: 3px; border-left-color: rgb(75, 93, 139); }
+.platform-banner__title { -unity-font-style: bold; }
+.platform-banner #safe-area { padding: 8px 16px; }
+.platform-banner #text { flex-shrink: 1; }
+.platform-banner Label { white-space: normal; }
+.platform-alert .unity-button { border-width: 0; margin: 0; padding: 0; background-color: rgba(0, 0, 0, 0.12); color: rgb(0, 0, 0); }
+.platform-alert--dark .unity-button { background-color: rgba(255, 255, 255, 0.16); color: rgb(255, 255, 255); }
+.platform-alert--android .unity-button { background-color: transparent; color: rgb(75, 93, 139); }
+.platform-alert--android.platform-alert--dark .unity-button { color: rgb(182, 196, 255); }
+.platform-sheet__toolbar .unity-button, .platform-list-sheet__toolbar .unity-button { min-height: 44px; border-radius: 22px; border-width: 0; margin: 4px; padding: 4px 12px; }
+.platform-list-sheet__toolbar .platform-list-sheet__active-scope { background-color: rgb(75, 93, 139); color: white; }
+
+.platform-sheet, .platform-list-sheet, .platform-banner { font-size: 15px; }
+.platform-banner__title, .platform-sheet #page { font-size: 17px; }
+.platform-sheet__toolbar .unity-button, .platform-list-sheet__toolbar .unity-button { color: rgb(48, 50, 58); background-color: rgba(0, 0, 0, 0.12); }
+.platform-surface--dark .platform-sheet__toolbar .unity-button, .platform-surface--dark .platform-list-sheet__toolbar .unity-button { color: white; background-color: rgba(255, 255, 255, 0.16); }
+.platform-list-sheet__toolbar .platform-list-sheet__active-scope, .platform-surface--dark .platform-list-sheet__toolbar .platform-list-sheet__active-scope { background-color: rgb(75, 93, 139); color: white; }

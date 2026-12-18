@@ -97,11 +97,7 @@ namespace RiseOn.Core.Editor {
             static string GetContextKey(EnumLabelAttributeDrawer context, Object target) {
                 var globalObjectId = GlobalObjectId.GetGlobalObjectIdSlow(target);
                 var targetKey = globalObjectId.targetObjectId is 0
-#if UNITY_6000_7_OR_NEWER
                     ? target.GetEntityId().ToString()
-#else
-                    ? target.GetInstanceID().ToString()
-#endif
                     : globalObjectId.ToString();
 
                 return $"{ContextKeyPrefix}|{targetKey}|{context.Property.UnityPropertyPath}";
@@ -208,7 +204,7 @@ namespace RiseOn.Core.Editor {
                         GUIUtility.hotControl = controlId;
 
                         currentEvent.Use();
-                        RepaintUtils.Request();
+                        RepaintUtility.Request();
                         return;
                     }
 
@@ -274,7 +270,7 @@ namespace RiseOn.Core.Editor {
 
                         static void ClearSelectedEnumType(EnumLabelAttributeDrawer context) {
                             if (SetSelectedEnumTypeName(context, string.Empty, ClearEnumTypeUndoName)) {
-                                RepaintUtils.Request();
+                                RepaintUtility.Request();
                             }
                         }
 
@@ -283,7 +279,7 @@ namespace RiseOn.Core.Editor {
                             if (defaultEnumTypeName == null) return;
 
                             if (SetSelectedEnumTypeName(context, defaultEnumTypeName, ResetEnumTypeUndoName)) {
-                                RepaintUtils.Request();
+                                RepaintUtility.Request();
                             }
                         }
                     }
@@ -294,7 +290,7 @@ namespace RiseOn.Core.Editor {
 
                     var selectedTypeName = selectedType.AssemblyQualifiedName;
                     if (SetSelectedEnumTypeName(context, selectedTypeName, ChangeEnumTypeUndoName)) {
-                        RepaintUtils.Request();
+                        RepaintUtility.Request();
                     }
                 }
             }
@@ -326,11 +322,11 @@ namespace RiseOn.Core.Editor {
 
                 var enumNames = Enum.GetNames(enumType);
                 if (context.Property.Children.Count != enumNames.Length) {
-                    HelpBoxUtils.Draw($"Array size ({context.Property.Children.Count}) does not match {enumType.Name} value count ({enumNames.Length}).", MessageType.Warning);
+                    HelpBoxUtility.Draw($"Array size ({context.Property.Children.Count}) does not match {enumType.Name} value count ({enumNames.Length}).", MessageType.Warning);
                 }
 
                 if (!HasSequentialValues(enumType)) {
-                    HelpBoxUtils.Draw($"{enumType.Name} values must start at 0 and be sequential to match array indexes.", MessageType.Warning);
+                    HelpBoxUtility.Draw($"{enumType.Name} values must start at 0 and be sequential to match array indexes.", MessageType.Warning);
                 }
 
                 static bool HasSequentialValues(Type enumType) {

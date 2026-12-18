@@ -10,6 +10,18 @@ namespace RiseOn.Core.Tests {
     public enum CodeRenameNameofFixture { Max }
 
     public sealed class CodeRenameSnapshotTests {
+        [TestCase(UnityEngine.RuntimePlatform.WindowsEditor, "", "dotnet.exe")]
+        [TestCase(UnityEngine.RuntimePlatform.LinuxEditor, "", "dotnet")]
+        [TestCase(UnityEngine.RuntimePlatform.OSXEditor, "Resources/Scripting", "dotnet")]
+        public void BundledScriptingUsesTheEditorPlatformRoot(UnityEngine.RuntimePlatform platform, string relative, string executable) {
+            var contents = Path.Combine("Editor", "Contents");
+            var scripting = CodeRename.BundledScripting(contents, platform);
+            var root = relative.Length is 0 ? contents : Path.Combine(contents, relative);
+            Assert.That(scripting.Root, Is.EqualTo(root));
+            Assert.That(scripting.Dotnet, Is.EqualTo(Path.Combine(root, "DotNetSdk", executable)));
+            Assert.Throws<PlatformNotSupportedException>(() => CodeRename.BundledScripting(contents, UnityEngine.RuntimePlatform.OSXPlayer));
+        }
+
         [Test]
         public void AcceptWithoutAPendingInverseDoesNotRequireItsFolder() {
             var folder = "Library/RiseOn/NoInverse_" + Guid.NewGuid().ToString("N");

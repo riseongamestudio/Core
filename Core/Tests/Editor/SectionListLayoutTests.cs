@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
 using RiseOn.Core.Editor;
@@ -12,11 +12,11 @@ using UnityEngine.TestTools;
 namespace RiseOn.Core.Tests {
     public sealed class SectionListLayoutTests {
         [UnityTest]
-        public IEnumerator EmptyListKeepsItsHeaderAndAddSurface([Values(false, true)] bool named) {
+        public IEnumerator EmptyListKeepsItsHeaderAndAddSurface([Values(false, true)] bool named, [Values(0, 2)] int indent) {
             var value = new SectionListLayoutValue();
             var window = ScriptableObject.CreateInstance<SectionListLayoutWindow>();
             try {
-                window.Initialize(value, named);
+                window.Initialize(value, named, indent);
                 window.position = new Rect(-30000, -30000, 480, 300);
                 window.ShowPopup();
                 yield return Repaint(window);
@@ -45,10 +45,11 @@ namespace RiseOn.Core.Tests {
         }
 
         [UnityTest]
-        public IEnumerator EmptyStringSectionCannotFoldButKeepsAddAndValueColumns([Values(false, true)] bool hierarchy) {
+        public IEnumerator EmptyStringSectionCannotFoldButKeepsAddAndValueColumns([Values(false, true)] bool hierarchy, [Values(0, 2)] int indent) {
             var window = ScriptableObject.CreateInstance<SectionStringListLayoutWindow>();
             window.Key = "RiseOn.Core.Tests.EmptySection." + System.Guid.NewGuid().ToString("N");
             window.Hierarchy = hierarchy;
+            window.Indent = indent;
             SessionState.SetBool(window.Key, false);
             try {
                 window.position = new Rect(-30000, -30000, 480, 300);
@@ -61,6 +62,7 @@ namespace RiseOn.Core.Tests {
                 Assert.That(window.Folds, Is.Zero, "Opening empty content is not a user fold callback.");
                 Assert.That(window.WidthAfter, Is.EqualTo(150), "The caller label width survives an arrowless section.");
                 Assert.That(window.HierarchyAfter, Is.EqualTo(hierarchy));
+                Assert.That(window.IndentAfter, Is.EqualTo(indent), "Header drawing restores the caller indent.");
                 Click(window, new Vector2(empty.x + Section.Inset + 6, empty.center.y));
                 Click(window, new Vector2(empty.x + 50, empty.center.y));
                 yield return RepaintString();
@@ -118,8 +120,10 @@ namespace RiseOn.Core.Tests {
         internal InspectorProperty Property;
         internal Rect Bounds;
         internal int Repaints;
+        private int indent;
 
-        internal void Initialize(SectionListLayoutValue value, bool named) {
+        internal void Initialize(SectionListLayoutValue value, bool named, int indent) {
+            this.indent = indent;
             tree = PropertyTree.Create(value);
             Property = tree.RootProperty.Children[named ? nameof(value.named) : nameof(value.plain)];
         }
@@ -127,6 +131,7 @@ namespace RiseOn.Core.Tests {
         private void OnGUI() {
             if (tree == null) return;
             EditorGUIUtility.hierarchyMode = false;
+            EditorGUI.indentLevel = indent;
             tree.BeginDraw(false);
             try {
                 Property.Draw(new GUIContent("Items"));
@@ -144,13 +149,14 @@ namespace RiseOn.Core.Tests {
     internal sealed class SectionStringListLayoutWindow : EditorWindow {
         internal string Key;
         internal bool Hierarchy, Open, BodyDrawn, HierarchyAfter;
-        internal int Count, Folds, Repaints;
+        internal int Count, Folds, Repaints, Indent, IndentAfter;
         internal Rect Bar, Value;
         internal float WidthAfter;
 
         private void OnGUI() {
             if (Key == null) return;
             EditorGUIUtility.hierarchyMode = Hierarchy;
+            EditorGUI.indentLevel = Indent;
             EditorGUIUtility.labelWidth = 150;
             using (var section = Section.Foldout(Key, "Items", open: false, buttons: 1, padded: false, barValue: true,
                        onFold: (_, _) => Folds++, showArrow: Count > 0)) {
@@ -168,6 +174,7 @@ namespace RiseOn.Core.Tests {
             }
             WidthAfter = EditorGUIUtility.labelWidth;
             HierarchyAfter = EditorGUIUtility.hierarchyMode;
+            IndentAfter = EditorGUI.indentLevel;
             if (Event.current.type == EventType.Repaint) Repaints++;
         }
     }

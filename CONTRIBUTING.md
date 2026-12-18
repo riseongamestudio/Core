@@ -1,14 +1,18 @@
-# Contribute to Utils
+# Contributing to Core
 
-Author and reviewer read [RiseOn rule revision 1]( https://github.com/riseongamestudio/upm/blob/c4475601e87beb0143206e290fda1cf3bd292650/CONTRIBUTING.md ). Launcher, lint and release battery maintainer at same SHA `03ec0b0559f2f6798a8b960cd391ce519b5f9226` ; Only update SHA and digest after reviewing diff tooling.
+Authors and reviewers follow the [RiseOn contribution rules](https://github.com/riseongamestudio/upm/blob/3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1/CONTRIBUTING.md). The launcher, lint workflow and release workflow are pinned to `3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1`. Update the SHA and bundle digest together through the official `update-tooling` command after reviewing the tooling diff.
 
-The author uses Python 3.11+, calls `python tools/riseon.py bootstrap` , then installs requirements in the returned command path. Launcher checks SHA/digest before running; People who have a UPM clone with the correct revision can use `--tooling-root <clone-upm>`. The integrator checks the bootstrap from the new cache-free copy and checks the battery is present on the remote before accepting the CI.
+Use Python 3.11 or newer. Run `python tools/riseon.py bootstrap`, then install the requirements at the path it reports. The launcher verifies its tooling SHA and bundle digest before delegation. A matching verified UPM checkout can be supplied with the launcher's `--tooling-root` option. Integration acceptance includes a fresh bootstrap without a pre-existing cache and a public tooling-pin check.
 
 ```text
 python tools/riseon.py check --all --worktree --repository riseongamestudio/Core
 python tools/riseon.py check --all --ref HEAD --repository riseongamestudio/Core
 ```
 
-The author records the behavior and migration in `[Unreleased]` , checking links, dependencies, C# bytes BOM/CRLF/no last newline and keeping the existing GUID. Reviewer checks Unity log without Odin and with Odin Editor/Android/iOS on [new sandbox]( https://github.com/riseongamestudio/upm/blob/c4475601e87beb0143206e290fda1cf3bd292650/docs/sandbox.md ); UI/native editors add targeted images, actions, or builds/devices. Lint does not replace these tests.
+Record behavior and migration changes under `[Unreleased]`. Check links, dependencies and C# source bytes: UTF-8 BOM, CRLF and no final newline. Preserve existing asset GUIDs. Reviewers inspect actual no-Odin and with-Odin Editor, Android and iOS results from the [sandbox](https://github.com/riseongamestudio/upm/blob/3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1/docs/sandbox.md). UI and native changes require the relevant rendered images, interaction or build/device proof. Static lint does not replace those checks.
 
-The releaser follows [release procedure]( https://github.com/riseongamestudio/upm/blob/c4475601e87beb0143206e290fda1cf3bd292650/docs/standards/release.md ); Commit code first, check closure dependencies and use dry-run before remote operations are allowed by the project owner. Workflow lint only reads the repo, does not receive secrets. Archive launcher type, workflow and tooling configuration using export-ignore.
+Follow the [release process](https://github.com/riseongamestudio/upm/blob/3e7b6ad00d5cec42a6cc8aeae0413d229fa3d0d1/docs/standards/release.md): commit the source, verify dependency closure and perform a dry-run before authorized remote operations. Lint reads the repository without publication secrets. The release archive excludes launcher, workflows and tooling configuration through export-ignore; source reconciliation must preserve these files even though they are absent from that archive.
+
+Before accepting AI identity changes, run the read-only offline gate:
+`python -B tools/check_ai_names.py --project <project> --core-source .`.
+Exit 2 withholds full closure when a resolved owner source is unavailable.

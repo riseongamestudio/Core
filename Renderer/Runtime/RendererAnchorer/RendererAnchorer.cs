@@ -6,7 +6,7 @@ using Sirenix.OdinInspector;
 namespace RiseOn.Core.Renderer {
     [ExecuteAlways]
     [HideMonoScript]
-    public abstract class RendererAnchorer<TRenderer> : MonoBehaviour where TRenderer : Renderer {
+    public abstract class RendererAnchorer<TRenderer> : MonoBehaviour where TRenderer : UnityEngine.Renderer {
         #region PROPERTIES
 
         [SerializeField]

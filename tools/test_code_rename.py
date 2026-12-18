@@ -13,9 +13,10 @@ import subprocess
 import sys
 
 
-# Share process supervision with the Utils maintenance tools, including under Python -I.
+# Share process supervision with the Core maintenance tools, including under Python -I.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from process_progress import run_process
+from unity67_dotnet import Unity67Sdk
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -30,9 +31,11 @@ def main():
         parser.error('The scratch directory must be outside the repo.')
     folder.mkdir(parents=True, exist_ok=True)
     unity = args.unity_data
-    dotnet = unity / 'NetCoreRuntime' / ('dotnet.exe' if sys.platform == 'win32' else 'dotnet')
-    compiler = unity / 'DotNetSdkRoslyn'
-    framework, = (unity / 'NetCoreRuntime/shared/Microsoft.NETCore.App').iterdir()
+    sdk = Unity67Sdk(unity)
+    os.environ.update(sdk.environment(folder))
+    dotnet = sdk.dotnet
+    compiler = sdk.compiler
+    framework = sdk.framework
     commands = []
     environment = os.environ.copy()
     environment["DOTNET_gcServer"] = "0"

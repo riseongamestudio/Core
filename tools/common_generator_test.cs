@@ -70,7 +70,7 @@ namespace RiseOn.Debug {
             foreach (var editor in new[] { false, true }) foreach (var linked in new[] { false, true }) {
                 for (var mask = 1; mask < 16; ++mask) Verify(mask, editor, linked);
             }
-            Reject(() => Verify(15, true, false, omitUtils: true), "missing generator registration");
+            Reject(() => Verify(15, true, false, omitCore: true), "missing generator registration");
             Reject(() => Verify(15, true, true, duplicateLink: true), "duplicate linker policy");
             Reject(() => Verify(15, true, false, invalidCode: true), "invalid generated compilation");
             Console.WriteLine("PASS: 60 compiled/emitted/executed combinations; 3 negative controls rejected");
@@ -78,7 +78,7 @@ namespace RiseOn.Debug {
         } catch (Exception error) { Console.Error.WriteLine(error); return 1; }
     }
 
-    private static void Verify(int mask, bool editor, bool linked, bool omitUtils = false, bool duplicateLink = false, bool invalidCode = false) {
+    private static void Verify(int mask, bool editor, bool linked, bool omitCore = false, bool duplicateLink = false, bool invalidCode = false) {
         var parse = new CSharpParseOptions(LanguageVersion.CSharp9, preprocessorSymbols: editor ? new[] { "UNITY_EDITOR" } : new[] { "DEBUG_TOOLS", "DEBUG_BUILD_TESTER", "DEBUG_REQUEST_ADAPTER" });
         var trees = new[] { CSharpSyntaxTree.ParseText(Contracts, parse) }.Concat(consumers.Where((_, index) => (mask & (1 << index)) != 0).Select(source => CSharpSyntaxTree.ParseText(source, parse))).ToList();
         const string Link = "[assembly: global::UnityEngine.Scripting.AlwaysLinkAssembly]";
@@ -86,8 +86,8 @@ namespace RiseOn.Debug {
         if (duplicateLink) trees.Add(CSharpSyntaxTree.ParseText(Link, parse));
         if (invalidCode) trees.Add(CSharpSyntaxTree.ParseText("class Broken { Missing value; }", parse));
         var input = CSharpCompilation.Create("Consumer" + ++sequence, trees, references, new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
-        var generators = new ISourceGenerator[] { new RiseOnUtilsGenerator(), new PauseGenerator(), new BootGenerator(), new DebugGenerator() };
-        GeneratorDriver driver = CSharpGeneratorDriver.Create(omitUtils ? generators.Skip(1) : generators, parseOptions: parse);
+        var generators = new ISourceGenerator[] { new RiseOnCoreGenerator(), new PauseGenerator(), new BootGenerator(), new DebugGenerator() };
+        GeneratorDriver driver = CSharpGeneratorDriver.Create(omitCore ? generators.Skip(1) : generators, parseOptions: parse);
         driver = driver.RunGeneratorsAndUpdateCompilation(input, out var output, out var diagnostics);
         var errors = diagnostics.Concat(output.GetDiagnostics()).Where(error => error.Severity == DiagnosticSeverity.Error).ToArray();
         if (errors.Length != 0) throw new InvalidOperationException(string.Join("\n", errors.Select(error => error.ToString())));
@@ -96,7 +96,10 @@ namespace RiseOn.Debug {
         if (!emitted.Success) throw new InvalidOperationException(string.Join("\n", emitted.Diagnostics));
         var assembly = Assembly.Load(image.ToArray());
         var links = assembly.GetCustomAttributesData().Count(attribute => attribute.AttributeType.FullName == "UnityEngine.Scripting.AlwaysLinkAssemblyAttribute");
-        if (links != (linked ? 1 : 0)) throw new InvalidOperationException("Unexpected assembly linker attribute");
+        // Bootstrap owns an assembly link when a production boot/stage registration
+        // is emitted. An existing caller link must be reused, never duplicated.
+        var expectedLinks = linked || (mask & 4) != 0 ? 1 : 0;
+        if (links != expectedLinks) throw new InvalidOperationException("Unexpected assembly linker attribute: expected " + expectedLinks + ", got " + links);
         foreach (var method in assembly.GetTypes().SelectMany(type => type.GetMethods(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public))) {
             if (method.GetCustomAttributesData().Any(attribute => attribute.AttributeType.FullName == "UnityEngine.RuntimeInitializeOnLoadMethodAttribute")) method.Invoke(null, null);
         }

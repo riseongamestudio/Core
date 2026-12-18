@@ -26,7 +26,7 @@ namespace RiseOn.Core.Editor {
             GUIHelper.PushIndentLevel(0);
             try {
                 using (new EditorGUI.MixedValueScope(direction.ValueEntry.ValueState is PropertyValueState.PrimitiveValueConflict)) {
-                    ChoiceFieldUtils.Enum(EditorGUILayout.GetControlRect(false), ValueEntry.SmartValue.direction, picked => Property.Tree.DelayActionUntilRepaint(() => {
+                    ChoiceFieldUtility.Enum(EditorGUILayout.GetControlRect(false), ValueEntry.SmartValue.direction, picked => Property.Tree.DelayActionUntilRepaint(() => {
                         for (var i = 0; i < ValueEntry.Values.Count; i++) ValueEntry.Values[i] = Pick(ValueEntry.Values[i], (Direction)picked);
                     }));
                 }

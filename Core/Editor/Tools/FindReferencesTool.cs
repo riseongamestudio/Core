@@ -6,16 +6,12 @@ using UnityEngine;
 
 namespace RiseOn.Core.Editor {
     internal static class FindReferencesTool {
-#if !RISEON_UTILITY_CAPTURE_MENU
         [MenuItem("CONTEXT/Component/Find References In Scene BETTER")]
-#endif
         private static void FindReferences(MenuCommand command) {
             FindAndSelectReferences(command.context as Component);
         }
 
-#if !RISEON_UTILITY_CAPTURE_MENU
         [MenuItem("GameObject/Find References In Scene BETTER")]
-#endif
         private static void FindReferencesGameObject(MenuCommand command) {
             FindAndSelectReferences(Selection.activeGameObject);
         }
@@ -25,7 +21,7 @@ namespace RiseOn.Core.Editor {
 
             var refHolders = target.TryGetRootPrefab(out var rootPrefab)
                 ? rootPrefab.GetComponentsInChildren<Component>(includeInactive: true)
-                : Object.FindObjectsByType<Component>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+                : Object.FindObjectsByType<Component>(FindObjectsInactive.Include);
 
             var trueRefHolders = new Dictionary<Component, List<string>>();
 

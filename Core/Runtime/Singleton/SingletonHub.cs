@@ -53,7 +53,7 @@ namespace RiseOn.Core {
         public static T Ins<T>() where T : class, ISingleton<T> {
             if (TryGetCachedIns<T>(out var cachedIns)) return cachedIns;
 
-            foreach (var ins in Object.FindObjectsByType<Singleton>(FindObjectsInactive.Include, FindObjectsSortMode.None)) {
+            foreach (var ins in Object.FindObjectsByType<Singleton>(FindObjectsInactive.Include)) {
                 if (ins is not T) continue;
                 ins.Awake();
                 if (TryGetCachedIns<T>(out var newIns)) return newIns;
@@ -89,7 +89,7 @@ namespace RiseOn.Core {
                 }
 
                 if (insTypes.Count is 0) {
-                    throw new InvalidOperationException($"No generated singleton keys match singleton '{ins.name}'. Check the Utils source generator diagnostics in this assembly.");
+                    throw new InvalidOperationException($"No generated singleton keys match singleton '{ins.name}'. Check the Core source generator diagnostics in this assembly.");
                 }
 
                 typeDict.Add(ins, insTypes.ToArray());

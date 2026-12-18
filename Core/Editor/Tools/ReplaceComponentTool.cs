@@ -26,9 +26,7 @@ namespace RiseOn.Core.Editor {
         /// <summary>
         /// Caution: References to the old component are only replaced within the currently active scene.
         /// </summary>
-#if !RISEON_UTILITY_CAPTURE_MENU
         [MenuItem("CONTEXT/Component/Replace Component")]
-#endif
         private static void ReplaceComponent(MenuCommand command) {
             if (!isHandlingCommand) {
                 isHandlingCommand  = true;
@@ -58,7 +56,7 @@ namespace RiseOn.Core.Editor {
                 Undo.SetCurrentGroupName("Replace Component");
                 var undoGroup = Undo.GetCurrentGroup();
 
-                var refHolders = Object.FindObjectsByType<Component>(FindObjectsInactive.Include, FindObjectsSortMode.None).ToHashSet();
+                var refHolders = Object.FindObjectsByType<Component>(FindObjectsInactive.Include).ToHashSet();
                 foreach (var oldCpn in components) {
                     if (!oldCpn.TryGetRootPrefab(out var rootPrefab)) continue;
                     refHolders.UnionWith(rootPrefab.GetComponentsInChildren<Component>(includeInactive: true));

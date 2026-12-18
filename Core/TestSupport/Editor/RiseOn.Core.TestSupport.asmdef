@@ -1,7 +1,9 @@
 {
   "name": "RiseOn.Core.TestSupport",
   "rootNamespace": "RiseOn.Core.TestSupport",
-  "references": [],
+  "references": [
+    "RiseOn.Core.Editor"
+  ],
   "includePlatforms": [
     "Editor"
   ],

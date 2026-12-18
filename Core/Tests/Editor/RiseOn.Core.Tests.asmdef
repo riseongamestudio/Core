@@ -4,7 +4,8 @@
   "references": [
     "RiseOn.Core.Editor",
     "RiseOn.Core",
-    "RiseOn.Core.TestSupport"
+    "RiseOn.Core.TestSupport",
+    "RiseOn.Core.Cli.Editor"
   ],
   "includePlatforms": [
     "Editor"
@@ -21,7 +22,8 @@
     "Sirenix.OdinInspector.Attributes.dll",
     "Sirenix.OdinInspector.Editor.dll",
     "Sirenix.Utilities.Editor.dll",
-    "Sirenix.Utilities.dll"
+    "Sirenix.Utilities.dll",
+    "Newtonsoft.Json.dll"
   ],
   "autoReferenced": false
 }

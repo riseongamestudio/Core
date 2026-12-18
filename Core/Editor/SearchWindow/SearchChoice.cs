@@ -33,7 +33,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
         /// <summary>Optional plain text in the shared, dimmed secondary column.</summary>
         public string SecondaryLabel { get; init; }
 
-        /// <summary>Optional plain text in the shared badge column, styled by Utils.</summary>
+        /// <summary>Optional plain text in the shared badge column, styled by Core.</summary>
         public string BadgeLabel { get; init; }
 
         /// <summary>

@@ -71,7 +71,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
                     }
                 } else if (context.allowSceneObjects) {
                     if (context.AcceptsComponents) FindSceneComponents(context, components);
-                    if (context.AcceptsGameObjects) gameObjects.AddRange(FindObjectsByType<GameObject>(FindObjectsInactive.Include, FindObjectsSortMode.None));
+                    if (context.AcceptsGameObjects) gameObjects.AddRange(FindObjectsByType<GameObject>(FindObjectsInactive.Include));
                 }
 
                 BuildSceneTree(root, gameObjects, components);
@@ -81,7 +81,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
                     // A component class is looked up by Unity directly, several times faster than listing every component.
                     // FindObjectsByType does not take interfaces or open generic types, so those filter the full list.
                     if (context.CanQueryComponentsDirectly && !context.filterType.IsInterface) {
-                        foreach (var found in FindObjectsByType(context.filterType, FindObjectsInactive.Include, FindObjectsSortMode.None)) {
+                        foreach (var found in FindObjectsByType(context.filterType, FindObjectsInactive.Include)) {
                             results.Add((Component)found);
                         }
 
@@ -89,7 +89,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
                     }
 
                     CollectComponents(
-                    context, FindObjectsByType<Component>(FindObjectsInactive.Include, FindObjectsSortMode.None), results);
+                    context, FindObjectsByType<Component>(FindObjectsInactive.Include), results);
                 }
 
                 /// <summary>
@@ -121,13 +121,13 @@ namespace RiseOn.Core.Editor.SearchWindow {
                             continue;
                         }
 
-                        var groupNode = new SearchNode { Label = path, IconLoader = () => PrefabUtility.GetIconForGameObject(gameObject) };
+                        var groupNode = new SearchNode { Label = path, IconLoader = () => UnityEditor.PrefabUtility.GetIconForGameObject(gameObject) };
                         if (group.IncludesSelf) {
                             groupNode.AddChild(new SearchNode {
                                 Label       = $"<color=#888888>{name}</color> GameObject",
                                 LabelSearch = $"{name} {RichText.Literal("<GameObject>")} <color=#888888>({path})</color>",
                                 SearchName  = $"{gameObject.name} GameObject",
-                                IconLoader  = () => PrefabUtility.GetIconForGameObject(gameObject),
+                                IconLoader  = () => UnityEditor.PrefabUtility.GetIconForGameObject(gameObject),
                                 Data        = gameObject
                             });
                         }
@@ -140,7 +140,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
                         return new SearchNode {
                             Label      = $"{RichText.Literal(gameObject.name)} {RichText.Literal("<GameObject>")} <color=#888888>({path})</color>",
                             SearchName = $"{gameObject.name} GameObject",
-                            IconLoader = () => PrefabUtility.GetIconForGameObject(gameObject),
+                            IconLoader = () => UnityEditor.PrefabUtility.GetIconForGameObject(gameObject),
                             Data       = gameObject
                         };
                     }
@@ -310,11 +310,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
 
                 static async Task LoadAssetsFromPathsAsync(ObjectSearchWindow context, List<string> paths, List<AssetMatch> results, SectionBuildContext ctx) {
                     var stopwatch = Stopwatch.StartNew();
-#if UNITY_6000_7_OR_NEWER
-                    var seen = new HashSet<UnityEngine.EntityId>(results.Select(match => match.Asset).Where(asset => asset != null).Select(asset => asset.GetEntityId()));
-#else
-                    var seen = new HashSet<int>(results.Select(match => match.Asset).Where(asset => asset != null).Select(asset => asset.GetInstanceID()));
-#endif
+                    var seen = new HashSet<EntityId>(results.Select(match => match.Asset).Where(asset => asset != null).Select(asset => asset.GetEntityId()));
 
                     for (int i = 0; i < paths.Count; i++) {
                         var path = paths[i];
@@ -326,21 +322,13 @@ namespace RiseOn.Core.Editor.SearchWindow {
                         bool mainTypeMatches = TypeMatches(context, mainType);
                         if (mainTypeMatches) {
                             var asset = AssetDatabase.LoadMainAssetAtPath(path);
-#if UNITY_6000_7_OR_NEWER
                             if (asset != null && seen.Add(asset.GetEntityId())) results.Add(new AssetMatch { Asset = asset, AssetPath = path });
-#else
-                            if (asset != null && seen.Add(asset.GetInstanceID())) results.Add(new AssetMatch { Asset = asset, AssetPath = path });
-#endif
                         }
 
                         if (AssetDatabase.IsValidFolder(path)) continue;
 
                         foreach (var subAsset in AssetDatabase.LoadAllAssetRepresentationsAtPath(path)) {
-#if UNITY_6000_7_OR_NEWER
                             if (subAsset != null && TypeMatches(context, subAsset.GetType()) && seen.Add(subAsset.GetEntityId())) {
-#else
-                            if (subAsset != null && TypeMatches(context, subAsset.GetType()) && seen.Add(subAsset.GetInstanceID())) {
-#endif
                                 results.Add(new AssetMatch { Asset = subAsset, AssetPath = path });
                             }
                         }
@@ -401,7 +389,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
                         }
 
                         var prefabRoot = components[0].transform.root.gameObject;
-                        var groupNode  = new SearchNode { Label = path, IconLoader = () => PrefabUtility.GetIconForGameObject(prefabRoot) };
+                        var groupNode  = new SearchNode { Label = path, IconLoader = () => UnityEditor.PrefabUtility.GetIconForGameObject(prefabRoot) };
                         AddComponentNodes(groupNode, components, component => RichText.Literal(GetHierarchyPath(component.transform, pathParts)), path);
                         root.AddChild(groupNode);
                     }
@@ -422,7 +410,7 @@ namespace RiseOn.Core.Editor.SearchWindow {
                 return new SearchNode {
                     Label      = $"{name} {RichText.Literal($"<{typeName}>")} <color=#888888>({where})</color>",
                     SearchName = $"{gameObject.name} {typeName}",
-                    IconLoader = () => PrefabUtility.GetIconForGameObject(gameObject),
+                    IconLoader = () => UnityEditor.PrefabUtility.GetIconForGameObject(gameObject),
                     Data       = component
                 };
             }

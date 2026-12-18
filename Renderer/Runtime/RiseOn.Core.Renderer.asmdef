@@ -1,19 +1,19 @@
 {
-    "name": "RiseOn.Core.Renderer",
-    "rootNamespace": "RiseOn.Core.Renderer",
-    "references": [
-        "GUID:be7950620ed931c4aae4bf81e3d71075",
-        "GUID:5b4f77b41498a454899add6af1332634"
-    ],
-    "includePlatforms": [],
-    "excludePlatforms": [],
-    "allowUnsafeCode": false,
-    "overrideReferences": false,
-    "precompiledReferences": [],
-    "autoReferenced": true,
-    "defineConstraints": [
-        "ODIN_INSPECTOR"
-    ],
-    "versionDefines": [],
-    "noEngineReferences": false
+  "name": "RiseOn.Core.Renderer",
+  "rootNamespace": "RiseOn.Core.Renderer",
+  "references": [
+    "GUID:d8e884fd3d4bf744aac955a71f88aa4a",
+    "GUID:ec431d2fea78684439205555aab22c1c"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "ODIN_INSPECTOR"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
 }

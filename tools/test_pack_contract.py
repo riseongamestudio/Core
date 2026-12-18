@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 
 from markdown_it import MarkdownIt
 
-PACKS = {'utils': ('Utils', ('Core', 'Pause')), 'bootstrapper': ('Bootstrapper', ('',)),
+PACKS = {'core': ('Core', ('Core', 'Pause')), 'bootstrap': ('Bootstrap', ('',)),
          'debug': ('Debug', ('',)), 'achievement': ('Achievement', ('Cloud',))}
 VIETNAMESE = re.compile('[\u0102\u0103\u0110\u0111\u01a0\u01a1\u01af\u01b0\u1ea0-\u1ef9]')
 

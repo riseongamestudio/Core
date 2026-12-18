@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "riseongamestudio/Core",
+  "description": "Shared Unity utilities, editor tools, motion adapters, networking, pause control, platform helpers, rendering and UI packages for RiseOn.",
   "packages": [
     {
       "name": "com.riseon.core",
@@ -8,14 +9,9 @@
       "namespace": "RiseOn.Core"
     },
     {
-      "name": "com.riseon.core.ui",
-      "path": "UI",
-      "namespace": "RiseOn.Core.UI"
-    },
-    {
-      "name": "com.riseon.core.renderer",
-      "path": "Renderers",
-      "namespace": "RiseOn.Core.Renderer"
+      "name": "com.riseon.core.litmotion",
+      "path": "LitMotion",
+      "namespace": "RiseOn.Core.LitMotion"
     },
     {
       "name": "com.riseon.core.network",
@@ -23,14 +19,24 @@
       "namespace": "RiseOn.Core.Network"
     },
     {
-      "name": "com.riseon.core.litmotion",
-      "path": "LitMotion",
-      "namespace": "RiseOn.Core.LitMotion"
-    },
-    {
       "name": "com.riseon.core.pause",
       "path": "Pause",
       "namespace": "RiseOn.Core.Pause"
+    },
+    {
+      "name": "com.riseon.core.platformkit",
+      "path": "PlatformKit",
+      "namespace": "RiseOn.Core.PlatformKit"
+    },
+    {
+      "name": "com.riseon.core.renderer",
+      "path": "Renderer",
+      "namespace": "RiseOn.Core.Renderer"
+    },
+    {
+      "name": "com.riseon.core.ui",
+      "path": "UI",
+      "namespace": "RiseOn.Core.UI"
     }
   ]
 }

@@ -111,7 +111,7 @@ namespace RiseOn.Core.Tests {
                 bool? after = null;
                 window.draw = () => {
                     using var mixed = new EditorGUI.MixedValueScope(true);
-                    RectFieldUtils.Draw(field, EditorGUILayout.GetControlRect());
+                    RectFieldUtility.Draw(field, EditorGUILayout.GetControlRect());
                     if (Event.current.type is EventType.Repaint) after = EditorGUI.showMixedValue;
                 };
                 window.position = new Rect(-30000, -30000, 340, 180);
