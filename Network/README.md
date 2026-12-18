@@ -43,7 +43,7 @@ Android needs `INTERNET` permission. The project already has an advertising SDK 
     }
   ],
   "dependencies": {
-    "com.riseon.core.network": "5.0.0"
+    "com.riseon.core.network": "4.0.1"
   }
 }
 ```
