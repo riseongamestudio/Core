@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [8.0.13] - 2026-12-18
+
 ## [8.0.12] - 2026-12-18
 
 - Publish Core 8.0.11 with corrected Odin 4.1 metadata.
