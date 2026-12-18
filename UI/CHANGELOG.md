@@ -19,7 +19,7 @@ Any significant changes to `com.riseon.core.ui` are noted here. Format according
 
 ### Changed
 
-- Breaking migration: replace `com.riseon.utils.ui` with `com.riseon.core.ui@3.0.0`, change `RiseOn.Utils.UI` namespace and assembly references to `RiseOn.Core.UI`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Rename `ImageUtils` calls to `ImageUtility`; register animated surfaces through the dedicated ancestor-mask ownership API so global visibility does not overwrite owner alpha or interaction state. No compatibility aliases are provided.
+- Breaking migration: replace `com.riseon.core.ui` with `com.riseon.core.ui@3.0.0`, change `RiseOn.Core.UI` namespace and assembly references to `RiseOn.Core.UI`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Rename `ImageUtils` calls to `ImageUtility`; register animated surfaces through the dedicated ancestor-mask ownership API so global visibility does not overwrite owner alpha or interaction state. No compatibility aliases are provided.
 
 ## [2.1.2] - 2026-12-09
 
@@ -120,13 +120,13 @@ Any significant changes to `com.riseon.core.ui` are noted here. Format according
 
 ### Fix
 
-- Pack uses Odin itself so it has its own assembly `RiseOn.Core.UI.Requirements`: missing Odin Inspector, or missing define `ODIN_INSPECTOR` on the selected platform, an error is reported stating that this pack requires Odin.
+- Pack uses Odin itself so it has its own assembly `RiseOn.Core.UI.Requirements`: missing Odin Inspector, or missing define `ODIN_INSPECTOR_4` on the selected platform, an error is reported stating that this pack requires Odin.
 
 ## [1.0.1] - 2026-09-25
 
 ### Fix
 
-- Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR`: without Odin, they is ignored, and the error interpretation lies at `RiseOn.Core.Requirements`.
+- Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR_4`: without Odin, they is ignored, and the error interpretation lies at `RiseOn.Core.Requirements`.
 - Minimum dependencies `com.riseon.core` 1.0.1.
 
 ## [1.0.0] - 2026-09-23

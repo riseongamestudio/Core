@@ -12,7 +12,7 @@ Any significant changes to `com.riseon.core.litmotion` are noted here. Format ac
 
 ### Changed
 
-- Breaking migration: replace `com.riseon.utils.litmotion` with `com.riseon.core.litmotion@3.0.0`, change `RiseOn.Utils.LitMotion` namespace and assembly references to `RiseOn.Core.LitMotion`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. `EaseExt` remains the module entry point; no Boot SDK or compatibility alias is added.
+- Breaking migration: replace `com.riseon.core.litmotion` with `com.riseon.core.litmotion@3.0.0`, change `RiseOn.Core.LitMotion` namespace and assembly references to `RiseOn.Core.LitMotion`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. `EaseExt` remains the module entry point; no Boot SDK or compatibility alias is added.
 
 ### Fix
 

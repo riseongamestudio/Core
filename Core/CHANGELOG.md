@@ -34,7 +34,7 @@
 
 - Preserve the caller icon size after script field rendering, including failed draws.
 
-- Breaking migration: replace manifest dependency `com.riseon.utils` with `com.riseon.core@7.0.0`, and change `RiseOn.Utils` namespace and assembly references to `RiseOn.Core` (including Editor, Generator, Tests and TestSupport references). Rename utility types such as `LogUtils`, `TransformUtils` and `HelpBoxUtils` to `LogUtility`, `TransformUtility` and `HelpBoxUtility`. No compatibility aliases are provided.
+- Breaking migration: replace manifest dependency `com.riseon.core` with `com.riseon.core@7.0.0`, and change `RiseOn.Core` namespace and assembly references to `RiseOn.Core` (including Editor, Generator, Tests and TestSupport references). Rename utility types such as `LogUtils`, `TransformUtils` and `HelpBoxUtils` to `LogUtility`, `TransformUtility` and `HelpBoxUtility`. No compatibility aliases are provided.
 
 ### AI CLI P1 root rewrite
 
@@ -453,7 +453,7 @@ Large version because `PackageJobs` and `PackAdapters` omit parameter `owner` (s
 
 ### Fix
 
-- Odin Inspector is missing, or define `ODIN_INSPECTOR` is missing on the selected platform, then project indicates an explicit error from assembly `RiseOn.Core.Requirements` instead of a series of compilation errors. Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR`.
+- Odin Inspector is missing, or define `ODIN_INSPECTOR_4` is missing on the selected platform, then project indicates an explicit error from assembly `RiseOn.Core.Requirements` instead of a series of compilation errors. Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR_4`.
 
 ## [1.0.0] - 2026-09-23
 

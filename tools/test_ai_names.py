@@ -22,7 +22,7 @@ class NamingGateTests(unittest.TestCase):
         self.assertEqual(violations('Editor/Consumer.cs',b'Id => "core"; "core.pack.change"; "core/ai-guide/missing/all"; --pack core'),[])
 
     def test_legitimate_utils_contracts_pass(self):
-        self.assertEqual(violations('tools/utility.py',b'class TransformUtility {}\n"Editor/Utils/TargetFieldUtils.cs"\n"Local Utils/Core package"\n"com.riseon.utils.network"\n"RiseOn.Utils.LitMotion"\n"RISEONUTILS001"\nparser.add_argument("--utils")'),[])
+        self.assertEqual(violations('tools/utility.py',b'class TransformUtility {}\n"Editor/Utils/TargetFieldUtils.cs"\n"Local Utils/Core package"\n"com.riseon.core.network"\n"RiseOn.Core.LitMotion"\n"RISEONUTILS001"\nparser.add_argument("--utils")'),[])
 
     def test_only_released_changelog_is_exempt(self):
         self.assertEqual(violations('Core/CHANGELOG.md',('## [Unreleased]\n## [7.0.0]\n'+OLD+'.pack.change').encode()),[])

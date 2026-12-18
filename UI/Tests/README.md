@@ -1,6 +1,6 @@
 # Core.UI verification
 
-Use Unity 6000.7.0f1 or newer, Odin Inspector and Unity Test Framework. Include `com.riseon.core.ui` in the project's `testables` and enable `ODIN_INSPECTOR` for the test platform. Run the `RiseOn.Core.UI.Tests` EditMode and PlayMode assemblies through the official package tooling in an isolated project.
+Use Unity 6000.7.0f1 or newer, Odin Inspector and Unity Test Framework. Include `com.riseon.core.ui` in the project's `testables` and enable `ODIN_INSPECTOR_4` for the test platform. Run the `RiseOn.Core.UI.Tests` EditMode and PlayMode assemblies through the official package tooling in an isolated project.
 
 Core.UI 4 removed its temporary SafeArea implementation and its synthetic EditMode/PlayMode suite. Those removed tests do not certify the native `UnityEngine.UI.SafeArea` implementation. See the [migration guide](../Runtime/SafeArea/README.md) for nested layout and animation constraints. UI's `NativeSafeAreaPrefabTests` checks shipped serialized policies and full-screen ancestry; those assertions do not prove device cutout behavior.
 

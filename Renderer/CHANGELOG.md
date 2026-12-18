@@ -16,7 +16,7 @@ Any significant changes to `com.riseon.core.renderer` are noted here. Format acc
 
 - The package folder, package ID, namespace and assemblies use the singular `Renderer`: `Renderer`, `com.riseon.core.renderer`, and `RiseOn.Core.Renderer`. Update manifests, Git subfolder URLs and assembly references; no plural compatibility package or namespace is provided.
 
-- Breaking migration: replace `com.riseon.utils.renderers` with `com.riseon.core.renderer@2.0.0`, change `RiseOn.Utils.Renderers` namespace and assembly references to `RiseOn.Core.Renderer`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Rename `SpriteRendererUtils` calls to `SpriteRendererUtility`; no compatibility aliases are provided.
+- Breaking migration: replace `com.riseon.core.renderer` with `com.riseon.core.renderer@2.0.0`, change `RiseOn.Core.Renderer` namespace and assembly references to `RiseOn.Core.Renderer`, and upgrade the Core dependency to `com.riseon.core@7.0.0`. Rename `SpriteRendererUtils` calls to `SpriteRendererUtility`; no compatibility aliases are provided.
 
 ## [1.1.3] - 2026-12-09
 
@@ -87,13 +87,13 @@ Any significant changes to `com.riseon.core.renderer` are noted here. Format acc
 
 ### Fix
 
-- Pack uses Odin itself so it has its own assembly `RiseOn.Core.Renderer.Requirements`: missing Odin Inspector, or missing define `ODIN_INSPECTOR` on the selected platform, an error is reported stating that this pack requires Odin.
+- Pack uses Odin itself so it has its own assembly `RiseOn.Core.Renderer.Requirements`: missing Odin Inspector, or missing define `ODIN_INSPECTOR_4` on the selected platform, an error is reported stating that this pack requires Odin.
 
 ## [1.0.1] - 2026-09-25
 
 ### Fix
 
-- Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR`: without Odin, they is ignored, and the error interpretation lies at `RiseOn.Core.Requirements`.
+- Assemblies using Odin add `defineConstraints: ODIN_INSPECTOR_4`: without Odin, they is ignored, and the error interpretation lies at `RiseOn.Core.Requirements`.
 - Minimum dependencies `com.riseon.core` 1.0.1.
 
 ## [1.0.0] - 2026-09-23

@@ -14,7 +14,7 @@ Any significant changes to `com.riseon.core.network` are noted here. Format acco
 
 ### Changed
 
-- Breaking migration: replace `com.riseon.utils.network` with `com.riseon.core.network@4.0.0`, change `RiseOn.Utils.Network` namespace and assembly references to `RiseOn.Core.Network`. Keep the existing connectivity and network-time APIs; no Boot SDK or compatibility alias is added.
+- Breaking migration: replace `com.riseon.core.network` with `com.riseon.core.network@4.0.0`, change `RiseOn.Core.Network` namespace and assembly references to `RiseOn.Core.Network`. Keep the existing connectivity and network-time APIs; no Boot SDK or compatibility alias is added.
 
 ## [2.0.3] - 2026-12-03
 
@@ -52,7 +52,7 @@ Any significant changes to `com.riseon.core.network` are noted here. Format acco
 
 ### Change
 
-- Needs Odin Inspector like all RiseOn packs: all assemblies only compile when available `ODIN_INSPECTOR`, without Odin, the project reports an error from `RiseOn.Core.Network.Requirements`. Pack does not use Odin; general law to all pack installs the same.
+- Needs Odin Inspector like all RiseOn packs: all assemblies only compile when available `ODIN_INSPECTOR_4`, without Odin, the project reports an error from `RiseOn.Core.Network.Requirements`. Pack does not use Odin; general law to all pack installs the same.
 
 ## [1.0.2] - 2026-10-14
 

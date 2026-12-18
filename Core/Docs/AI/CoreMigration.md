@@ -57,13 +57,13 @@ The repository rename to `riseongamestudio/Core` preserves repository ID
 
 | Prior package | Core package | Version | Repository folder |
 |---|---|---|---|
-| `com.riseon.utils` | `com.riseon.core` | `8.0.0` | `Core` |
-| `com.riseon.utils.litmotion` | `com.riseon.core.litmotion` | `4.0.0` | `LitMotion` |
-| `com.riseon.utils.network` | `com.riseon.core.network` | `5.0.0` | `Network` |
-| `com.riseon.utils.pause` | `com.riseon.core.pause` | `3.0.0` | `Pause` |
+| `com.riseon.core` | `com.riseon.core` | `8.0.0` | `Core` |
+| `com.riseon.core.litmotion` | `com.riseon.core.litmotion` | `4.0.0` | `LitMotion` |
+| `com.riseon.core.network` | `com.riseon.core.network` | `5.0.0` | `Network` |
+| `com.riseon.core.pause` | `com.riseon.core.pause` | `3.0.0` | `Pause` |
 | Unpublished `com.riseon.utility.platformkit` | `com.riseon.core.platformkit` | `3.0.0` | `PlatformKit` |
-| `com.riseon.utils.renderers` | `com.riseon.core.renderer` | `3.0.0` | `Renderer` |
-| `com.riseon.utils.ui` | `com.riseon.core.ui` | `4.0.0` | `UI` |
+| `com.riseon.core.renderer` | `com.riseon.core.renderer` | `3.0.0` | `Renderer` |
+| `com.riseon.core.ui` | `com.riseon.core.ui` | `4.0.0` | `UI` |
 
 Intermediate unpublished `com.riseon.utility` identities also become
 `com.riseon.core`, including the singular `renderer` suffix. Replace namespace

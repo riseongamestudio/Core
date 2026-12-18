@@ -11,6 +11,6 @@
   "versionDefines": [],
   "noEngineReferences": false,
   "defineConstraints": [
-    "ODIN_INSPECTOR"
+    "ODIN_INSPECTOR_4"
   ]
 }

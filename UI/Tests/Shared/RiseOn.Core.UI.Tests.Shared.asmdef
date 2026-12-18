@@ -1,0 +1,18 @@
+{
+  "name": "RiseOn.Core.UI.Tests.Shared",
+  "rootNamespace": "RiseOn.Core.UI.Tests.Shared",
+  "references": [
+    "RiseOn.Core.UI",
+    "RiseOn.Core",
+    "UnityEngine.UI"
+  ],
+  "includePlatforms": [],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS",
+    "ODIN_INSPECTOR_4"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}
