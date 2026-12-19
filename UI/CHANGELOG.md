@@ -2,11 +2,11 @@
 
 Any significant changes to `com.riseon.core.ui` are noted here. Format according [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
 
-## [3.0.2] - 2026-12-19
-
-- Pin the uGUI dependency to the Unity 6.7 registry version 2.0.0.
-
 ## [Unreleased]
+
+## [3.0.3] - 2026-12-19
+
+- Keep the UI pack on Unity 6.7 built-in uGUI without an unavailable registry dependency.
 
 ## [3.0.1] - 2026-12-19
 
