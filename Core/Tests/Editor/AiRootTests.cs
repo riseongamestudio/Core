@@ -321,30 +321,52 @@ namespace RiseOn.Core.Tests {
             while (!pending.IsCompleted) yield return null;
             Assert.That(pending.Result.status, Is.EqualTo("applied"));
         }
-        [UnityTest] public IEnumerator ReloadReconcilerTerminatesAnExpiredUnresolvedJobAndUnlocks() {
-            var job = "Library/RiseOn/package-job.json"; var failure = "Library/RiseOn/package-job-failure.json";
-            var beforeJob = File.Exists(job) ? File.ReadAllBytes(job) : null; var beforeFailure = File.Exists(failure) ? File.ReadAllBytes(failure) : null;
-            try {
-                Directory.CreateDirectory(Path.GetDirectoryName(job));
-                File.WriteAllText(job, "{\"id\":\"test\",\"operation\":\"Reload failure probe\",\"add\":[\"com.riseon.nonexistent-test@999.0.0\"],\"remove\":[],\"startedUtc\":1,\"timeoutSeconds\":1}");
-                LogAssert.Expect(LogType.Error, new Regex("Reload failure probe failed after reload"));
-                PackageJobs.ReconcilePersisted();
-                Assert.That(PackageJobs.IsRunning, Is.False); Assert.That(File.Exists(job), Is.False); Assert.That(File.ReadAllText(failure), Does.Contain("Reload failure probe"));
-                yield return null;
-            } finally {
-                PackageJobs.End(); if (beforeJob == null) File.Delete(job); else File.WriteAllBytes(job, beforeJob); if (beforeFailure == null) File.Delete(failure); else File.WriteAllBytes(failure, beforeFailure);
+        sealed class ReloadFixture : IDisposable {
+            readonly Func<string> original = PackageJobs.ProjectRoot;
+            readonly string root = Path.Combine(Path.GetTempPath(), "riseon-reload-" + Guid.NewGuid().ToString("N"));
+            internal string Manifest => Path.Combine(root, "Packages", "manifest.json");
+            internal string Journal => Path.Combine(root, "Library", "RiseOn", "package-job.json");
+            internal string Receipt => Path.Combine(root, "Library", "RiseOn", "package-job-result.json");
+            internal string Failure => Path.Combine(root, "Library", "RiseOn", "package-job-failure.json");
+            internal ReloadFixture(string operation, long startedUtc) {
+                Assert.That(PackageJobs.IsRunning, Is.False);
+                Directory.CreateDirectory(Path.GetDirectoryName(Journal));
+                Directory.CreateDirectory(Path.GetDirectoryName(Manifest));
+                File.WriteAllText(Manifest, @"{""dependencies"":{""com.riseon.nonexistent-test"":""999.0.0""}}");
+                File.WriteAllText(Journal, Newtonsoft.Json.JsonConvert.SerializeObject(new {
+                    id = Guid.NewGuid().ToString("N"), operation, phase = "dispatched",
+                    manifestPath = Manifest, add = Array.Empty<string>(), remove = new[] { "com.riseon.nonexistent-test" }, startedUtc, timeoutSeconds = 120
+                }));
+                PackageJobs.ProjectRoot = () => root;
+            }
+            public void Dispose() {
+                try { PackageJobs.End(); }
+                finally { PackageJobs.ProjectRoot = original; Directory.Delete(root, true); }
             }
         }
-        [Test] public void ReloadReconcilerIsIdempotentForTheSameDurableJob() {
-            var job = "Library/RiseOn/package-job.json"; var before = File.Exists(job) ? File.ReadAllBytes(job) : null;
-            try {
-                Directory.CreateDirectory(Path.GetDirectoryName(job));
-                File.WriteAllText(job, "{\"id\":\"idempotent\",\"operation\":\"Idempotent reload probe\",\"add\":[\"com.riseon.nonexistent-test@999.0.0\"],\"remove\":[],\"startedUtc\":" + DateTimeOffset.UtcNow.ToUnixTimeSeconds() + ",\"timeoutSeconds\":120}");
-                PackageJobs.ReconcilePersisted(); PackageJobs.ReconcilePersisted();
-                Assert.That(PackageJobs.IsRunning, Is.True); Assert.That(File.Exists(job), Is.True);
-                File.Delete(job); PackageJobs.ReconcilePersisted();
-                Assert.That(PackageJobs.IsRunning, Is.True);
-            } finally { PackageJobs.End(); if (before == null) File.Delete(job); else File.WriteAllBytes(job, before); }
+        [UnityTest] public IEnumerator ReloadReconcilerTerminatesAnExpiredUnresolvedJobAndUnlocks() {
+            using (var fixture = new ReloadFixture("Reload failure probe", 1)) {
+                LogAssert.Expect(LogType.Error, new Regex("Reload failure probe failed after reload: Package Manager job exceeded"));
+                PackageJobs.ReconcilePersisted();
+                Assert.That(PackageJobs.IsRunning, Is.False);
+                Assert.That(File.Exists(fixture.Journal), Is.False);
+                Assert.That(File.ReadAllText(fixture.Failure), Does.Contain("Reload failure probe"));
+                Assert.That(File.ReadAllText(fixture.Receipt), Does.Contain("durable timeout"));
+                yield return null;
+            }
+        }
+        [UnityTest] public IEnumerator ReloadReconcilerIsIdempotentForTheSameDurableJob() {
+            using var fixture = new ReloadFixture("Idempotent reload probe", DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            PackageJobs.ReconcilePersisted(); PackageJobs.ReconcilePersisted();
+            Assert.That(PackageJobs.IsRunning, Is.True); Assert.That(File.Exists(fixture.Journal), Is.True);
+            File.Delete(fixture.Journal); PackageJobs.ReconcilePersisted();
+            Assert.That(PackageJobs.IsRunning, Is.True);
+            Assert.That(File.Exists(fixture.Receipt), Is.False);
+            File.WriteAllText(fixture.Manifest, @"{""dependencies"":{}}");
+            for (var i = 0; i < 60 && PackageJobs.IsRunning; i++) yield return null;
+            Assert.That(PackageJobs.IsRunning, Is.False);
+            Assert.That(File.ReadAllText(fixture.Receipt), Does.Contain("Idempotent reload probe"));
+            Assert.That(File.Exists(fixture.Failure), Is.False);
         }
         [Test] public void PackagePersistenceFailsClosedAndHandoffRequiresExactOwner() {
             var writer = PackageJobs.WriteDurable; var start = PackageJobs.StartRequest; var starts = 0; bool? done = null;
