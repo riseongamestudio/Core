@@ -8,6 +8,21 @@ using UnityEngine;
 
 namespace RiseOn.Core.Tests {
     public sealed class ActionInputContractTests {
+        [Test]
+        public void UnknownFileHashesSurviveSerializedActionPlanRoundTrip() {
+            var plan = new ActionPlan { actionId = "test.create" };
+            plan.changes.Add(new FileChange("Assets/Settings.asset", null, null, "create"));
+            plan.changes.Add(new FileChange("Assets/Existing.asset", "old", "new", "write"));
+            var copy = JsonUtility.FromJson<ActionPlan>(JsonUtility.ToJson(plan));
+            Assert.That(copy.changes.Count, Is.EqualTo(2));
+            for (var i = 0; i < plan.changes.Count; i++) {
+                Assert.That(copy.changes[i].beforeHash, Is.EqualTo(plan.changes[i].beforeHash));
+                Assert.That(copy.changes[i].afterHash, Is.EqualTo(plan.changes[i].afterHash));
+            }
+            Assert.That(copy.changes[0].afterHash, Is.Empty);
+            Assert.That(copy.changes[1].afterHash, Is.EqualTo("new"));
+        }
+
         public enum Choice { First, Second }
         [Serializable] public sealed class Child {
             [JsonProperty("wireName", Required = Required.Always)] public int value;
