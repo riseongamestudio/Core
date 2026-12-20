@@ -40,7 +40,7 @@ Odin is not available on UPM so it must be installed in the project first. If Od
 
 ## Installation
 
-For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup.md). Start with Unity CLI 1.0.x. Use the Core provider ID `core` for discovery. Preview `core.ai.install` before applying it to a project. See [Core AI migration](Docs/AI/CoreMigration.md) for the breaking command mapping and coordinated consumer update.
+For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup.md). Start with Unity CLI 1.0.x. Use the Core provider ID `core` for discovery. Preview `core.ai.install` before applying it to a project.
 
 **Registry RiseOn**: add RiseOn registry with scope `com.riseon` `Packages/manifest.json`, then add package:
 
@@ -55,7 +55,7 @@ For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup
     }
   ],
   "dependencies": {
-    "com.riseon.core": "8.0.19"
+    "com.riseon.core": "8.0.20"
   }
 }
 ```

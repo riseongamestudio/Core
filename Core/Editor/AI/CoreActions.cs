@@ -179,7 +179,6 @@ namespace RiseOn.Core.Editor {
         internal static readonly string GuideContent = "# RiseOn setup guide\n\nFirst run `unity --version`. Use Unity CLI 1.0.x. The project pins `com.unity.pipeline` 1.0.1. If the Unity CLI is missing or incompatible, report the official install command (`irm https://unity.com/install.ps1 | iex` on Windows; `curl -fsSL https://unity.com/install.sh | bash` on macOS). Installation requires an explicit developer action. Recheck the version afterwards.\n\nFrom the project directory with its Editor open, run `unity status --until-ready`, then discover `unity command riseon actions` and `unity command riseon issues --include-info`. The Core provider ID is `core`. Discover `unity command riseon actions --pack core` and `unity command riseon issues --pack core --include-info`. Preview `unity command riseon run --action core.ai.install --input '{}' --mode preview` to install the guide. When upgrading from the previous provider, use the `core` prefix for pack filters, action IDs and issue IDs. Finish pending operations first, discard old previews and rediscover actions. Check `complete` and `unavailableProviders` before relying on an empty issue list. Use the action schemas; never guess property paths. Run `unity command riseon run --action <id> --input '<json>' --mode preview`. Use `--json --result-only` to capture the preview plan without the response envelope. Preserve the entire returned plan. Apply with that serialized plan as `--input`, its revision as `--expected-revision`, and a stable `--request-id` when the descriptor requires one. `unity command riseon fix --id <issueId>` follows the same preview/apply protocol. Input-bearing issues may instead expose an edit locator.\n\nCollect issues again and compile after a mutation. Retry only exit code 17 while the Editor is settling; other failures need investigation. Never edit package YAML when a command or provider is unavailable. External steps remain explicit and secrets never belong in reports.\n\nAction authors register each DTO with `ProviderRegistry.Register<TInput>`. The descriptor schema is generated from the same serialized fields used by strict Preview/Apply parsing. Unknown members and missing required fields are rejected, including managed-reference payloads. Managed references use `{ \"type\": \"assembly-qualified implementation\", \"data\": { ... } }`; Unity asset references use project-relative paths.\n\nA field marked `[Secret]` is held only in Editor memory. Preview returns `isSet` plus an opaque token, never the raw value. Apply consumes that token; preview again after an Editor reload or ten minutes. Do not put secrets in command transcripts or logs.\n\nPackage actions are asynchronous. Await their terminal result; never treat request creation as success. After a domain reload, preview `unity command riseon run --action core.pack.result` and apply that read plan with its revision to inspect the durable outcome. Failed mediation removal restores its saved settings snapshot.\n\nUse `unity command riseon issues --scope settings`, `--scope build`, or `--scope all`. Blocking and target-specific validation issues are build-scoped; informational authoring issues are settings-scoped.\n";
         const string Instruction = "Read Docs/AI/RiseOnSetup.md and the riseon-setup skill in this project. Discover registered actions, preview mutations, apply with the returned revision, then collect issues again.";
         static readonly UTF8Encoding StrictUtf8 = new(false, true);
-        const string LegacyInstruction = "Use the installed RiseOn setup guide and skills. Discover setup capabilities from the project, preview mutations, apply with the returned revision, and collect issues again.";
         static (string path, string managed)[] Targets(string root) => new[] {
             (Path.Combine(root, "Docs", "AI", "RiseOnSetup.md"), Managed(GuideContent)),
             (Path.Combine(root, ".claude", "skills", "riseon-setup", "SKILL.md"), Managed(SkillContent)),
@@ -222,9 +221,10 @@ namespace RiseOn.Core.Editor {
             var eol = text[text.IndexOf('\n', start) - 1] == '\r' ? "\r\n" : "\n";
             string Block(string body) => begin + " v1 hash=" + CoreActions.HashText(body) + " -->" + eol + body + eol + end + " -->";
             var existing = text.Substring(start, after - start);
-            if (existing == Block(Instruction)) return text;
-            if (existing != Block(LegacyInstruction)) return null;
-            return text.Substring(0, start) + Block(Instruction) + text.Substring(after);
+            // Only accept the current generated block. Other payloads and
+            // foreign blocks are user-owned, even when they carry a valid-looking
+            // marker or hash.
+            return existing == Block(Instruction) ? text : null;
 
             // A delimiter indented to column four is literal code, even when it looks like a closing fence.
             static bool OpenFence(string value) {
@@ -335,17 +335,9 @@ namespace RiseOn.Core.Editor {
             return value == SkillContent ? value + "\n" + marker + "\n" : marker + "\n" + value;
         }
         internal static bool CanReplace(string existing, string expected) {
-            if (existing == expected) return true;
-            // Recognize the exact current generated body in the original marker-first layout.
-            // A matching marker alone is insufficient: any body/footer edit must remain user-owned.
-            if (expected == Managed(SkillContent)) {
-                var legacyMarker = "<!-- RISEON-AI-MANAGED " + CoreActions.HashText(SkillContent) + " -->";
-                if (existing == legacyMarker + "\n" + SkillContent || existing == legacyMarker + "\r\n" + SkillContent) return true;
-            }
-            // Only known, unmodified outputs of the original writer are eligible for migration.
-            var hash = CoreActions.HashText(existing);
-            if (expected == Managed(GuideContent)) return hash == "0d1c2989bd8f5346cb154acdc483bd6c63b1a8051a272015319542e0ff1d5008" || hash == "288d460205eca8e9068d00b983ec3d5025423c41bbc70b7a7cd0acf391f3399b" || hash == "f2e11a7197b68395a7f0d1db1e6c23d1533f67be57ef21fa574910988aae94f0" || hash == "a8b666a6fcf44875c7547185114fd6746e1d87e53ce6987f19799fa7f9f20ccc" || hash == "b945e9f9a0cc40e561be498fbe81059632c0c6c0849cfde19b522b56ff71c15d";
-            return expected == Managed(SkillContent) && (hash == "62e0bd0848af47ade9112f82fa205b0d4b74e4acdf2f8febe4299cb0e0dc0146" || hash == "f1f97e50644212a363ee9554d0e921450e1fbcb4e5e726025ee4e29cc61f6a7d" || hash == "4cc4649798e24ab6dbd5a48689e6b1d919305ddda6fab18382e9a4757fd726d1");
+            // A generated file is replaceable only when it is byte-for-byte the
+            // current payload. Unknown, old, or edited files remain untouched.
+            return existing == expected;
         }
     }
 }

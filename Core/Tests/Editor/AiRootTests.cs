@@ -14,27 +14,18 @@ using UnityEngine.TestTools;
 
 namespace RiseOn.Core.Tests {
     public sealed class AiRootTests {
-        [Test] public void CoreAiIdentityAndGuideMigrationAreCoherent() {
+        [Test] public void CoreAiIdentityAndGuideAreCurrent() {
             Assert.That(new CoreProvider().Id, Is.EqualTo("core"));
             Assert.That(new AiInstallAction().Descriptor.id, Is.EqualTo("core.ai.install"));
             Assert.That(new UnityCliInstallAction().Descriptor.id, Is.EqualTo("core.unity.install"));
             Assert.That(PackAdapterActions.ChangeId, Is.EqualTo("core.pack.change"));
             Assert.That(AiInstallAction.GuideContent, Does.Contain("--pack core").And.Contain("core.pack.result"));
-            Assert.That(AiInstallAction.GuideContent, Does.Not.Contain("](CoreMigration.md)"));
-            var priorGuide = AiInstallAction.Managed(AiInstallAction.GuideContent.Replace(
-                "When upgrading from the previous provider, use the `core` prefix for pack filters, action IDs and issue IDs. Finish pending operations first, discard old previews and rediscover actions. Check `complete` and `unavailableProviders` before relying on an empty issue list.",
-                "See [Core AI migration](CoreMigration.md) for the breaking ID mapping."));
+            Assert.That(AiInstallAction.GuideContent, Does.Not.Contain("utils."));
             var currentGuide = AiInstallAction.Managed(AiInstallAction.GuideContent);
-            Assert.That(AiInstallAction.CanReplace(priorGuide, currentGuide), Is.True);
-            Assert.That(AiInstallAction.CanReplace(priorGuide + "User edit", currentGuide), Is.False);
-            var previous = AiInstallAction.GuideContent.Replace("core.pack.result", "utils" + ".pack.result")
-                .Replace("provider ID is `core`", "provider ID remains `" + "utils" + "`");
-            var start = previous.IndexOf("Discover `unity command riseon actions --pack core`", StringComparison.Ordinal);
-            var end = previous.IndexOf("Use the action schemas; never guess property paths.", start, StringComparison.Ordinal);
-            previous = previous.Remove(start, end - start);
-            var managed = "<!-- RISEON-AI-MANAGED " + CoreActions.HashText(previous) + " -->\n" + previous;
-            Assert.That(AiInstallAction.CanReplace(managed, AiInstallAction.Managed(AiInstallAction.GuideContent)), Is.True);
-            Assert.That(AiInstallAction.CanReplace(managed + "User edit", AiInstallAction.Managed(AiInstallAction.GuideContent)), Is.False);
+            Assert.That(AiInstallAction.CanReplace(currentGuide, currentGuide), Is.True);
+            Assert.That(AiInstallAction.CanReplace(currentGuide + "User edit", currentGuide), Is.False);
+            var oldGuide = currentGuide.Replace("core.pack.result", "utils.pack.result");
+            Assert.That(AiInstallAction.CanReplace(oldGuide, currentGuide), Is.False);
         }
         [TestCase(RuntimePlatform.WindowsEditor, "powershell.exe", "irm https://unity.com/install.ps1 | iex")]
         [TestCase(RuntimePlatform.OSXEditor, "/bin/bash", "curl -fsSL https://unity.com/install.sh | bash")]
@@ -217,7 +208,6 @@ namespace RiseOn.Core.Tests {
                 Assert.That(Snapshot(), Is.EqualTo(before));
             } finally { Directory.Delete(root, true); }
         }
-        [TestCase("    ~~~", "legacy")]
         [TestCase("    ~~~", "current")]
         [TestCase("    ~~~", "append")]
         [TestCase("\t~~~", "append")]
@@ -229,8 +219,8 @@ namespace RiseOn.Core.Tests {
             try {
                 var path = Path.Combine(root, "AGENTS.md");
                 var text = "~~~text\r\n" + line + "\r\n";
-                if (scenario is "legacy" or "current") {
-                    var body = scenario == "legacy" ? "Use the installed RiseOn setup guide and skills. Discover setup capabilities from the project, preview mutations, apply with the returned revision, and collect issues again." : "Read Docs/AI/RiseOnSetup.md and the riseon-setup skill in this project. Discover registered actions, preview mutations, apply with the returned revision, then collect issues again.";
+                if (scenario is "current") {
+                    var body = "Read Docs/AI/RiseOnSetup.md and the riseon-setup skill in this project. Discover registered actions, preview mutations, apply with the returned revision, then collect issues again.";
                     text += CoreActions.MergeMarkedBlock("", body, "v1") + "~~~\n";
                 }
                 File.WriteAllText(path, text, new UTF8Encoding(false));
@@ -254,7 +244,7 @@ namespace RiseOn.Core.Tests {
             Assert.That(AiInstallAction.CanReplace(text, text), Is.True);
             foreach (var newline in new[] { "\n", "\r\n" }) {
                 var previous = "<!-- RISEON-AI-MANAGED " + CoreActions.HashText(source) + " -->" + newline + source;
-                Assert.That(AiInstallAction.CanReplace(previous, text), Is.True);
+                Assert.That(AiInstallAction.CanReplace(previous, text), Is.False);
                 Assert.That(AiInstallAction.CanReplace(previous + "edit", text), Is.False);
             }
             Assert.That(AiInstallAction.CanReplace(text.Replace("Discover", "Custom"), text), Is.False);
@@ -331,30 +321,52 @@ namespace RiseOn.Core.Tests {
             while (!pending.IsCompleted) yield return null;
             Assert.That(pending.Result.status, Is.EqualTo("applied"));
         }
-        [UnityTest] public IEnumerator ReloadReconcilerTerminatesAnExpiredUnresolvedJobAndUnlocks() {
-            var job = "Library/RiseOn/package-job.json"; var failure = "Library/RiseOn/package-job-failure.json";
-            var beforeJob = File.Exists(job) ? File.ReadAllBytes(job) : null; var beforeFailure = File.Exists(failure) ? File.ReadAllBytes(failure) : null;
-            try {
-                Directory.CreateDirectory(Path.GetDirectoryName(job));
-                File.WriteAllText(job, "{\"id\":\"test\",\"operation\":\"Reload failure probe\",\"add\":[\"com.riseon.nonexistent-test@999.0.0\"],\"remove\":[],\"startedUtc\":1,\"timeoutSeconds\":1}");
-                LogAssert.Expect(LogType.Error, new Regex("Reload failure probe failed after reload"));
-                PackageJobs.ReconcilePersisted();
-                Assert.That(PackageJobs.IsRunning, Is.False); Assert.That(File.Exists(job), Is.False); Assert.That(File.ReadAllText(failure), Does.Contain("Reload failure probe"));
-                yield return null;
-            } finally {
-                PackageJobs.End(); if (beforeJob == null) File.Delete(job); else File.WriteAllBytes(job, beforeJob); if (beforeFailure == null) File.Delete(failure); else File.WriteAllBytes(failure, beforeFailure);
+        sealed class ReloadFixture : IDisposable {
+            readonly Func<string> original = PackageJobs.ProjectRoot;
+            readonly string root = Path.Combine(Path.GetTempPath(), "riseon-reload-" + Guid.NewGuid().ToString("N"));
+            internal string Manifest => Path.Combine(root, "Packages", "manifest.json");
+            internal string Journal => Path.Combine(root, "Library", "RiseOn", "package-job.json");
+            internal string Receipt => Path.Combine(root, "Library", "RiseOn", "package-job-result.json");
+            internal string Failure => Path.Combine(root, "Library", "RiseOn", "package-job-failure.json");
+            internal ReloadFixture(string operation, long startedUtc) {
+                Assert.That(PackageJobs.IsRunning, Is.False);
+                Directory.CreateDirectory(Path.GetDirectoryName(Journal));
+                Directory.CreateDirectory(Path.GetDirectoryName(Manifest));
+                File.WriteAllText(Manifest, @"{""dependencies"":{""com.riseon.nonexistent-test"":""999.0.0""}}");
+                File.WriteAllText(Journal, Newtonsoft.Json.JsonConvert.SerializeObject(new {
+                    id = Guid.NewGuid().ToString("N"), operation, phase = "dispatched",
+                    manifestPath = Manifest, add = Array.Empty<string>(), remove = new[] { "com.riseon.nonexistent-test" }, startedUtc, timeoutSeconds = 120
+                }));
+                PackageJobs.ProjectRoot = () => root;
+            }
+            public void Dispose() {
+                try { PackageJobs.End(); }
+                finally { PackageJobs.ProjectRoot = original; Directory.Delete(root, true); }
             }
         }
-        [Test] public void ReloadReconcilerIsIdempotentForTheSameDurableJob() {
-            var job = "Library/RiseOn/package-job.json"; var before = File.Exists(job) ? File.ReadAllBytes(job) : null;
-            try {
-                Directory.CreateDirectory(Path.GetDirectoryName(job));
-                File.WriteAllText(job, "{\"id\":\"idempotent\",\"operation\":\"Idempotent reload probe\",\"add\":[\"com.riseon.nonexistent-test@999.0.0\"],\"remove\":[],\"startedUtc\":" + DateTimeOffset.UtcNow.ToUnixTimeSeconds() + ",\"timeoutSeconds\":120}");
-                PackageJobs.ReconcilePersisted(); PackageJobs.ReconcilePersisted();
-                Assert.That(PackageJobs.IsRunning, Is.True); Assert.That(File.Exists(job), Is.True);
-                File.Delete(job); PackageJobs.ReconcilePersisted();
-                Assert.That(PackageJobs.IsRunning, Is.True);
-            } finally { PackageJobs.End(); if (before == null) File.Delete(job); else File.WriteAllBytes(job, before); }
+        [UnityTest] public IEnumerator ReloadReconcilerTerminatesAnExpiredUnresolvedJobAndUnlocks() {
+            using (var fixture = new ReloadFixture("Reload failure probe", 1)) {
+                LogAssert.Expect(LogType.Error, new Regex("Reload failure probe failed after reload: Package Manager job exceeded"));
+                PackageJobs.ReconcilePersisted();
+                Assert.That(PackageJobs.IsRunning, Is.False);
+                Assert.That(File.Exists(fixture.Journal), Is.False);
+                Assert.That(File.ReadAllText(fixture.Failure), Does.Contain("Reload failure probe"));
+                Assert.That(File.ReadAllText(fixture.Receipt), Does.Contain("durable timeout"));
+                yield return null;
+            }
+        }
+        [UnityTest] public IEnumerator ReloadReconcilerIsIdempotentForTheSameDurableJob() {
+            using var fixture = new ReloadFixture("Idempotent reload probe", DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            PackageJobs.ReconcilePersisted(); PackageJobs.ReconcilePersisted();
+            Assert.That(PackageJobs.IsRunning, Is.True); Assert.That(File.Exists(fixture.Journal), Is.True);
+            File.Delete(fixture.Journal); PackageJobs.ReconcilePersisted();
+            Assert.That(PackageJobs.IsRunning, Is.True);
+            Assert.That(File.Exists(fixture.Receipt), Is.False);
+            File.WriteAllText(fixture.Manifest, @"{""dependencies"":{}}");
+            for (var i = 0; i < 60 && PackageJobs.IsRunning; i++) yield return null;
+            Assert.That(PackageJobs.IsRunning, Is.False);
+            Assert.That(File.ReadAllText(fixture.Receipt), Does.Contain("Idempotent reload probe"));
+            Assert.That(File.Exists(fixture.Failure), Is.False);
         }
         [Test] public void PackagePersistenceFailsClosedAndHandoffRequiresExactOwner() {
             var writer = PackageJobs.WriteDurable; var start = PackageJobs.StartRequest; var starts = 0; bool? done = null;

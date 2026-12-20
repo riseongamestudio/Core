@@ -1,5 +1,9 @@
 # Change log
 
+## [8.0.20] - 2026-12-20
+
+- Install the current AI guide and skills once. Leave edited files and unrecognized instruction blocks untouched.
+
 ## [8.0.19] - 2026-12-19
 
 ## [8.0.12] - 2026-12-18
@@ -46,7 +50,7 @@
 
 - Collect imported dependency revisions within a stable dependency generation. Tolerate unrelated artifact processing only after two matching complete snapshots; invalidate stale caches and bound failed collection attempts.
 
-- Break AI command identities over to the Core prefix; migrate Core, Data and Data.Cloud consumers together. See [Core AI migration](Docs/AI/CoreMigration.md).
+- Break AI command identities over to the Core prefix; migrate Core, Data and Data.Cloud consumers together.
 
 - Classify untargeted setup diagnostics consistently in settings and build filters. Match the all-platform target regardless of case.
 

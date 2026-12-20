@@ -12,7 +12,7 @@ LEGACY = re.compile(r'(?<![\w.])utils(?:\.[A-Za-z][\w.]*|/(?:[\w-]+/){2}[\w-]+)|
 SUFFIXES = {'.cs','.md','.json','.py','.ps1','.sh','.txt','.yaml','.yml','.asmdef','.asmref'}
 
 def violations(name, data):
-    if Path(name).suffix.lower() not in SUFFIXES or name.endswith('/Docs/AI/CoreMigration.md'):
+    if Path(name).suffix.lower() not in SUFFIXES:
         return []
     text = data.decode('utf-8-sig', errors='replace')
     if Path(name).name == 'CHANGELOG.md':
