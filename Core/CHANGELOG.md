@@ -1,8 +1,10 @@
 # Change log
 
-## [8.0.19] - 2026-12-19
+## [8.0.20] - 2026-12-20
 
-- Keep the current AI guide and skill payload idempotent while refusing legacy, foreign, or edited documents; remove the obsolete migration-only writer paths.
+- Install the current AI guide and skills once. Leave edited files and unrecognized instruction blocks untouched.
+
+## [8.0.19] - 2026-12-19
 
 ## [8.0.12] - 2026-12-18
 

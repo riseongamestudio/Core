@@ -221,7 +221,7 @@ namespace RiseOn.Core.Editor {
             var eol = text[text.IndexOf('\n', start) - 1] == '\r' ? "\r\n" : "\n";
             string Block(string body) => begin + " v1 hash=" + CoreActions.HashText(body) + " -->" + eol + body + eol + end + " -->";
             var existing = text.Substring(start, after - start);
-            // Only the current generated block is replaceable. Older payloads and
+            // Only accept the current generated block. Other payloads and
             // foreign blocks are user-owned, even when they carry a valid-looking
             // marker or hash.
             return existing == Block(Instruction) ? text : null;
