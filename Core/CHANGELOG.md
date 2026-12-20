@@ -2,6 +2,8 @@
 
 ## [8.0.19] - 2026-12-19
 
+- Keep the current AI guide and skill payload idempotent while refusing legacy, foreign, or edited documents; remove the obsolete migration-only writer paths.
+
 ## [8.0.12] - 2026-12-18
 
 - Publish Core 8.0.11 with corrected Odin 4.1 metadata.
@@ -46,7 +48,7 @@
 
 - Collect imported dependency revisions within a stable dependency generation. Tolerate unrelated artifact processing only after two matching complete snapshots; invalidate stale caches and bound failed collection attempts.
 
-- Break AI command identities over to the Core prefix; migrate Core, Data and Data.Cloud consumers together. See [Core AI migration](Docs/AI/CoreMigration.md).
+- Break AI command identities over to the Core prefix; migrate Core, Data and Data.Cloud consumers together.
 
 - Classify untargeted setup diagnostics consistently in settings and build filters. Match the all-platform target regardless of case.
 

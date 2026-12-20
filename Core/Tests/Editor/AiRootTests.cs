@@ -14,27 +14,18 @@ using UnityEngine.TestTools;
 
 namespace RiseOn.Core.Tests {
     public sealed class AiRootTests {
-        [Test] public void CoreAiIdentityAndGuideMigrationAreCoherent() {
+        [Test] public void CoreAiIdentityAndGuideAreCurrent() {
             Assert.That(new CoreProvider().Id, Is.EqualTo("core"));
             Assert.That(new AiInstallAction().Descriptor.id, Is.EqualTo("core.ai.install"));
             Assert.That(new UnityCliInstallAction().Descriptor.id, Is.EqualTo("core.unity.install"));
             Assert.That(PackAdapterActions.ChangeId, Is.EqualTo("core.pack.change"));
             Assert.That(AiInstallAction.GuideContent, Does.Contain("--pack core").And.Contain("core.pack.result"));
-            Assert.That(AiInstallAction.GuideContent, Does.Not.Contain("](CoreMigration.md)"));
-            var priorGuide = AiInstallAction.Managed(AiInstallAction.GuideContent.Replace(
-                "When upgrading from the previous provider, use the `core` prefix for pack filters, action IDs and issue IDs. Finish pending operations first, discard old previews and rediscover actions. Check `complete` and `unavailableProviders` before relying on an empty issue list.",
-                "See [Core AI migration](CoreMigration.md) for the breaking ID mapping."));
+            Assert.That(AiInstallAction.GuideContent, Does.Not.Contain("utils."));
             var currentGuide = AiInstallAction.Managed(AiInstallAction.GuideContent);
-            Assert.That(AiInstallAction.CanReplace(priorGuide, currentGuide), Is.True);
-            Assert.That(AiInstallAction.CanReplace(priorGuide + "User edit", currentGuide), Is.False);
-            var previous = AiInstallAction.GuideContent.Replace("core.pack.result", "utils" + ".pack.result")
-                .Replace("provider ID is `core`", "provider ID remains `" + "utils" + "`");
-            var start = previous.IndexOf("Discover `unity command riseon actions --pack core`", StringComparison.Ordinal);
-            var end = previous.IndexOf("Use the action schemas; never guess property paths.", start, StringComparison.Ordinal);
-            previous = previous.Remove(start, end - start);
-            var managed = "<!-- RISEON-AI-MANAGED " + CoreActions.HashText(previous) + " -->\n" + previous;
-            Assert.That(AiInstallAction.CanReplace(managed, AiInstallAction.Managed(AiInstallAction.GuideContent)), Is.True);
-            Assert.That(AiInstallAction.CanReplace(managed + "User edit", AiInstallAction.Managed(AiInstallAction.GuideContent)), Is.False);
+            Assert.That(AiInstallAction.CanReplace(currentGuide, currentGuide), Is.True);
+            Assert.That(AiInstallAction.CanReplace(currentGuide + "User edit", currentGuide), Is.False);
+            var oldGuide = currentGuide.Replace("core.pack.result", "utils.pack.result");
+            Assert.That(AiInstallAction.CanReplace(oldGuide, currentGuide), Is.False);
         }
         [TestCase(RuntimePlatform.WindowsEditor, "powershell.exe", "irm https://unity.com/install.ps1 | iex")]
         [TestCase(RuntimePlatform.OSXEditor, "/bin/bash", "curl -fsSL https://unity.com/install.sh | bash")]
@@ -217,7 +208,6 @@ namespace RiseOn.Core.Tests {
                 Assert.That(Snapshot(), Is.EqualTo(before));
             } finally { Directory.Delete(root, true); }
         }
-        [TestCase("    ~~~", "legacy")]
         [TestCase("    ~~~", "current")]
         [TestCase("    ~~~", "append")]
         [TestCase("\t~~~", "append")]
@@ -229,8 +219,8 @@ namespace RiseOn.Core.Tests {
             try {
                 var path = Path.Combine(root, "AGENTS.md");
                 var text = "~~~text\r\n" + line + "\r\n";
-                if (scenario is "legacy" or "current") {
-                    var body = scenario == "legacy" ? "Use the installed RiseOn setup guide and skills. Discover setup capabilities from the project, preview mutations, apply with the returned revision, and collect issues again." : "Read Docs/AI/RiseOnSetup.md and the riseon-setup skill in this project. Discover registered actions, preview mutations, apply with the returned revision, then collect issues again.";
+                if (scenario is "current") {
+                    var body = "Read Docs/AI/RiseOnSetup.md and the riseon-setup skill in this project. Discover registered actions, preview mutations, apply with the returned revision, then collect issues again.";
                     text += CoreActions.MergeMarkedBlock("", body, "v1") + "~~~\n";
                 }
                 File.WriteAllText(path, text, new UTF8Encoding(false));
@@ -254,7 +244,7 @@ namespace RiseOn.Core.Tests {
             Assert.That(AiInstallAction.CanReplace(text, text), Is.True);
             foreach (var newline in new[] { "\n", "\r\n" }) {
                 var previous = "<!-- RISEON-AI-MANAGED " + CoreActions.HashText(source) + " -->" + newline + source;
-                Assert.That(AiInstallAction.CanReplace(previous, text), Is.True);
+                Assert.That(AiInstallAction.CanReplace(previous, text), Is.False);
                 Assert.That(AiInstallAction.CanReplace(previous + "edit", text), Is.False);
             }
             Assert.That(AiInstallAction.CanReplace(text.Replace("Discover", "Custom"), text), Is.False);
