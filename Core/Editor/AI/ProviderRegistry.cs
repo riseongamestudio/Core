@@ -21,11 +21,17 @@ namespace RiseOn.Core.Editor {
     [Serializable]
     public sealed class FileChange {
         public string path;
-        public string beforeHash;
-        public string afterHash;
+        // JsonUtility serializes a null string as "". Keep plans stable across the CLI wire format.
+        public string beforeHash = "";
+        public string afterHash = "";
         public string operation;
         public FileChange() { }
-        public FileChange(string path, string beforeHash, string afterHash, string operation) { this.path = path; this.beforeHash = beforeHash; this.afterHash = afterHash; this.operation = operation; }
+        public FileChange(string path, string beforeHash, string afterHash, string operation) {
+            this.path = path;
+            this.beforeHash = beforeHash ?? "";
+            this.afterHash = afterHash ?? "";
+            this.operation = operation;
+        }
     }
 
     [Serializable]

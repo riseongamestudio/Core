@@ -1,5 +1,9 @@
 # Change log
 
+## [8.0.21] - 2026-12-20
+
+- Preserve file change plans across CLI JSON serialization when Unity must compute the final asset or metadata hash during Apply.
+
 ## [8.0.20] - 2026-12-20
 
 - Install the current AI guide and skills once. Leave edited files and unrecognized instruction blocks untouched.
