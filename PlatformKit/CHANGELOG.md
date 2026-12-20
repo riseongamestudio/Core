@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [3.0.3] - 2026-12-20
+
+- Add headless typed settings create, validate, preview and apply actions with revision, ownership, stale-plan, no-op and readback guards.
+- Keep PlatformKit settings creation scoped to the canonical project-owned Resources asset.
+
 ## [3.0.2] - 2026-12-19
 
 - Require Odin Inspector through the single `ODIN_INSPECTOR_4_1` define.

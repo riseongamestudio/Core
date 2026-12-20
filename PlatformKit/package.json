@@ -1,6 +1,6 @@
 {
   "name": "com.riseon.core.platformkit",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "displayName": "RiseOn Core PlatformKit",
   "description": "Platform-faithful UI stand-ins and system feedback for RiseOn packs.",
   "unity": "6000.7",
@@ -18,7 +18,7 @@
     "url": "https://github.com/riseongamestudio/Core.git",
     "directory": "PlatformKit"
   },
-  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.platformkit/3.0.2/PlatformKit/README.md",
+  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.platformkit/3.0.3/PlatformKit/README.md",
   "keywords": [
     "platform-ui",
     "ui-toolkit",
