@@ -55,7 +55,7 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
     }
   ],
   "dependencies": {
-    "com.riseon.core.ui": "3.0.1"
+    "com.riseon.core.ui": "3.0.5"
   }
 }
 ```

@@ -4,6 +4,10 @@ Any significant changes to `com.riseon.core.ui` are noted here. Format according
 
 ## [Unreleased]
 
+## [3.0.5] - 2026-12-19
+
+- Fix the invalid JSON trailing comma in the Core UI package metadata.
+
 ## [3.0.1] - 2026-12-19
 
 - Require Odin Inspector through the single `ODIN_INSPECTOR_4_1` define.
