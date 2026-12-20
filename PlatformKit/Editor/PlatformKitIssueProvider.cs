@@ -6,7 +6,13 @@ using UnityEditor;
 namespace RiseOn.Core.PlatformKit.Editor {
     [InitializeOnLoad]
     internal static class PlatformKitIssueProviderRegistration {
-        static PlatformKitIssueProviderRegistration() { ProviderRegistry.Register(new PlatformKitIssueProvider()); }
+        static PlatformKitIssueProviderRegistration() {
+            Revision.RegisterContext("platformkit.authoring", PlatformKitSetupBackend.AuthoringState);
+            var actions = new List<ICoreAction>();
+            foreach (var id in new[] { PlatformKitSetupAction.Create, PlatformKitSetupAction.Validate, PlatformKitSetupAction.PreviewSettings, PlatformKitSetupAction.ApplySettings })
+                ProviderRegistry.Register<EmptyActionInput>(new PlatformKitSetupAction(id), actions);
+            ProviderRegistry.Register(new PlatformKitIssueProvider(), actions.ToArray());
+        }
     }
     internal sealed class PlatformKitIssueProvider : IIssueProvider {
         public string Id => "core.platformkit";
@@ -18,8 +24,12 @@ namespace RiseOn.Core.PlatformKit.Editor {
             } catch { throw new InvalidOperationException("PlatformKit issue collection failed."); }
         }
         internal static IssueDescriptor[] Describe(bool missingAsset, bool invalidPrefab) {
-            if (missingAsset) return new[] { SettingsIssueProjection.Describe("core.platformkit",
-                SettingsIssue.Info(PlatformKitValidation.DefaultsMessage).WithIdentity("settings.defaults", "settings", PlatformKitValidation.DefaultsMessage)) };
+            if (missingAsset) {
+                var descriptor = SettingsIssueProjection.Describe("core.platformkit",
+                    SettingsIssue.Info(PlatformKitValidation.DefaultsMessage).WithIdentity("settings.defaults", "settings", PlatformKitValidation.DefaultsMessage));
+                descriptor.fixes.Add(new IssueFix(PlatformKitSetupAction.Create, IssueFixKind.Mutation, "{}"));
+                return new[] { descriptor };
+            }
             // The UI reports Error, but PlatformKit has no build guard. SettingsIssue's
             // blocking flag cannot represent this combination, so preserve it explicitly.
             if (invalidPrefab) return new[] { new IssueDescriptor("core.platformkit/prefab.uidocument/settings/all",

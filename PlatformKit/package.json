@@ -9,7 +9,7 @@
     "name": "RiseOn"
   },
   "dependencies": {
-    "com.riseon.core": "8.0.13",
+    "com.riseon.core": "8.0.21",
     "com.unity.modules.uielements": "1.0.0",
     "com.unity.modules.androidjni": "1.0.0"
   },
