@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Add `SettingsAssetUtility.PlannedChange<T>`: the file an action's preview lists when it writes a settings asset.
 - Add `PlannedLeave`: marks a payment sheet, sign-in, permission prompt or store page, so that coming back from it does not count as a new visit.
 - Stop removing `Unity.Pipeline.Attributes` from Players. The filter broke every Player build that also contains Unity Services Core, for example through In-App Purchasing.
 

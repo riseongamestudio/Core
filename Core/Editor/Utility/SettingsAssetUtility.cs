@@ -26,6 +26,14 @@ namespace RiseOn.Core.Editor {
             return AssetFindUtility.Paths("t:" + typeof(T).Name).FirstOrDefault(path => Path.GetFileNameWithoutExtension(path) == resourceName);
         }
 
+        /// <summary>What an action's preview lists when it writes this settings asset: an update of the project's asset, or its creation.</summary>
+        public static FileChange PlannedChange<T>(string resourceName) where T : ScriptableObject {
+            var path = FindPath<T>(resourceName);
+            return path == null
+                ? new FileChange(DefaultPath(resourceName), "", "", "create")
+                : new FileChange(path, CoreActions.Hash(path), "", "update");
+        }
+
         private static void ValidateName(string resourceName) {
             if (string.IsNullOrWhiteSpace(resourceName) || resourceName is "." or ".." || resourceName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0
                 || resourceName.Contains('/') || resourceName.Contains('\\')) throw new ArgumentException("Use an asset name without a folder.", nameof(resourceName));
