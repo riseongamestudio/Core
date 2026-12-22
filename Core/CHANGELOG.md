@@ -1,5 +1,9 @@
 # Change log
 
+## [Unreleased]
+
+- Add `PlannedLeave`: marks a payment sheet, sign-in, permission prompt or store page, so that coming back from it does not count as a new visit.
+
 ## [8.0.21] - 2026-12-20
 
 - Preserve file change plans across CLI JSON serialization when Unity must compute the final asset or metadata hash during Apply.
