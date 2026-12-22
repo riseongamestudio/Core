@@ -109,7 +109,7 @@ namespace RiseOn.Core.PlatformKit
         static GameObject EnsureEditorHost()
         {
             if (editorHost != null) return editorHost;
-            editorHost = PlatformKitSettings.CustomizationPrefab != null ? UnityEngine.Object.Instantiate(PlatformKitSettings.CustomizationPrefab) : new GameObject("RiseOnPlatformKitEditorHost");
+            editorHost = PlatformKitSettings.CustomSheetView != null ? UnityEngine.Object.Instantiate(PlatformKitSettings.CustomSheetView) : new GameObject("RiseOnPlatformKitEditorHost");
             editorHost.name = "RiseOnPlatformKitEditorHost";
             if (!editorHost.TryGetComponent<UIDocument>(out var document)) document = editorHost.AddComponent<UIDocument>();
             document.visualTreeAsset = null;
@@ -236,6 +236,13 @@ namespace RiseOn.Core.PlatformKit
         VisualElement view;
         Label pageTitle;
 
+        static string backText, closeText;
+        /// <summary>The toolbar labels. Assign the game's language before building a view; null goes back to the settings page.</summary>
+        public static string BackText { get => backText ?? PlatformKitSettings.Text.back; set => backText = value; }
+        public static string CloseText { get => closeText ?? PlatformKitSettings.Text.close; set => closeText = value; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetText() => backText = closeText = null;
+
         public PlatformSheetResult Result { get; private set; }
         public string CurrentPage => pages.Peek().Name;
         public event Action<PlatformSheetResult> Completed;
@@ -296,7 +303,7 @@ namespace RiseOn.Core.PlatformKit
         internal VisualElement BuildView(VisualElement content, Action close, PlatformTheme theme, PlatformStyle style)
         {
             if (Result is not PlatformSheetResult.None) throw new InvalidOperationException("The sheet is closed.");
-            var root = new VisualElement { name = "platform-sheet" }; root.AddToClassList("platform-sheet"); root.style.flexGrow = 1; PlatformMaterial.Apply(root, theme, style); var toolbar = new VisualElement { name = "toolbar" }; toolbar.AddToClassList("platform-sheet__toolbar"); var back = new Button(() => Back()) { text = "Back" }; var closeButton = new Button(() => { Close(); close?.Invoke(); }) { text = "Close" }; pageTitle = new Label(CurrentPage) { name = "page" }; toolbar.Add(back); toolbar.Add(pageTitle); toolbar.Add(closeButton); root.Add(toolbar); contentHost = new VisualElement { name = "content" }; if (content != null) pages.Peek().Content = content; RenderPage(); root.Add(contentHost); PlatformKitView.AnimateOnAttach(root, root, root, null); view = PlatformKitView.Customize(root); return view;
+            var root = new VisualElement { name = "platform-sheet" }; root.AddToClassList("platform-sheet"); root.style.flexGrow = 1; PlatformMaterial.Apply(root, theme, style); var toolbar = new VisualElement { name = "toolbar" }; toolbar.AddToClassList("platform-sheet__toolbar"); var back = new Button(() => Back()) { text = BackText }; var closeButton = new Button(() => { Close(); close?.Invoke(); }) { text = CloseText }; pageTitle = new Label(CurrentPage) { name = "page" }; toolbar.Add(back); toolbar.Add(pageTitle); toolbar.Add(closeButton); root.Add(toolbar); contentHost = new VisualElement { name = "content" }; if (content != null) pages.Peek().Content = content; RenderPage(); root.Add(contentHost); PlatformKitView.AnimateOnAttach(root, root, root, null); view = PlatformKitView.Customize(root); return view;
         }
     }
 
@@ -345,6 +352,17 @@ namespace RiseOn.Core.PlatformKit
         ListView listView;
         Button allButton;
         Button friendsButton;
+
+        static string scopeText, allText, friendsText, loadingText, emptyText, errorText;
+        /// <summary>What players read on the list sheet. Assign the game's language before building a view; null goes back to the settings page.</summary>
+        public static string ScopeText { get => scopeText ?? PlatformKitSettings.Text.scope; set => scopeText = value; }
+        public static string AllText { get => allText ?? PlatformKitSettings.Text.all; set => allText = value; }
+        public static string FriendsText { get => friendsText ?? PlatformKitSettings.Text.friends; set => friendsText = value; }
+        public static string LoadingText { get => loadingText ?? PlatformKitSettings.Text.loading; set => loadingText = value; }
+        public static string EmptyText { get => emptyText ?? PlatformKitSettings.Text.empty; set => emptyText = value; }
+        public static string ErrorText { get => errorText ?? PlatformKitSettings.Text.error; set => errorText = value; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetText() => scopeText = allText = friendsText = loadingText = emptyText = errorText = null;
 
         public PlatformListState State { get; private set; } = PlatformListState.Empty;
         public PlatformListScope Scope { get; private set; } = PlatformListScope.All;
@@ -413,7 +431,7 @@ namespace RiseOn.Core.PlatformKit
         {
             if (stateLabel != null)
             {
-                stateLabel.text = State.ToString();
+                stateLabel.text = State switch { PlatformListState.Loading => LoadingText, PlatformListState.Empty => EmptyText, PlatformListState.Error => ErrorText, _ => "" };
                 stateLabel.style.display = State is PlatformListState.Ready ? DisplayStyle.None : DisplayStyle.Flex;
             }
             allButton?.EnableInClassList("platform-list-sheet__active-scope", Scope is PlatformListScope.All);
@@ -433,7 +451,7 @@ namespace RiseOn.Core.PlatformKit
         }
         internal VisualElement BuildView(PlatformTheme theme, PlatformStyle style)
         {
-            var root = new VisualElement { name = "platform-list-sheet" }; root.AddToClassList("platform-list-sheet"); PlatformMaterial.Apply(root, theme, style); var toolbar = new VisualElement { name = "toolbar" }; toolbar.AddToClassList("platform-list-sheet__toolbar"); toolbar.Add(new Label("Scope")); allButton = new Button(() => SetScope(PlatformListScope.All)) { text = "All", name = "scope-all" }; friendsButton = new Button(() => SetScope(PlatformListScope.Friends)) { text = "Friends", name = "scope-friends" }; toolbar.Add(allButton); toolbar.Add(friendsButton); root.Add(toolbar); stateLabel = new Label(State.ToString()) { name = "state" }; root.Add(stateLabel); root.Add(BuildListView()); RefreshView(); PlatformKitView.AnimateOnAttach(root, root, root, null); return PlatformKitView.Customize(root);
+            var root = new VisualElement { name = "platform-list-sheet" }; root.AddToClassList("platform-list-sheet"); PlatformMaterial.Apply(root, theme, style); var toolbar = new VisualElement { name = "toolbar" }; toolbar.AddToClassList("platform-list-sheet__toolbar"); toolbar.Add(new Label(ScopeText)); allButton = new Button(() => SetScope(PlatformListScope.All)) { text = AllText, name = "scope-all" }; friendsButton = new Button(() => SetScope(PlatformListScope.Friends)) { text = FriendsText, name = "scope-friends" }; toolbar.Add(allButton); toolbar.Add(friendsButton); root.Add(toolbar); stateLabel = new Label { name = "state" }; root.Add(stateLabel); root.Add(BuildListView()); RefreshView(); PlatformKitView.AnimateOnAttach(root, root, root, null); return PlatformKitView.Customize(root);
         }
     }
 

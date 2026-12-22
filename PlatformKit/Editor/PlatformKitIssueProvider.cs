@@ -20,7 +20,7 @@ namespace RiseOn.Core.PlatformKit.Editor {
         public IEnumerable<IssueDescriptor> Collect(IssueCollectContext context) {
             try {
                 var asset = PlatformKitSettingsProvider.LoadAsset();
-                return Describe(asset == null, asset != null && PlatformKitValidation.InvalidPrefab(asset.CustomizationPrefab));
+                return Describe(asset == null, asset != null && PlatformKitValidation.InvalidPrefab(asset.CustomSheetView));
             } catch { throw new InvalidOperationException("PlatformKit issue collection failed."); }
         }
         internal static IssueDescriptor[] Describe(bool missingAsset, bool invalidPrefab) {

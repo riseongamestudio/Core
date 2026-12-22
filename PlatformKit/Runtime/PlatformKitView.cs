@@ -22,14 +22,14 @@ namespace RiseOn.Core.PlatformKit
             var sheet = Resources.Load<StyleSheet>("PlatformKit");
             if (sheet == null) throw new InvalidOperationException("PlatformKit style sheet is missing.");
             surface.styleSheets.Add(sheet);
-            var prefab = PlatformKitSettings.CustomizationPrefab;
+            var prefab = PlatformKitSettings.CustomSheetView;
             if (prefab == null) return surface;
             var document = prefab.GetComponent<UIDocument>();
             if (document == null || document.visualTreeAsset == null)
-                throw new InvalidOperationException("The PlatformKit customization prefab needs a UIDocument with a VisualTreeAsset.");
+                throw new InvalidOperationException("The PlatformKit custom sheet view needs a UIDocument with a VisualTreeAsset.");
             var wrapper = document.visualTreeAsset.CloneTree();
             var slot = wrapper.Q<VisualElement>("platformkit-content");
-            if (slot == null) throw new InvalidOperationException("The PlatformKit customization template needs a platformkit-content slot.");
+            if (slot == null) throw new InvalidOperationException("The PlatformKit custom sheet view template needs a platformkit-content slot.");
             wrapper.style.flexGrow = 1;
             slot.style.flexGrow = 1;
             slot.Add(surface);

@@ -42,7 +42,7 @@ namespace RiseOn.Core.PlatformKit.Editor
                         if (GUILayout.Button("Create settings asset")) asset = CreateAsset();
                         return;
                     }
-                    var prefab = asset.CustomizationPrefab;
+                    var prefab = asset.CustomSheetView;
                     if (PlatformKitValidation.InvalidPrefab(prefab))
                         EditorGUILayout.HelpBox(PlatformKitValidation.PrefabMessage, MessageType.Error);
                     using (var change = new EditorGUI.ChangeCheckScope())

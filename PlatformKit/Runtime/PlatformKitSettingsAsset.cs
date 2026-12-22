@@ -4,23 +4,43 @@ using Sirenix.OdinInspector;
 
 namespace RiseOn.Core.PlatformKit
 {
+    // What players read on the pack-drawn sheets. A game in another language assigns the properties of the sheet classes.
+    [System.Serializable]
+    internal sealed class PlatformKitText
+    {
+        public string back = "Back";
+        public string close = "Close";
+        public string scope = "Scope";
+        public string all = "All";
+        public string friends = "Friends";
+        public string loading = "Loading";
+        public string empty = "Empty";
+        public string error = "Error";
+    }
+
     internal sealed class PlatformKitSettingsAsset : ScriptableObject
     {
-        [SerializeField, Tooltip("A UIDocument prefab for pack-drawn surfaces. Native alerts on devices always use the OS dialog.")]
-        GameObject customizationPrefab;
+        [InfoBox("Empty uses the built-in view.", InfoMessageType.None, nameof(UsesBuiltInView))]
+        [SerializeField, LabelText("Custom Sheet View"), Tooltip("A UIDocument prefab for pack-drawn surfaces. Empty uses the built-in view. Native alerts on devices always use the OS dialog.")]
+        GameObject customSheetView;
         [SerializeField, PropertyRange(30000, 32767)] int sortingOrder = 32000;
         [SerializeField, Tooltip("Reduce motion in addition to the OS accessibility setting.")] bool reducedMotion;
 
-        internal GameObject CustomizationPrefab => customizationPrefab;
+        [SerializeField, LabelText("Player text")] PlatformKitText text = new();
+
+        bool UsesBuiltInView => customSheetView == null;
+
+        internal GameObject CustomSheetView => customSheetView;
+        internal PlatformKitText Text => text;
         internal int SortingOrder => sortingOrder;
         internal bool ReducedMotion => reducedMotion;
 
         internal void Configure(GameObject prefab, int order, bool reduced)
         {
             if (prefab != null && prefab.GetComponent<UIDocument>() == null)
-                throw new System.ArgumentException("The customization prefab requires a UIDocument.", nameof(prefab));
+                throw new System.ArgumentException("The custom sheet view requires a UIDocument.", nameof(prefab));
             if (order < 30000 || order > 32767) throw new System.ArgumentOutOfRangeException(nameof(order));
-            customizationPrefab = prefab;
+            customSheetView = prefab;
             sortingOrder = order;
             reducedMotion = reduced;
         }
@@ -43,7 +63,9 @@ namespace RiseOn.Core.PlatformKit
                 return asset;
             }
         }
-        internal static GameObject CustomizationPrefab => Asset == null ? null : Asset.CustomizationPrefab;
+        internal static GameObject CustomSheetView => Asset == null ? null : Asset.CustomSheetView;
+        internal static PlatformKitText Text => Asset == null ? DefaultText : Asset.Text;
+        static readonly PlatformKitText DefaultText = new();
         internal static int SortingOrder => Asset == null ? 32000 : Asset.SortingOrder;
         internal static bool ReducedMotion => (Asset != null && Asset.ReducedMotion) || SystemReducedMotion();
 

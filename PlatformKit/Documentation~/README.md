@@ -26,7 +26,8 @@ Add these drawn elements to a themed UIDocument owned by your consumer. The pack
 
 Open **Project Settings > RiseOn > PlatformKit**. The single asset at `Assets/RiseOn/PlatformKit/Resources/PlatformKitSettings.asset` is included by Unity and loaded lazily after subsystem reset, including a fresh player. Opening the page only reads this location. Click **Create settings asset** to create it; existing assets elsewhere are never moved or selected automatically. Editing uses the shared Core SettingsTree (Undo, choice controls and deferred save).
 
-- **Customization prefab:** a prefab with a UIDocument and VisualTreeAsset containing a named `platformkit-content` slot. The builders clone this template and insert their surface into that slot, preserving its stylesheet resources. The emulation host instantiates the prefab and owns a cloned PanelSettings. Native mobile alerts continue to use the OS dialog.
+- **Custom Sheet View:** empty uses the built-in view. Otherwise a prefab with a UIDocument and VisualTreeAsset containing a named `platformkit-content` slot. The builders clone this template and insert their surface into that slot, preserving its stylesheet resources. The emulation host instantiates the prefab and owns a cloned PanelSettings. Native mobile alerts continue to use the OS dialog.
+- **Player text:** the labels of the drawn sheets (Back, Close, Scope, All, Friends, Loading, Empty, Error), English by default. A game in another language assigns `PlatformSheet.BackText`, `PlatformListSheet.AllText` and the other properties before building a view.
 - **Sorting order:** defaults to 32000 in the native-emulation band 30000–32767. The emulation host applies this value to its owned panel.
 - **Reduced motion:** additionally reduces motion when enabled. OS Reduce Motion on iOS and disabled animator duration scale on Android also reduce it.
 

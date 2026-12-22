@@ -155,7 +155,7 @@ namespace RiseOn.Core.PlatformKit.Tests
                 Assert.AreEqual(-1, control.selectedIndex);
                 Assert.IsEmpty(control.selectedIndices);
                 Assert.AreSame(list.Rows, control.itemsSource);
-                Assert.AreEqual(list.State.ToString(), view.Q<Label>("state").text);
+                Assert.AreEqual(list.State is PlatformListState.Ready ? "" : list.State.ToString(), view.Q<Label>("state").text);
             }
         }
 
@@ -206,7 +206,7 @@ namespace RiseOn.Core.PlatformKit.Tests
             Assert.AreSame(unrelated, AssetDatabase.LoadAssetAtPath<PlatformKitSettingsAsset>(UnrelatedSettingsPath));
             Assert.AreEqual(32001, unrelated.SortingOrder);
             Assert.AreEqual(SettingsPath, AssetDatabase.GetAssetPath(asset));
-            asset.Configure(asset.CustomizationPrefab, 32123, true);
+            asset.Configure(asset.CustomSheetView, 32123, true);
             EditorUtility.SetDirty(asset);
             AssetDatabase.SaveAssetIfDirty(asset);
             PlatformKitSettings.Reload();
@@ -235,7 +235,7 @@ namespace RiseOn.Core.PlatformKit.Tests
         public IEnumerator PublicShowRendersAndCompletesThroughAction()
         {
             var settings = CreateSettings();
-            settings.Configure(settings.CustomizationPrefab, 32123, true);
+            settings.Configure(settings.CustomSheetView, 32123, true);
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssetIfDirty(settings);
             UnityEditor.SceneManagement.EditorSceneManager.NewScene(UnityEditor.SceneManagement.NewSceneSetup.EmptyScene, UnityEditor.SceneManagement.NewSceneMode.Single);

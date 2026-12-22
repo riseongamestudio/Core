@@ -9,7 +9,7 @@ namespace RiseOn.Core.PlatformKit.Editor {
         internal static bool InvalidPrefab(GameObject prefab) => prefab != null && prefab.GetComponent<UnityEngine.UIElements.UIDocument>() == null;
         internal static void RequireValid(PlatformKitSettingsAsset asset) {
             if (asset == null) throw new InvalidOperationException("Create PlatformKit settings first.");
-            if (InvalidPrefab(asset.CustomizationPrefab)) throw new InvalidOperationException(PrefabMessage);
+            if (InvalidPrefab(asset.CustomSheetView)) throw new InvalidOperationException(PrefabMessage);
             if (asset.SortingOrder < 30000 || asset.SortingOrder > 32767) throw new InvalidOperationException(SortingMessage);
         }
     }
