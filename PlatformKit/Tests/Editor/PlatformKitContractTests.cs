@@ -35,6 +35,13 @@ namespace RiseOn.Core.PlatformKit.Tests
             Assert.Throws<ArgumentOutOfRangeException>(() => PlatformKitSettings.EditorStyle((BuildTarget)(-999)));
         }
 
+        [Test]
+        public void AlertRejectsADefaultActionAndAnUndefinedStyle()
+        {
+            Assert.Throws<ArgumentException>(() => new PlatformAlertRequest("t", "m", new PlatformAlertAction[1]));
+            Assert.Throws<ArgumentException>(() => new PlatformAlertAction("OK", (PlatformAlertActionStyle)9));
+        }
+
         const string SettingsPath = PlatformKitSettingsProvider.AssetPath;
         const string UnrelatedSettingsPath = "Assets/PlatformKitSettings.asset";
         const string FixtureFolder = "Assets/PlatformKitTestFixture";

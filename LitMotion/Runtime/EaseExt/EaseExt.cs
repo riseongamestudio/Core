@@ -30,7 +30,9 @@ namespace RiseOn.Core.LitMotion {
             this.curve = curve ?? throw new ArgumentNullException(nameof(curve));
         }
 
+        /// <exception cref="ArgumentException"><paramref name="t"/> is NaN or infinite.</exception>
         public float Evaluate(float t) {
+            if (!float.IsFinite(t)) throw new ArgumentException("Progress must be finite.", nameof(t));
             return IsCustom ? curve.Evaluate(t) : EaseUtility.Evaluate(t, ease);
         }
     }

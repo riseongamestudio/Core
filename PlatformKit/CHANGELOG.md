@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- A default alert action, an undefined action style and an undefined feedback cue throw `ArgumentException`.
+
 ## [3.0.3] - 2026-12-20
 
 - Add headless typed settings create, validate, preview and apply actions with revision, ownership, stale-plan, no-op and readback guards.

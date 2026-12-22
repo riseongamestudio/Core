@@ -68,7 +68,7 @@ Dev uses renderer controller when needing to change pivot in parent object; Deve
 
 ## Quick start
 
-** Attach an object to the corner of another sprite**: add `SpriteRendererAnchorer`, drag target sprite into *Target*, select *Anchor*. Objects follow even in Edit mode.
+** Attach an object to the corner of another sprite**: add `SpriteRendererAnchorer`, drag target sprite into *Target*, select *Anchor*. Objects follow even in Edit mode. In Play mode the anchorer places the object once and then disables itself (*Disable On First Enable*, on by default); turn that off for an object that must keep following.
 
 **Change pivot sprite without editing sprite**: add `SpriteRendererExt` to a GameObject; it creates child `Renderer`. Select the sprite now in the Inspector component then select *Pivot* (9 points or custom).
 

@@ -14,6 +14,8 @@ Two specific versions: `SpriteRendererAnchorer` (following `SpriteRenderer`, inc
 
 Component runs in Edit mode, so the object follows even when edited Scene view.
 
+In Play mode *Disable On First Enable* (on by default) makes the component place the object once and then disable itself. Turn it off for an object that must keep following, such as an icon on a moving sprite.
+
 *Update Pos From Anchor* button realigns now. From code:
 
 ```csharp
