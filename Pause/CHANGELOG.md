@@ -2,6 +2,10 @@
 
 Installer and upgrader log, according to Keep a Changelog.
 
+## [Unreleased]
+
+- A wrong pause handler setup no longer stops Play Mode: it logs a warning that names the settings page.
+
 ## [3.0.2] - 2026-12-19
 
 - Require Odin Inspector 4.1 with the `ODIN_INSPECTOR_4_1` define.

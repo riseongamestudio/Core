@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Add `Result<TCode>`, `Result<T, TCode>` and `ResultError`, which the async calls of every RiseOn pack return.
+- Add `PlayCheck`: on entering Play Mode, a pack that is not set up yet logs one warning that names its settings page. Play goes on.
 - `unity command riseon settings` lists the settings assets of every installed pack and their values, and the action `core.settings.set` changes them with a preview.
 - The **RiseOn** overview lists the settings page and the issues of every installed pack, not only of the few that registered themselves.
 - Add `SettingsAssetUtility.PlannedChange<T>`: the file an action's preview lists when it writes a settings asset.
