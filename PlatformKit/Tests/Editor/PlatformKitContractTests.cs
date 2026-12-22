@@ -196,7 +196,7 @@ namespace RiseOn.Core.PlatformKit.Tests
         [Test]
         public void SettingsLoadThroughResourcesAndDriveMotion()
         {
-            Assert.IsNull(PlatformKitSettingsProvider.LoadAsset());
+            Assume.That(PlatformKitSettingsProvider.LoadAsset() == null, "Runs only in a project without PlatformKit settings.");
             var asset = CreateSettings();
             var unrelated = ScriptableObject.CreateInstance<PlatformKitSettingsAsset>();
             unrelated.Configure(null, 32001, false);
