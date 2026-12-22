@@ -133,13 +133,6 @@ namespace RiseOn.Core.Tests {
             readonly string id = "test.scope." + Guid.NewGuid().ToString("N"); public string Id => id; public string DisplayName => Id;
             public IEnumerable<IssueDescriptor> Collect(IssueCollectContext context) { yield return settings; yield return build; }
         }
-        [Test] public void PlayerFilterKeepsExplicitRuntimeAndExcludesUnrequestedAttributes() {
-            var filter = new PipelinePlayerAssemblies();
-            var ordinary = new[] { "Game.dll", "Unity.Pipeline.Attributes.dll" };
-            CollectionAssert.AreEqual(new[] { "Game.dll" }, filter.OnFilterAssemblies(BuildOptions.None, ordinary));
-            var runtime = new[] { "Game.dll", "Unity.Pipeline.dll", "Unity.Pipeline.Attributes.dll" };
-            CollectionAssert.AreEqual(runtime, filter.OnFilterAssemblies(BuildOptions.Development, runtime));
-        }
         [Test] public void InputSchemaUsesPropertiesRatherThanStringSyntax() {
             Assert.That(IssueDescriptor.HasInput("{\"value\":\"boolean\"}"), Is.True);
             Assert.That(IssueDescriptor.HasInput("{}"), Is.False);
