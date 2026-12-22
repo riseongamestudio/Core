@@ -1,4 +1,4 @@
-using NUnit.Framework;
+﻿using NUnit.Framework;
 
 namespace RiseOn.Core.Tests {
     internal sealed class PlannedLeaveTests {

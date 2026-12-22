@@ -20,7 +20,8 @@ namespace RiseOn.Core.PlatformKit
 
     internal sealed class PlatformKitSettingsAsset : ScriptableObject
     {
-        [InfoBox("Empty uses the built-in view.", InfoMessageType.None, nameof(UsesBuiltInView))]
+        [InfoBox("Empty uses the built-in view.", InfoMessageType.None, nameof(UsesBuiltInView))]
+
         [SerializeField, LabelText("Custom Sheet View"), Tooltip("A UIDocument prefab for pack-drawn surfaces. Empty uses the built-in view. Native alerts on devices always use the OS dialog.")]
         GameObject customSheetView;
         [SerializeField, PropertyRange(30000, 32767)] int sortingOrder = 32000;
@@ -28,8 +29,10 @@ namespace RiseOn.Core.PlatformKit
 
         [SerializeField, LabelText("Player text")] PlatformKitText text = new();
 
-        bool UsesBuiltInView => customSheetView == null;
-
+        bool UsesBuiltInView => customSheetView == null;
+
+
+
         internal GameObject CustomSheetView => customSheetView;
         internal PlatformKitText Text => text;
         internal int SortingOrder => sortingOrder;
