@@ -57,9 +57,9 @@ namespace RiseOn.Core.Editor {
         internal readonly IReadOnlyList<RootSortingRow> Sorting;
         internal readonly IReadOnlyList<RootSortingFinding> SortingFindings;
         internal readonly int IssueContributorCount;
-        internal string IssueSummary => Issues.Count != 0 ? Issues.Count + " issue(s) reported by registered owners. Build validators still run independently." : IssueContributorCount == 0 ? "No issue contributors are registered. Project health has not been assessed." :
-            Issues.Count == 0 ? "Registered owners reported no issues. Other installed packs have not been assessed here; build validators still run independently." :
-            Issues.Count + " issue(s) reported by registered owners. Build validators still run independently.";
+        internal string IssueSummary => Issues.Count != 0 ? Issues.Count + " issue(s) reported by the installed packs. Build validators still run independently." : IssueContributorCount == 0 ? "No issue contributors are registered. Project health has not been assessed." :
+            Issues.Count == 0 ? "The installed packs report no issues. Build validators still run independently." :
+            Issues.Count + " issue(s) reported by the installed packs. Build validators still run independently.";
         internal RootOverviewSnapshot(long revision, IEnumerable<RootOwnerRow> owners, IEnumerable<RootIssueRow> issues,
             IEnumerable<RootActionRow> actions, IEnumerable<RootSortingRow> sorting) {
             Revision = revision; Owners = Array.AsReadOnly(owners.ToArray()); Issues = Array.AsReadOnly(issues.OrderByDescending(x => x.Issue.Severity).ThenBy(x => x.Owner.OwnerTitle, StringComparer.Ordinal).ThenBy(x => x.Issue.Id, StringComparer.Ordinal).ToArray());

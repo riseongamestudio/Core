@@ -9,6 +9,13 @@ using UnityEngine;
 namespace RiseOn.Core.Tests {
     public sealed class RootSettingsOverviewUnityTests {
         // Compiled offline but executed only by Root after authorizing the frozen isolated Unity projection.
+        [Test] public void EveryPackSettingsPageIsListedOnce() {
+            var registered = RootOverviewRegistry.Store.Registered();
+            Assert.That(registered.Select(owner => owner.SettingsPath), Is.Unique);
+            Assert.That(registered.Select(owner => owner.Id), Is.Unique);
+            Assert.That(registered.Select(owner => owner.SettingsPath), Is.SupersetOf(RootSettingsPages.All.Select(page => page.SettingsPath)));
+            foreach (var page in RootSettingsPages.All) Assert.DoesNotThrow(() => page.Read(), page.SettingsPath);
+        }
         [Test] public void SortingCallbackEditsTheActualAssetWithUndoAndDirty() {
             var path = AssetDatabase.GenerateUniqueAssetPath("Assets/RootOverviewOwnerFixture.asset");
             var owner = ScriptableObject.CreateInstance<RootOverviewTestOwner>();

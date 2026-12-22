@@ -113,7 +113,7 @@ namespace RiseOn.Core.Editor {
 
     /// <summary>Minimal explicit Editor registry. Installed owners register independently of opening their settings pages.</summary>
     public static class RootOverviewRegistry {
-        internal static readonly RootOverviewStore Store = new RootOverviewStore();
+        internal static readonly RootOverviewStore Store = new RootOverviewStore(() => RootSettingsPages.All);
         public static long Revision => Store.Revision;
         public static IDisposable Register(RootOverviewContribution contribution) => Store.Register(contribution);
         public static void Invalidate() => Store.Invalidate();
@@ -122,6 +122,8 @@ namespace RiseOn.Core.Editor {
     // Separate store instances let tests avoid clearing installed owners' registrations. All editor calls run on the editor thread.
     internal sealed class RootOverviewStore {
         readonly Dictionary<string, RootOverviewContribution> items = new Dictionary<string, RootOverviewContribution>(StringComparer.Ordinal);
+        readonly Func<IReadOnlyList<RootOverviewContribution>> pages;
+        internal RootOverviewStore(Func<IReadOnlyList<RootOverviewContribution>> pages = null) { this.pages = pages; }
         internal long Revision { get; private set; }
         internal event Action Changed;
         internal IDisposable Register(RootOverviewContribution contribution) {
@@ -130,7 +132,9 @@ namespace RiseOn.Core.Editor {
             items.Add(contribution.Id, contribution); Invalidate();
             return new Lease(this, contribution);
         }
-        internal RootOverviewContribution[] Registered() => items.Values.OrderBy(x => x.OwnerTitle, StringComparer.Ordinal).ThenBy(x => x.Id, StringComparer.Ordinal).ToArray();
+        internal RootOverviewContribution[] Registered() => items.Values
+            .Concat((pages?.Invoke() ?? Array.Empty<RootOverviewContribution>()).Where(page => items.Values.All(item => item.SettingsPath != page.SettingsPath)))
+            .OrderBy(x => x.OwnerTitle, StringComparer.Ordinal).ThenBy(x => x.Id, StringComparer.Ordinal).ToArray();
         internal void Invalidate() {
             Revision++;
             if (Changed == null) return;

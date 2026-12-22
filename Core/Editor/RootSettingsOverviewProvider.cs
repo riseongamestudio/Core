@@ -94,12 +94,12 @@ namespace RiseOn.Core.Editor {
         }
         void DrawOwners() {
             var data = session.Snapshot.Owners;
-            using var section = ListSection("Owners", "Contributing owner pages", data.Count, "Only explicitly registered owners appear. Installed packages are listed separately below.");
+            using var section = ListSection("Owners", "Settings pages", data.Count, "The settings page of every installed pack. Packages are listed separately below.");
             if (section.Open) owners.Draw(data.Count, i => {
                 var owner = data[i].Owner; var row = Line(); var open = Tail(ref row, 54);
                 Label(row, new GUIContent(owner.OwnerTitle, owner.Id + "\n" + owner.SettingsPath), Section.CutLabel);
                 if (GUI.Button(open, "Open")) Navigate(owner);
-            }, "No owners have registered an overview contribution.");
+            }, "No installed pack has a settings page.");
         }
         void DrawIssues() {
             var snapshot = session.Snapshot;
@@ -116,7 +116,7 @@ namespace RiseOn.Core.Editor {
                     using var disabled = new EditorGUI.DisabledScope(session.Pending || !issue.Action.Enabled);
                     if (GUI.Button(Line(), new GUIContent(issue.Action.Title, issue.Action.DisabledReason))) session.RunIssueAction(item);
                 }
-            }, "No issue rows reported by registered owners.");
+            }, "No issues reported.");
         }
         void DrawActions() {
             var data = session.Snapshot.Actions;
