@@ -1,6 +1,6 @@
 # Change log
 
-## [Unreleased]
+## [8.1.0] - 2026-12-23
 
 - Add `Result<TCode>`, `Result<T, TCode>` and `ResultError`, which the async calls of every RiseOn pack return.
 - Add `PlayCheck`: on entering Play Mode, a pack that is not set up yet logs one warning that names its settings page. Play goes on.

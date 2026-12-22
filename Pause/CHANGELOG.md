@@ -2,7 +2,7 @@
 
 Installer and upgrader log, according to Keep a Changelog.
 
-## [Unreleased]
+## [3.1.0] - 2026-12-23
 
 - A wrong pause handler setup no longer stops Play Mode: it logs a warning that names the settings page.
 

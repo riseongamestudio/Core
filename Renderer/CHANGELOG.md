@@ -2,7 +2,7 @@
 
 Any significant changes to `com.riseon.core.renderer` are noted here. Format according to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), numbered according to [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.1.0] - 2026-12-23
 
 - Document that anchorers place once in Play mode unless *Disable On First Enable* is off.
 

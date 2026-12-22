@@ -44,7 +44,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
   "dependencies": {
-    "com.riseon.core": "8.0.21"
+    "com.riseon.core": "8.1.0"
   }
 }
 ```

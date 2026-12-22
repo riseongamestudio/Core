@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [4.0.0] - 2026-12-23
 
 - **Breaking:** the settings field "Customization prefab" is now "Custom Sheet View" (`customSheetView`); assign it again.
 - The sheet labels are player text: set them on the settings page, or assign `PlatformSheet.BackText` / `CloseText` and `PlatformListSheet.ScopeText` / `AllText` / `FriendsText` / `LoadingText` / `EmptyText` / `ErrorText`.
