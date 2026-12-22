@@ -22,37 +22,26 @@ Package `com.riseon.core`, namespace `RiseOn.Core`.
 
 ## Requirements
 
-This major release requires Unity 6000.7.0f1 or newer. Earlier Editors are unsupported; upgrade the Editor before updating the package.
-
-Paint and Core.Renderer declare their own required Sprite Mask module dependency. Package Manager resolves it through package metadata for all installation routes; the Core package chooser does not supply a separate module-install workaround.
-
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.7.0f1 | | Version being used for development |
-| [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute Inspector in multiple layers, `EnumLabel`, `ForwardAttributesTo`, drawer and tool Editor |
-| `com.unity.modules.uielements` 1.0.0 (UI Toolkit) | Resolved automatically from `package.json`, available in Unity | Search window |
-| `com.unity.modules.physics2d` 1.0.0 | Resolved automatically from `package.json`  | 2D collider utility |
-| `com.unity.modules.audio` 1.0.0 | Resolved automatically from `package.json`  | Stop sound when pausing in Editor |
-| `com.unity.pipeline` 1.0.1 | Resolved automatically from package.json | Editor command registration |
-| `com.unity.nuget.newtonsoft-json` 3.2.2 | Resolved automatically from package.json | Typed action input and validation |
-
-Odin is not available on UPM so it must be installed in the project first. If Odin is missing, the project reports an error from `RiseOn.Core.Requirements`.
+| Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
+| [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Inspector attributes, drawers and Editor tools |
+| `com.unity.modules.unitywebrequest` | Automatic, built into Unity | Web requests |
+| `com.unity.modules.uielements` | Automatic, built into Unity | Search window |
+| `com.unity.modules.physics2d` | Automatic, built into Unity | 2D collider utility |
+| `com.unity.modules.audio` | Automatic, built into Unity | Stops sound when the Editor pauses |
+| `com.unity.pipeline` | Automatic, Unity registry | Editor command registration |
+| `com.unity.nuget.newtonsoft-json` | Automatic, Unity registry | Typed action input and validation |
 
 ## Installation
 
-For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup.md). Start with Unity CLI 1.0.x. Use the Core provider ID `core` for discovery. Preview `core.ai.install` before applying it to a project.
-
-**Registry RiseOn**: add RiseOn registry with scope `com.riseon` `Packages/manifest.json`, then add package:
+Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep the registries and packages the project already has.
 
 <!-- riseon:self-install -->
 ```json
 {
   "scopedRegistries": [
-    {
-      "name": "RiseOn",
-      "url": "https://upm.riseongamestudio.com",
-      "scopes": ["com.riseon"]
-    }
+    { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
   "dependencies": {
     "com.riseon.core": "8.0.21"
@@ -61,13 +50,11 @@ For the Editor setup commands, read the [RiseOn setup guide](Docs/AI/RiseOnSetup
 ```
 <!-- /riseon:self-install -->
 
-**Git URL**: *Package Manager → + → Add package from git URL*:
+Git: in Package Manager, choose **Add package from git URL** and enter `https://github.com/riseongamestudio/Core.git?path=/Core`.
 
-```
-https://github.com/riseongamestudio/Core.git?path=/Core
-```
+Local: set the dependency to a `file:` path, `"com.riseon.core": "file:D:/path/to/Core/Core"`.
 
-**Local directory**: `"com.riseon.core": "file:D:/path/to/Core/Core"`.
+Editor setup commands are in the [RiseOn setup guide](Docs/AI/RiseOnSetup.md). Use Unity CLI 1.0.x and the provider ID `core`. Preview `core.ai.install` before you apply it.
 
 ## Overview
 

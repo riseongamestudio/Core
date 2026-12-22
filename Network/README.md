@@ -18,29 +18,23 @@ Package `com.riseon.core.network`, namespace `RiseOn.Core.Network`. Apart from O
 
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.7.0f1 | | Version being used for development |
-| [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | The pack does not use Odin, but all RiseOn packs need it, for the same installation |
-| `com.unity.modules.unitywebrequest` 1.0.0 | Resolved automatically from `package.json`, available in Unity | Send request via browser on WebGL |
+| Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
+| [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Editor controls; every RiseOn package requires it |
+| `com.unity.modules.unitywebrequest` | Automatic, built into Unity | HTTPS requests |
 
-Odin is not available on UPM so it must be installed in the project first. If Odin is missing, the project reports an error from `RiseOn.Core.Network.Requirements`.
+WebGL has no UDP, so NTP and connectivity checks use HTTPS endpoints that allow CORS. Call them from the main thread.
 
-On WebGL, the browser does not have UDP (NTP) and only reads the domain response allows (CORS), so both functions go over HTTPS to read-enabled endpoints. Above WebGL must be called from the main thread.
-
-Android needs `INTERNET` permission. The project already has an advertising SDK or Firebase available; otherwise, set *Internet Access* = *Require* in Player Settings.
+Android needs the `INTERNET` permission. An ad SDK or Firebase adds it. Otherwise set **Internet Access** to **Require** in Player Settings.
 
 ## Installation
 
-**Registry RiseOn** (recommended): add RiseOn registry with scope `com.riseon` `Packages/manifest.json`, then add package:
+Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep the registries and packages the project already has.
 
 <!-- riseon:self-install -->
 ```json
 {
   "scopedRegistries": [
-    {
-      "name": "RiseOn",
-      "url": "https://upm.riseongamestudio.com",
-      "scopes": ["com.riseon"]
-    }
+    { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
   "dependencies": {
     "com.riseon.core.network": "4.0.1"
@@ -49,13 +43,9 @@ Android needs `INTERNET` permission. The project already has an advertising SDK 
 ```
 <!-- /riseon:self-install -->
 
-**Git URL**: *Package Manager → + → Add package from git URL*:
+Git: in Package Manager, choose **Add package from git URL** and enter `https://github.com/riseongamestudio/Core.git?path=/Network`.
 
-```
-https://github.com/riseongamestudio/Core.git?path=/Network
-```
-
-**Local directory**: `"com.riseon.core.network": "file:D:/path/to/Core/Network"`.
+Local: set the dependency to a `file:` path, `"com.riseon.core.network": "file:D:/path/to/Core/Network"`.
 
 ## Overview
 

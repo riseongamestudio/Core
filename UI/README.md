@@ -27,32 +27,21 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
 
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.7.0f1 | | Version being used for development |
-| [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute Inspector of components |
-| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 8.0.13 | Resolved automatically from `package.json` , from the RiseOn registry | Undo, extension and Inspector tool |
-| `com.unity.ugui` 2.7.0 | Resolved automatically from `package.json`  | UGUI |
-| [`com.cysharp.unitask`](https://github.com/Cysharp/UniTask) 2.5.11 | Resolved automatically from `package.json` , from OpenUPM | Waiting for frame in `AspectRatioFitterElement` |
-
-"Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. The project has installed UniTask using git URL can be used immediately, no additional `com.cysharp` scope is required. Install licensed Odin in the project first because it is not available through UPM. Without Odin, the project reports an error from `RiseOn.Core.UI.Requirements`.
+| Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
+| [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Component Inspectors |
+| `com.riseon.core` | Automatic, RiseOn registry | Undo, extensions and Inspector tools |
+| `com.cysharp.unitask` | Automatic, OpenUPM registry | Frame waits in `AspectRatioFitterElement` |
 
 ## Installation
 
-**Registry RiseOn** (recommended): add RiseOn registry with scope `com.riseon`, and OpenUPM registry with scope `com.cysharp` into `Packages/manifest.json`, then add package. `com.riseon.core` and UniTask are resolved automatically:
+Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep the registries and packages the project already has.
 
 <!-- riseon:self-install -->
 ```json
 {
   "scopedRegistries": [
-    {
-      "name": "RiseOn",
-      "url": "https://upm.riseongamestudio.com",
-      "scopes": ["com.riseon"]
-    },
-    {
-      "name": "OpenUPM",
-      "url": "https://package.openupm.com",
-      "scopes": ["com.cysharp"]
-    }
+    { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] },
+    { "name": "OpenUPM", "url": "https://package.openupm.com", "scopes": ["com.cysharp"] }
   ],
   "dependencies": {
     "com.riseon.core.ui": "3.0.5"
@@ -61,13 +50,9 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
 ```
 <!-- /riseon:self-install -->
 
-**Git URL**: dependencies are still taken by version from the registry, so the manifest needs OpenUPM like for example above example; `com.riseon.core` is resolved from the RiseOn registry, or installed using git URL first. Okay *Package Manager → + → Add package from git URL*:
+Git: in Package Manager, choose **Add package from git URL** and enter `https://github.com/riseongamestudio/Core.git?path=/UI`. Keep the registries above: the dependencies come from them.
 
-```
-https://github.com/riseongamestudio/Core.git?path=/UI
-```
-
-**Local directory**: `"com.riseon.core.ui": "file:D:/path/to/Core/UI"`.
+Local: set the dependency to a `file:` path, `"com.riseon.core.ui": "file:D:/path/to/Core/UI"`. Keep the registries above: the dependencies come from them.
 
 ## Overview
 

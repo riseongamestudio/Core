@@ -14,38 +14,33 @@ Dev integrates pause gameplay and audio reading this page. The two seams `IGamep
 
 ## Requirements
 
-| Dependency | Version | Installation | Purpose |
-|---|---|---|---|
-| Unity | 6000.7.0f1+ | Unity Hub | Static API of interface and player lifecycle |
-| Odin Inspector | According to project license | Asset Store, install manually | Gate assembly RiseOn and controls Editor |
-| com.riseon.core | 8.0.0 | Registry RiseOn, package.json | Shared Editor controls |
-| com.unity.modules.audio | 1.0.0 | Unity, package.json | Default AudioListener.pause |
+| Dependency | Installation | Purpose |
+|---|---|---|
+| Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
+| [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Editor controls; every RiseOn package requires it |
+| `com.riseon.core` | Automatic, RiseOn registry | Editor controls |
+| `com.unity.modules.audio` | Automatic, built into Unity | `AudioListener.pause` |
 
 ## Installation
 
-Dev uses RiseOn registry to add wide scope to `Packages/manifest.json`:
-
-```json
-{
-  "scopedRegistries": [
-    {
-      "name": "RiseOn",
-      "url": "https://upm.riseongamestudio.com",
-      "scopes": ["com.riseon", "com.google.firebase", "appsflyer-unity-plugin"]
-    }
-  ]
-}
-```
-
-Developers add the dependency to the `dependencies`:
+Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep the registries and packages the project already has.
 
 <!-- riseon:self-install -->
 ```json
-"com.riseon.core.pause": "3.0.2"
+{
+  "scopedRegistries": [
+    { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
+  ],
+  "dependencies": {
+    "com.riseon.core.pause": "3.0.2"
+  }
+}
 ```
 <!-- /riseon:self-install -->
 
-Dev installed from Git using URL `https://github.com/riseongamestudio/Core.git?path=/Pause`; dependency Core still needs the above registry. For local development, point `com.riseon.core.pause` and `com.riseon.core` at your Core checkout's `Pause` and `Core` subdirectories using absolute `file:` paths.
+Git: in Package Manager, choose **Add package from git URL** and enter `https://github.com/riseongamestudio/Core.git?path=/Pause`. Keep the registries above: the dependencies come from them.
+
+Local: set the dependency to a `file:` path, `"com.riseon.core.pause": "file:D:/path/to/Core/Pause"`. Keep the registries above: the dependencies come from them.
 
 ## Overview
 

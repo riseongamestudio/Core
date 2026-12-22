@@ -33,4 +33,4 @@ anchorer.UpdatePosFromAnchor();               // realign as needed
 Devs that inherit and override `OnEnable` or `LateUpdate` must call the base function to keep the anchor point updated.
 
 
-Unity 6000.7.0f1 or newer is required. Core.Renderer declares `com.unity.modules.spritemask` 1.0.0 as a required dependency, resolved by Package Manager for every installation route. Both renderer adapters belong to the supported installation; repair unresolved dependencies before using them. Earlier Editors and missing-module configurations are unsupported.
+Unity 6000.7.0f1 or newer is required. Core.Renderer declares `com.unity.modules.spritemask` as a required dependency, resolved by Package Manager for every installation route. Both renderer adapters belong to the supported installation; repair unresolved dependencies before using them. Earlier Editors and missing-module configurations are unsupported.

@@ -18,31 +18,21 @@ Package `com.riseon.core.litmotion`, namespace `RiseOn.Core.LitMotion`. Built on
 
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.7.0f1 | | Version being used for development |
-| [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Drawer |
-| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 8.0.0 | Resolved automatically from `package.json`  | `RectFieldUtility` and `Section.CutLabel` for the drawer |
-| [`com.annulusgames.lit-motion`](https://github.com/annulusgames/LitMotion) 2.0.2 | Resolved automatically from `package.json` , from OpenUPM | `Ease`, `EaseUtility` |
-
-"Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. Odin is not available on UPM so it must be installed previous project. If Odin is missing, the project reports a word error `RiseOn.Core.LitMotion.Requirements`.
+| Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
+| [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Inspector drawer |
+| `com.riseon.core` | Automatic, RiseOn registry | Drawer helpers |
+| `com.annulusgames.lit-motion` | Automatic, OpenUPM registry | `Ease` and `EaseUtility` |
 
 ## Installation
 
-**Registry RiseOn** (recommended): add RiseOn registry with scope `com.riseon`, and OpenUPM registry with scope `com.annulusgames` to `Packages/manifest.json`, then add package. `com.riseon.core` and LitMotion are resolved automatically:
+Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep the registries and packages the project already has.
 
 <!-- riseon:self-install -->
 ```json
 {
   "scopedRegistries": [
-    {
-      "name": "RiseOn",
-      "url": "https://upm.riseongamestudio.com",
-      "scopes": ["com.riseon"]
-    },
-    {
-      "name": "OpenUPM",
-      "url": "https://package.openupm.com",
-      "scopes": ["com.annulusgames"]
-    }
+    { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] },
+    { "name": "OpenUPM", "url": "https://package.openupm.com", "scopes": ["com.annulusgames"] }
   ],
   "dependencies": {
     "com.riseon.core.litmotion": "4.0.4"
@@ -51,13 +41,9 @@ Package `com.riseon.core.litmotion`, namespace `RiseOn.Core.LitMotion`. Built on
 ```
 <!-- /riseon:self-install -->
 
-**Git URL**: dependencies are still taken by version from the registry, so the manifest needs OpenUPM like for example above example; `com.riseon.core` is resolved from the RiseOn registry, or installed using git URL first. Okay *Package Manager → + → Add package from git URL*:
+Git: in Package Manager, choose **Add package from git URL** and enter `https://github.com/riseongamestudio/Core.git?path=/LitMotion`. Keep the registries above: the dependencies come from them.
 
-```
-https://github.com/riseongamestudio/Core.git?path=/LitMotion
-```
-
-**Local directory**: `"com.riseon.core.litmotion": "file:D:/path/to/Core/LitMotion"`.
+Local: set the dependency to a `file:` path, `"com.riseon.core.litmotion": "file:D:/path/to/Core/LitMotion"`. Keep the registries above: the dependencies come from them.
 
 ## Overview
 

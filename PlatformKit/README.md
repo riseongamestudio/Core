@@ -14,17 +14,17 @@ Platform-faithful UI stand-ins and system feedback for RiseOn package authors.
 
 ## Requirements
 
-| Dependency | Version | Installation and purpose |
+| Dependency | Installation | Purpose |
 |---|---|---|
-| Unity | 6000.7.0f1 | Editor and player APIs |
-| Odin Inspector | Licensed installation | Install from the Asset Store before importing; all RiseOn implementation and test assemblies require Odin |
-| `com.riseon.core` | 8.0.0 | UPM dependency; shared Editor settings controls |
-| `com.unity.modules.uielements` | 1.0.0 | Built-in UPM dependency; drawn UI |
-| `com.unity.modules.androidjni` | 1.0.0 | Built-in UPM dependency; Android bridge |
+| Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
+| [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Editor controls; every RiseOn package requires it |
+| `com.riseon.core` | Automatic, RiseOn registry | Editor settings controls |
+| `com.unity.modules.uielements` | Automatic, built into Unity | Drawn UI |
+| `com.unity.modules.androidjni` | Automatic, built into Unity | Android bridge |
 
 ## Installation
 
-Add the RiseOn scoped registry and package to `Packages/manifest.json`. Use the versioned dependency below, or an absolute local `file:` path while developing this candidate.
+Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep the registries and packages the project already has.
 
 <!-- riseon:self-install -->
 ```json
@@ -32,13 +32,16 @@ Add the RiseOn scoped registry and package to `Packages/manifest.json`. Use the 
   "scopedRegistries": [
     { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
-  "dependencies": { "com.riseon.core.platformkit": "3.0.3" }
+  "dependencies": {
+    "com.riseon.core.platformkit": "3.0.3"
+  }
 }
 ```
 <!-- /riseon:self-install -->
 
-Git installation: `https://github.com/riseongamestudio/Core.git?path=/PlatformKit`.
-For local installation, use an absolute `file:` path to the `PlatformKit` subdirectory of your Core checkout (or a dedicated worktree).
+Git: in Package Manager, choose **Add package from git URL** and enter `https://github.com/riseongamestudio/Core.git?path=/PlatformKit`. Keep the registries above: the dependencies come from them.
+
+Local: set the dependency to a `file:` path, `"com.riseon.core.platformkit": "file:D:/path/to/Core/PlatformKit"`. Keep the registries above: the dependencies come from them.
 
 ## Overview
 

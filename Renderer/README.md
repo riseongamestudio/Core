@@ -18,34 +18,22 @@ Package `com.riseon.core.renderer`, namespace `RiseOn.Core.Renderer`. Built on [
 
 | Dependency | Installation | Purpose |
 |---|---|---|
-| Unity 6000.7.0f1 | | Version being used for development |
-| [Odin Inspector](https://odininspector.com) | Install manually from Asset Store | Attribute and Inspector of components |
-| [`com.riseon.core`](https://github.com/riseongamestudio/Core/blob/main/Core/README.md) 7.0.0 | Resolved automatically from `package.json`  | Undo, extension |
-| `com.unity.ugui` 2.7.0 | Resolved automatically from `package.json`  | EventSystem and BaseRaycaster |
-| `com.unity.modules.physics2d` 1.0.0 | Resolved automatically from `package.json`  | Collider2D Query |
-| `com.unity.modules.spritemask` 1.0.0 | Resolved automatically from `package.json` | Required SpriteMask adapters |
-
-"Auto-install" is the Package Manager that automatically gets the version from the Unity Registry and declared registry entries. in the manifest, even when installing the package using git URL. Odin is not available on UPM so it must be installed previous project. If Odin is missing, the project reports a word error `RiseOn.Core.Renderer.Requirements`.
-
-### Required Sprite Mask module
-
-This major release requires Unity 6000.7.0f1 or newer. Earlier Editors are unsupported; upgrade the Editor before updating the package.
-
-Core.Renderer declares `com.unity.modules.spritemask` 1.0.0 as a required dependency for `SpriteMaskAnchorer` and `SpriteMaskExt`. Package Manager resolves it for registry, Git and local installations. No Core chooser workaround or manual project-manifest addition is required. If resolution fails, repair the installation before using this package; omitting the adapters is not a supported configuration. Existing component scripts and GUIDs are retained. Odin Inspector is also required.
+| Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
+| [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Component Inspectors |
+| `com.riseon.core` | Automatic, RiseOn registry | Undo and extensions |
+| `com.unity.ugui` | Automatic, Unity registry | EventSystem and BaseRaycaster |
+| `com.unity.modules.physics2d` | Automatic, built into Unity | 2D physics queries |
+| `com.unity.modules.spritemask` | Automatic, built into Unity | `SpriteMaskAnchorer` and `SpriteMaskExt` |
 
 ## Installation
 
-**Registry RiseOn** (recommended): add RiseOn registry with scope `com.riseon` `Packages/manifest.json`, then add package. `com.riseon.core` is resolved automatically :
+Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep the registries and packages the project already has.
 
 <!-- riseon:self-install -->
 ```json
 {
   "scopedRegistries": [
-    {
-      "name": "RiseOn",
-      "url": "https://upm.riseongamestudio.com",
-      "scopes": ["com.riseon"]
-    }
+    { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
   "dependencies": {
     "com.riseon.core.renderer": "2.0.2"
@@ -54,13 +42,9 @@ Core.Renderer declares `com.unity.modules.spritemask` 1.0.0 as a required depend
 ```
 <!-- /riseon:self-install -->
 
-**Git URL**: dependencies still taken by version from registry: `com.riseon.core` is resolved from the RiseOn registry like the example above, or install using git URL first. Then *Package Manager → + → Add package from git URL*:
+Git: in Package Manager, choose **Add package from git URL** and enter `https://github.com/riseongamestudio/Core.git?path=/Renderer`. Keep the registries above: the dependencies come from them.
 
-```
-https://github.com/riseongamestudio/Core.git?path=/Renderer
-```
-
-**Local directory**: `"com.riseon.core.renderer": "file:D:/path/to/Core/Renderer"`.
+Local: set the dependency to a `file:` path, `"com.riseon.core.renderer": "file:D:/path/to/Core/Renderer"`. Keep the registries above: the dependencies come from them.
 
 ## Overview
 
