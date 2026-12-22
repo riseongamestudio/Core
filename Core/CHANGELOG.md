@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- `unity command riseon settings` lists the settings assets of every installed pack and their values, and the action `core.settings.set` changes them with a preview.
 - The **RiseOn** overview lists the settings page and the issues of every installed pack, not only of the few that registered themselves.
 - Add `SettingsAssetUtility.PlannedChange<T>`: the file an action's preview lists when it writes a settings asset.
 - Add `PlannedLeave`: marks a payment sheet, sign-in, permission prompt or store page, so that coming back from it does not count as a new visit.

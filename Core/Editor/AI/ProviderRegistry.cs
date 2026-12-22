@@ -108,6 +108,7 @@ namespace RiseOn.Core.Editor {
             Register(new CoreProvider());
             Register<EmptyActionInput>(new AiInstallAction());
             Register<EmptyActionInput>(new UnityCliInstallAction());
+            Register<SettingsSetInput>(new SettingsSetAction());
 
         }
 

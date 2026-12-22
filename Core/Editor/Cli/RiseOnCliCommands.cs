@@ -17,6 +17,10 @@ namespace RiseOn.Core.Editor {
         [CliCommand("riseon", "actions", "List action schemas from every registered RiseOn provider")]
         public static object Actions([CliArg("pack", "Pack id")] string pack = null) => IssueService.DescribeActions(pack);
 
+        [CliCommand("riseon", "settings", "List the RiseOn settings assets, or every value of one")]
+        public static object Settings([CliArg("asset", "Asset path from the list")] string asset = null)
+            => string.IsNullOrEmpty(asset) ? SettingsValues.List() : SettingsValues.Read(SettingsValues.Load(asset));
+
         [CliCommand("riseon", "run", "Preview or apply a registered RiseOn action")]
         public static async Task<object> Run([CliArg("action", "Action id", Required = true)] string action,
             [CliArg("input", "JSON input")] string input = "{}",
