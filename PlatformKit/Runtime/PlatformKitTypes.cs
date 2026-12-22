@@ -24,6 +24,7 @@ namespace RiseOn.Core.PlatformKit
         public PlatformAlertAction(string label, PlatformAlertActionStyle style = PlatformAlertActionStyle.Default)
         {
             if (string.IsNullOrWhiteSpace(label)) throw new ArgumentException("An alert action needs a label.", nameof(label));
+            if (!Enum.IsDefined(typeof(PlatformAlertActionStyle), style)) throw new ArgumentException($"Undefined action style {style}.", nameof(style));
             Label = label;
             Style = style;
         }
@@ -38,6 +39,8 @@ namespace RiseOn.Core.PlatformKit
         {
             if (actions == null || actions.Count < 1 || actions.Count > 3) throw new ArgumentException("Native alerts support one to three actions.", nameof(actions));
             var snapshot = new List<PlatformAlertAction>(actions);
+            // A default struct skips the constructor's checks.
+            for (var i = 0; i < snapshot.Count; i++) if (snapshot[i].Label == null) throw new ArgumentException("An alert action needs a label.", nameof(actions));
             var cancelCount = 0;
             for (var i = 0; i < snapshot.Count; i++) if (snapshot[i].Style is PlatformAlertActionStyle.Cancel) cancelCount++;
             if (cancelCount > 1) throw new ArgumentException("Native alerts support at most one cancel action.", nameof(actions));
@@ -519,6 +522,7 @@ namespace RiseOn.Core.PlatformKit
     {
         public static void Play(PlatformFeedbackCue cue, PlatformFeedbackOwnership ownership = PlatformFeedbackOwnership.PackOwned)
         {
+            if (!Enum.IsDefined(typeof(PlatformFeedbackCue), cue)) throw new ArgumentException($"Undefined cue {cue}.", nameof(cue));
             if (ownership is PlatformFeedbackOwnership.NativeOwned) return; if (Application.isEditor) { Debug.Log("PlatformFeedback editor cue: " + cue); return; }
             if (Application.platform is RuntimePlatform.Android) { using (var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer")) using (var activity = player.GetStatic<AndroidJavaObject>("currentActivity")) using (var bridge = new AndroidJavaClass("com.riseon.platformkit.PlatformKitBridge")) bridge.CallStatic("feedback", activity, (int)cue); }
             else if (Application.platform is RuntimePlatform.IPhonePlayer)
