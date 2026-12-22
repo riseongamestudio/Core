@@ -1,0 +1,19 @@
+{
+  "name": "RiseOn.Core.LitMotion.Tests",
+  "rootNamespace": "RiseOn.Core.LitMotion.Tests",
+  "references": [
+    "RiseOn.Core.LitMotion",
+    "LitMotion"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS",
+    "ODIN_INSPECTOR_4_1"
+  ],
+  "autoReferenced": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}
