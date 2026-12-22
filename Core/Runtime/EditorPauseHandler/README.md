@@ -7,8 +7,12 @@ Stop the game in Editor at the exact moment the real machine stops Unity: when f
 ## Pack called
 
 ```csharp
-IEditorPauseHandler.Pause();    // the thing that stopped the game just appeared
-IEditorPauseHandler.Resume();   // it is closed
+using RiseOn.Core;
+
+public sealed class Popup  {
+    public static void Show() => IEditorPauseHandler.Pause();    // the thing that stops the game appeared
+    public static void Close() => IEditorPauseHandler.Resume();  // it is closed
+}
 ```
 
 - Each `Pause()` comes with one `Resume()`. Nested calls are counted: the game stops at first `Pause()` and run again at last `Resume()`, as when the ATT popup pops up while the ad is showing.
@@ -22,9 +26,12 @@ Pack calling: `com.riseon.ads` (full screen ad sequence) and `com.riseon.consent
 If the game doesn't have its own class, `Pause()` returns `Time.timeScale` to 0 and stops the sound. (`AudioListener.pause`), `Resume()` returned as before. A game that "stops" is another matter, For example, if the clock automatically counts with real time, then write a class to implement `IEditorPauseHandler`:
 
 ```csharp
+using RiseOn.Core;
+using UnityEngine;
+
 public sealed class GameEditorPauseHandler : IEditorPauseHandler {
-    void IEditorPauseHandler.OnPause()  => GameClock.Frozen = true;
-    void IEditorPauseHandler.OnResume() => GameClock.Frozen = false;
+    void IEditorPauseHandler.OnPause() => Time.timeScale = 0f;
+    void IEditorPauseHandler.OnResume() => Time.timeScale = 1f;
 }
 ```
 

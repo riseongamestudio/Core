@@ -53,10 +53,15 @@ Call PlatformKit on Unity's main thread. Native-backed alerts use the OS on Andr
 using RiseOn.Core.PlatformKit;
 using UnityEngine.UIElements;
 
-var sheet = new PlatformSheet();
-var view = sheet.BuildView(new Label("Home"));
-sheet.Push("detail", new Label("Details"));
-sheet.Back(); // Restores Home without completing the sheet.
+public sealed class SheetExample  {
+    public static VisualElement Open() {
+        var sheet = new PlatformSheet();
+        var view = sheet.BuildView(new Label("Home"));
+        sheet.Push("detail", new Label("Details"));
+        sheet.Back();   // restores Home without completing the sheet
+        return view;    // add it to your themed UIDocument
+    }
+}
 ```
 
 Add `view` to your themed UIDocument. See the [component guide](Documentation~/README.md) for native alerts, appearance, settings, presets and platform limitations.

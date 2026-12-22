@@ -19,9 +19,19 @@ In Play mode *Disable On First Enable* (on by default) makes the component place
 *Update Pos From Anchor* button realigns now. From code:
 
 ```csharp
-anchorer.Target = iconRenderer;
-anchorer.Anchor = SpriteAlignment.TopRight;   // setter repositions itself
-anchorer.UpdatePosFromAnchor();               // realign as needed
+using RiseOn.Core.Renderer;
+using UnityEngine;
+
+public sealed class AnchorExample : MonoBehaviour {
+    [SerializeField] private SpriteRendererAnchorer anchorer;
+    [SerializeField] private SpriteRenderer iconRenderer;
+
+    private void Start() {
+        anchorer.Target = iconRenderer;
+        anchorer.Anchor = SpriteAlignment.TopRight;   // the setter repositions
+        anchorer.UpdatePosFromAnchor();               // realign when needed
+    }
+}
 ```
 
 ## Note

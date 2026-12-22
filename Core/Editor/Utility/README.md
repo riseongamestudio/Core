@@ -21,8 +21,15 @@ Namespace `RiseOn.Core.Editor`.
 ## PrefabUtility
 
 ```csharp
-var root = component.GetRootPrefab();             // null if not in prefab
-if (component.TryGetRootPrefab(out var prefabRoot)) { /* ... */ }
+using RiseOn.Core.Editor;
+using UnityEngine;
+
+public sealed class PrefabExample  {
+    public static void Run(Component component) {
+        var root = component.GetRootPrefab();             // null if not in a prefab
+        if (component.TryGetRootPrefab(out var prefabRoot)) { /* ... */ }
+    }
+}
 ```
 
 Returns the original GameObject of the prefab containing the object: the open prefab in the prefab stage, or prefab asset. If the object is in the scene, return `null`.
@@ -30,7 +37,14 @@ Returns the original GameObject of the prefab containing the object: the open pr
 ## InspectorPropertyUtility
 
 ```csharp
-property.SetExpandedRecursively(true);   // opens the property and all properties below
+using RiseOn.Core.Editor;
+using Sirenix.OdinInspector.Editor;
+
+public sealed class ExpandExample  {
+    public static void Open(InspectorProperty property) {
+        property.SetExpandedRecursively(true);   // opens the property and all properties below
+    }
+}
 ```
 
 Only change the state of properties. On the settings page, use it `Section.SetExpandedRecursively(property, true)`: this record always records the folded and opened state and item `Section.Foldout(property, ...)` are kept in the session, so the item has not been drawn yet. opens correctly.
@@ -40,9 +54,17 @@ Only change the state of properties. On the settings page, use it `Section.SetEx
 Draws the value of a `InspectorProperty` on a line, in the given rect, not in layout, for the drawer to automatically divide lines so that the parts must line up to each pixel.
 
 ```csharp
-RectFieldUtility.Split(valueRect, out var left, out var right);   // splits the value column in half
-RectFieldUtility.Draw(easeProperty, left);
-RectFieldUtility.Draw(curveProperty, right);
+using RiseOn.Core.Editor;
+using Sirenix.OdinInspector.Editor;
+using UnityEngine;
+
+public sealed class SplitExample  {
+    public static void Draw(Rect valueRect, InspectorProperty easeProperty, InspectorProperty curveProperty) {
+        RectFieldUtility.Split(valueRect, out var left, out var right);   // splits the value column in half
+        RectFieldUtility.Draw(easeProperty, left);
+        RectFieldUtility.Draw(curveProperty, right);
+    }
+}
 ```
 
 - `Draw` draws in Unity's scope property, so there is an override mark of the prefab; corrected value ghi qua Odin, yes Undo.
@@ -57,9 +79,18 @@ Alt+clicking any foldout in Odin's Inspector opens or folds the branch below, li
 Drawer automatically draws a foldout for a child property, not its own property (like the provider line on the Ads page), then Alt+click down:
 
 ```csharp
-var expanded = EditorGUI.Foldout(rect, child.State.Expanded, title, true);
-if (expanded != child.State.Expanded && Event.current.alt) Section.SetExpandedRecursively(child, expanded);
-child.State.Expanded = expanded;
+using RiseOn.Core.Editor;
+using Sirenix.OdinInspector.Editor;
+using UnityEditor;
+using UnityEngine;
+
+public sealed class FoldoutExample  {
+    public static void Draw(Rect rect, InspectorProperty child, GUIContent title) {
+        var expanded = EditorGUI.Foldout(rect, child.State.Expanded, title, true);
+        if (expanded != child.State.Expanded && Event.current.alt) Section.SetExpandedRecursively(child, expanded);
+        child.State.Expanded = expanded;
+    }
+}
 ```
 
 ## InlineEditorImitator
@@ -67,20 +98,30 @@ child.State.Expanded = expanded;
 For Odin drawer writers: draw editor nested like `[InlineEditor]` for a `UnityEngine.Object` is inside the wrapper style, where Odin cannot draw it itself.
 
 ```csharp
-private InlineEditorImitator inline;
+using System;
+using RiseOn.Core.Editor;
+using Sirenix.OdinInspector;
+using Sirenix.OdinInspector.Editor;
+using UnityEngine;
 
-protected override void Initialize() {
-    inline = new InlineEditorImitator(
-        isGameObjectType: typeof(TValue) == typeof(GameObject),
-        extractUnderlyingObject: wrapper => ((Ref<TValue>)wrapper).value);
+[Serializable] public struct Ref<T> where T : UnityEngine.Object { public T value; }
+
+public sealed class RefDrawer<TValue> : OdinValueDrawer<Ref<TValue>>, IDisposable where TValue : UnityEngine.Object {
+    private InlineEditorImitator inline;
+
+    protected override void Initialize() {
+        inline = new InlineEditorImitator(
+            isGameObjectType: typeof(TValue) == typeof(GameObject),
+            extractUnderlyingObject: wrapper => ((Ref<TValue>)wrapper).value);
+    }
+
+    protected override void DrawPropertyLayout(GUIContent label) {
+        var attr = Property.GetAttribute<InlineEditorAttribute>();
+        inline.DrawLayout(Property, ValueEntry, attr, label, (rect, lbl) => CallNextDrawer(lbl));
+    }
+
+    public void Dispose() => inline.Dispose();   // destroys the created editors
 }
-
-protected override void DrawPropertyLayout(GUIContent label) {
-    var attr = Property.GetAttribute<InlineEditorAttribute>();
-    inline.DrawLayout(Property, ValueEntry, attr, label, (rect, lbl) => DrawObjectField(rect, lbl));
-}
-
-public void Dispose() => inline.Dispose();   // destroys created editors
 ```
 
 Respect options of `InlineEditorAttribute` (`ObjectFieldMode`, preview, ...). `drawBaseFieldAction` draws the object selection box in the area `rect` is inserted.
@@ -98,9 +139,18 @@ From `SearchFrom` (11) selection or higher, the window has a search box. Enum `[
 The writer of the drawer or settings page hand-draws an enum cell and calls it:
 
 ```csharp
-ChoiceFieldUtility.Enum(new GUIContent("Region"), serialized.FindProperty("region"));    // SerializedProperty, using layout
-ChoiceFieldUtility.Enum(rect, property);                                                // Odin's InspectorProperty, in rect
-ChoiceFieldUtility.Enum(new GUIContent("Access"), FirebaseAccess.Mode, mode => FirebaseAccess.Mode = mode);
+using RiseOn.Core.Editor;
+using Sirenix.OdinInspector.Editor;
+using UnityEditor;
+using UnityEngine;
+
+public sealed class EnumExample  {
+    public static void Draw(SerializedObject serialized, Rect rect, InspectorProperty property, Color current) {
+        ChoiceFieldUtility.Enum(new GUIContent("Region"), serialized.FindProperty("region"));  // SerializedProperty, layout
+        ChoiceFieldUtility.Enum(rect, property);                                              // Odin property, in rect
+        ChoiceFieldUtility.Enum(new GUIContent("Space"), PlayerSettings.colorSpace, space => PlayerSettings.colorSpace = space);
+    }
+}
 ```
 
 List of values with names other than enum (like sorting layer by id) is called `ChoiceFieldUtility.Value(label, choices, current, onPicked)`, or receipt `rect`; `choices` is pairs `(name, value)`, if the value is not in the list, the cell displays itself.
@@ -116,6 +166,15 @@ For writers of the Project Settings page or inspector of a pack. Every page of t
 Asset settings is in Resources, asset drawing page via Odin tree: fields carry attributes (`[SectionGroup]`, `[SectionList]`, `[LabelText]`, `[Tooltip]`), the page only draws the message box at the top and non-field part.
 
 ```csharp
+using RiseOn.Core.Editor;
+using Sirenix.OdinInspector.Editor;
+using UnityEditor;
+using UnityEngine;
+
+public sealed class MySettings : ScriptableObject {
+    public const string ResourceName = "MySettings";
+}
+
 internal static class MySettingsProvider {
     internal const string PagePath = "Project/RiseOn/MyPack";
 
@@ -167,16 +226,21 @@ The attributes in `RiseOn.Core` (runtime, Editor only) place the page item direc
 Dev uses `Toggle` when needing to fill in settings before enabling features; item remains open and fixes when cell is off. Dev only adds `ToggleShuts` if the setting is meaningless when disabled: disable box closes entire item. The member name in the attribute uses `nameof`.
 
 ```csharp
-[SectionGroup("Shadow", Toggle = nameof(shadowEnabled))]
-[SerializeField] private bool shadowEnabled;
-[SectionGroup("Shadow")]
-[SerializeField] private Vector2 shadowOffset;
+using RiseOn.Core;
+using UnityEngine;
 
-// The item is completely closed when the box is not ticked.
-[SectionGroup("Glow", Toggle = nameof(glowEnabled), ToggleShuts = true)]
-[SerializeField] private bool glowEnabled;
-[SectionGroup("Glow")]
-[SerializeField] private float glowSize;
+public sealed class SectionExample : MonoBehaviour {
+    [SectionGroup("Shadow", Toggle = nameof(shadowEnabled))]
+    [SerializeField] private bool shadowEnabled;
+    [SectionGroup("Shadow")]
+    [SerializeField] private Vector2 shadowOffset;
+
+    // The item is completely closed when the box is not ticked.
+    [SectionGroup("Glow", Toggle = nameof(glowEnabled), ToggleShuts = true)]
+    [SerializeField] private bool glowEnabled;
+    [SectionGroup("Glow")]
+    [SerializeField] private float glowSize;
+}
 ```
 
 Dev draws the list of a wrapper using `Drop` to convert objects into wrappers and `Pick` to select by wrapped object type. Odin expression runs on object containing list; method receives the dragged object via parameter `obj`.
@@ -196,9 +260,20 @@ List of type `UnityEngine.Object`, or list with `Drop`, receiving objects pulled
 List of a type `UnityEngine.Object`, or list with `Pick` and `Drop`, opens the object selection window (window of the `SerObject`) when pressing +, like Odin's list object; The selected object is added to the end, select None then adds an empty line (if the list has `New`, add element `New`).
 
 ```csharp
-[SerializeField, SectionList(Item = "product", Foldable = true, New = "NewEntry")]
-[Tooltip("Ids as in the Play Console.")]
-private List<Entry> products = new();
+using System;
+using System.Collections.Generic;
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Catalog : MonoBehaviour {
+    [Serializable] private sealed class Entry { public string product; }
+
+    [SerializeField, SectionList(Item = "product", Foldable = true, New = nameof(NewEntry))]
+    [Tooltip("Ids as in the Play Console.")]
+    private List<Entry> products = new();
+
+    private static Entry NewEntry() => new();
+}
 ```
 
 ### Section
@@ -206,21 +281,34 @@ private List<Entry> products = new();
 An entry drawn with code, for a part of the page that is not a field (config file, local account) or item has its own button on the bar: title bar, border `Radius` (3, equal to Unity's field angle) around bar and content, Odin's group color. The entries are separated by the space between the two fields.
 
 ```csharp
-// Always open item, a button at the right end of the bar.
-using (var section = new Section("Items", "What the game sells.", buttons: 1, padded: false)) {
-    if (section.Button(0, SdfIconType.Plus, "Add an item")) Add();
-    rows.Draw(items.Count, DrawItem, remove: Remove);
-}
+using System.Collections.Generic;
+using RiseOn.Core.Editor;
+using Sirenix.OdinInspector;
+using UnityEditor;
 
-// Folded item, pre-folded for the first time in a session.
-using (var section = Section.Foldout("MyPack.Testing", "Testing", open: false)) {
-    if (section.Open) DrawTesting();
-}
+public sealed class Page  {
+    private readonly SectionRows rows = new();
+    private readonly List<string> items = new();
+    private string prompt;
 
-// A value located directly above the bar, in the value column of the page.
-using (var section = Section.Foldout("MyPack.Prompt", "Prompt", barValue: true)) {
-    prompt = EditorGUI.TextField(section.BarValue, prompt);
-    if (section.Open) DrawTranslations();
+    private void Draw() {
+        // Always open item, with a button at the right end of the bar.
+        using (var section = new Section("Items", "What the game sells.", buttons: 1, padded: false)) {
+            if (section.Button(0, SdfIconType.Plus, "Add an item")) items.Add("");
+            rows.Draw(items.Count, i => EditorGUILayout.LabelField(items[i]), remove: items.RemoveAt);
+        }
+
+        // Folded item, folded the first time in a session.
+        using (var section = Section.Foldout("MyPack.Testing", "Testing", open: false)) {
+            if (section.Open) EditorGUILayout.LabelField("Testing");
+        }
+
+        // A value on the bar, in the value column of the page.
+        using (var section = Section.Foldout("MyPack.Prompt", "Prompt", barValue: true)) {
+            prompt = EditorGUI.TextField(section.BarValue, prompt);
+            if (section.Open) EditorGUILayout.LabelField("Translations");
+        }
+    }
 }
 ```
 
@@ -252,11 +340,23 @@ Within `SectionRows`, set `marksFirstRow: true` so the drag handle and remove bu
 Lines of a list in section `padded: false`, for code-drawn list (list field, use `[SectionList]`, it is drawn with `SectionRows`). Alternating stripes like the list of Odin, does not light up under mouse; Items within a line keep their own background, the line's stripe leaves it alone. `Shaded = false` removes stripes, for lines where each line is a separate item. `isSelected` fills the selected line with Unity's selected line color; `select` accepts the click and controls it in the line is not received, with modifier keys (Ctrl, Cmd, Shift), allowing the caller to keep multiple line selections. Empty list showing a suggested sentence. The replaceable line has a handle at the left end, the erasable line has × at the right end; two squares are equal, symmetrical across the middle of the bar, across the first line of the element. Pull the handle and the element follows mouse, other elements slide to open where it will fall. The list has `takes` and `drop` open such a place for objects to drag in from outside, unless the cursor is over the content of an element: that place is for the field in the element.
 
 ```csharp
-private readonly SectionRows rows = new();
+using System.Collections.Generic;
+using RiseOn.Core.Editor;
+using RiseOn.Core.Editor.SearchWindow;
+using UnityEditor;
 
-using (var section = new Section("Parameters", buttons: 1, padded: false)) {
-    SectionRows.AddButton(section, 0, "language", choices, Add);
-    rows.Draw(items.Count, i => DrawItem(i), "None", move: Move, remove: Remove, removeTooltip: "Remove the language");
+public sealed class Rows  {
+    private readonly SectionRows rows = new();
+    private readonly List<string> items = new();
+
+    private void Draw() {
+        var choices = new[] { new SearchChoice<string>("English", "en"), new SearchChoice<string>("Vietnamese", "vi") };
+        using var section = new Section("Parameters", buttons: 1, padded: false);
+        SectionRows.AddButton(section, 0, "language", choices, choice => items.Add(choice));
+        rows.Draw(items.Count, i => EditorGUILayout.LabelField(items[i]), "None",
+            move: (from, to) => (items[from], items[to]) = (items[to], items[from]),
+            remove: items.RemoveAt, removeTooltip: "Remove the language");
+    }
 }
 ```
 
@@ -271,8 +371,17 @@ Swap and delete run after the list is finished drawing, so elements don't change
 Horizontal tab in a section `padded: false`, such as the platform tab on the Player page: the currently selected tab is the same background color with other items and tabs is darker. Changing tabs causes the page to slide horizontally and the height gradually changes.
 
 ```csharp
-tabs ??= new SectionTabs(new[] { "Editor", "Android", "iOS" }, 0);
-tabs.Draw(page => DrawPlatform(page));
+using RiseOn.Core.Editor;
+using UnityEditor;
+
+public sealed class Tabs  {
+    private SectionTabs tabs;
+
+    private void Draw() {
+        tabs ??= new SectionTabs(new[] { "Editor", "Android", "iOS" }, 0);
+        tabs.Draw(page => EditorGUILayout.LabelField("Page " + page));
+    }
+}
 ```
 
 ## Pixel drawing: PixelUtility

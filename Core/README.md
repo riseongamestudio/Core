@@ -100,11 +100,19 @@ Singleton is also accessible via interface (`IAudio.Ins`), with options `DontDes
 Dev writes UI Toolkit in runtime, simulates Editor or Settings for use `IconElement` from `RiseOn.Core`. Dev sets `style.width`/`style.height` according to layout; icon is located in the middle of the largest square in the content rect and receives color from `style.color` (including color inherited from parent and semi-transparent alpha at stroke intersection). Dev sets `DiskColor` when a round disk base is needed.
 
 ```csharp
-var done = new IconElement(IconShape.Check) { DiskColor = new Color(0.13f, 0.63f, 0.32f) };
-done.style.width = 48;
-done.style.height = 48;
-done.style.color = Color.white;
-root.Add(done);
+using RiseOn.Core;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+public sealed class IconExample  {
+    public static void Add(VisualElement root) {
+        var done = new IconElement(IconShape.Check) { DiskColor = new Color(0.13f, 0.63f, 0.32f) };
+        done.style.width = 48;
+        done.style.height = 48;
+        done.style.color = Color.white;
+        root.Add(done);
+    }
+}
 ```
 
 Dev uses UXML to create `RiseOn.Core.IconElement` and set `shape`, `disk-color`; dev uses USS to set `color`, `width`, `height`. Icon only draws, ignores pointer by default; dev put it in a Button with a suitable tooltip/name for the operation.
@@ -118,11 +126,19 @@ Dev writes IMGUI using `Section.Icon`/`Section.IconButton` with Odin `SdfIconTyp
 Tail static class `Utility`. Most are extensions, called directly on the object; the rest called by class name:
 
 ```csharp
-var clip  = clips.RandomInside();                   // random element
-var flat  = transform.position.With(2, 0);          // copy change z
-var last  = queue.PopBack();                        // drop and return the last element
-transform.SetPositionXY(target);                    // set x, y, leave z unchanged
-float k = MathUtility.EaseOutPower(t, 3);             // 3rd power ease-out (OutCubic)
+using System.Collections.Generic;
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Example : MonoBehaviour {
+    public void Run(AudioClip[] clips, List<int> queue, Vector2 target, float t) {
+        var clip = clips.RandomInside();                    // random element
+        var flat = transform.position.With(2, 0);           // copy, z changed
+        var last = queue.PopBack();                         // drop and return the last element
+        transform.SetPositionXY(target);                    // set x, y, leave z unchanged
+        float k = MathUtility.EaseOutPower(t, 3);           // 3rd power ease-out (OutCubic)
+    }
+}
 ```
 
 Full list: [Utility](Runtime/Utility/README.md).
@@ -132,9 +148,16 @@ Full list: [Utility](Runtime/Utility/README.md).
 Code to edit object in Edit mode (Odin button, `OnValidate`, tool) should write Undo first and mark dirty later, so that `Ctrl+Z` becomes active and the scene / prefab is saved:
 
 ```csharp
-target.RecordForUndo();
-target.name = "Renamed";
-target.MarkDirty();
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Example : MonoBehaviour {
+    public void Rename(GameObject target) {
+        target.RecordForUndo();
+        target.name = "Renamed";
+        target.MarkDirty();
+    }
+}
 ```
 
 Create object, change parent, add component, attach persistent listener to UnityEvent as well has an Undo version: see [Utility](Runtime/Utility/README.md#undo) and [UnityEvent](Runtime/Utility/README.md#unityevent).

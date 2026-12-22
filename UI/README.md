@@ -72,8 +72,12 @@ Dev uses UI components for nested layouts, imageless raycast blocks and RectTran
 
 ```csharp
 using RiseOn.Core.UI;
+using UnityEngine.UI;
 
-icon.SetColorA(0.5f);
+public sealed class FadeExample  {
+    // Changes only the alpha of Image.color; SetColorR/G/B and SetColor(index, value) work the same way.
+    public static void Run(Image icon) => icon.SetColorA(0.5f);
+}
 ```
 
 ## Icon vector
@@ -81,11 +85,19 @@ icon.SetColorA(0.5f);
 Dev writes uGUI and attaches `RiseOn.Core.UI.IconGraphic` to RectTransform, selects `Shape` and set `color` for sharpness. Dev set `DiskColor` to add circular disk background; transparent color only draws strokes. The icon stays circular when the RectTransform width/height is different.
 
 ```csharp
-var icon = gameObject.AddComponent<IconGraphic>();
-icon.Shape = IconShape.Close;
-icon.color = Color.white;
-icon.DiskColor = Color.red;
-icon.raycastTarget = false;
+using RiseOn.Core;
+using RiseOn.Core.UI;
+using UnityEngine;
+
+public sealed class CloseIcon : MonoBehaviour {
+    private void Start() {
+        var icon = gameObject.AddComponent<IconGraphic>();
+        icon.Shape = IconShape.Close;
+        icon.color = Color.white;
+        icon.DiskColor = Color.red;
+        icon.raycastTarget = false;
+    }
+}
 ```
 
 Dev uses `using RiseOn.Core; using RiseOn.Core.UI;` for the above example. Dev sets the icon in Button when interaction is needed; pack does not create an EventSystem. Dev has available Mask or RectMask2D continues to use them. Icon self-leveling material/shader; each component has separate material to change background image/color independently, so devs should consider the number of icons when optimizes batching Canvas. Shaders are packaged in Resources to be included in the build.

@@ -17,8 +17,14 @@ The controlled axis is locked in the RectTransform (driven) Inspector, as compon
 Change from code:
 
 ```csharp
-fitter.AspectMode  = AspectRatioFitterElement.AspectModeId.WidthControlsHeight;
-fitter.AspectRatio = 16f / 9f;   // layout is marked for immediate rebuild
+using RiseOn.Core.UI;
+
+public sealed class FitterExample  {
+    public static void Widescreen(AspectRatioFitterElement fitter) {
+        fitter.AspectMode  = AspectRatioFitterElement.AspectModeId.WidthControlsHeight;
+        fitter.AspectRatio = 16f / 9f;   // the layout is marked for rebuild
+    }
+}
 ```
 
 ## Note

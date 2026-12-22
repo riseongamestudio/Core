@@ -6,6 +6,10 @@
 
 ```csharp
 using RiseOn.Core.UI;
+using UnityEngine.UI;
 
-icon.SetColorA(0.5f);  // only changes the alpha of Image.color, leaving the RGB unchanged; SetColorR/G/B, SetColor(index, value) are similar
+public sealed class FadeExample  {
+    // Changes only the alpha of Image.color; SetColorR/G/B and SetColor(index, value) work the same way.
+    public static void Run(Image icon) => icon.SetColorA(0.5f);
+}
 ```

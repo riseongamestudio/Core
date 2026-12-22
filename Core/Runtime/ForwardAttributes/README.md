@@ -5,15 +5,24 @@
 Let Odin's attribute placed on a wrapper field have an effect on the field below. in wrapper. Useful with types that wrap a value to serialize, like `Ref<T>` below.
 
 ```csharp
+using System;
+using System.Collections.Generic;
+using RiseOn.Core;
+using Sirenix.OdinInspector;
+using UnityEngine;
+using Object = UnityEngine.Object;
+
 [Serializable, ForwardAttributesTo(nameof(value))]
 public struct Ref<T> where T : Object {
     public T value;
 }
 
+public class EnemyConfig : ScriptableObject { }
+
 public class Enemy : MonoBehaviour {
-    // [InlineEditor] and [Required] are moved to field `value`
+    // [InlineEditor] and [Required] are moved to the field `value`
     [InlineEditor, Required] public Ref<EnemyConfig> config;
-    [InlineEditor] public List<Ref<EnemyConfig>> variants;   // applies to each element of the array / list wrapper
+    [InlineEditor] public List<Ref<EnemyConfig>> variants;   // applies to each element of the list
 }
 ```
 
@@ -28,6 +37,10 @@ Dev needs to transfer more attributes, declare `AdditionalAttributes` above `For
 Dev has a separate drawer for attribute `AssetHintAttribute` on possible object values tells the wrapper to convert that attribute using the following configuration. Custom Attribute is recommended only reads the wrapped value, does not look up the member of the object containing the wrapper.
 
 ```csharp
+using System;
+using RiseOn.Core;
+using Object = UnityEngine.Object;
+
 [Serializable, ForwardAttributesTo(nameof(value), AdditionalAttributes = new[] { typeof(AssetHintAttribute) })]
 public struct AssetRef<T> where T : Object {
     public T value;

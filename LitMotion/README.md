@@ -58,14 +58,14 @@ using LitMotion;
 using RiseOn.Core.LitMotion;
 using UnityEngine;
 
-[SerializeField] private EaseExt ease = new(Ease.OutCubic);
-// Ease is CustomAnimationCurve, the curve is set automatically:
-[SerializeField] private EaseExt bounce = new(Ease.CustomAnimationCurve, new AnimationCurve(
-    new Keyframe(0f, 0f),
-    new Keyframe(.6f, 1.1f),
-    new Keyframe(1f, 1f)));
+public sealed class EaseExample : MonoBehaviour {
+    [SerializeField] private EaseExt ease = new(Ease.OutCubic);
+    // With Ease.CustomAnimationCurve the curve is used:
+    [SerializeField] private EaseExt bounce = new(Ease.CustomAnimationCurve, new AnimationCurve(
+        new Keyframe(0f, 0f), new Keyframe(.6f, 1.1f), new Keyframe(1f, 1f)));
 
-var eased = ease.Evaluate(t);   // t from 0 to 1
+    public float Eased(float t) => ease.Evaluate(t);   // t from 0 to 1
+}
 ```
 
 In Inspector (Odin), the entire field is on one line; The curve box only shows the same row, divided in half value column, when selecting `CustomAnimationCurve`. The drop-down opening ease box has a search box, scroll to ease is currently selected. `new EaseExt(ease)` assigns curve `EaseInOut` from (0, 0) to (1, 1); `new EaseExt(ease, curve)` uses curve input, `null` throws `ArgumentNullException`.

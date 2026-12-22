@@ -7,10 +7,17 @@ Gets the current time from the network, regardless of the device's clock. Used f
 ## Usage
 
 ```csharp
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using RiseOn.Core.Network;
 
-DateTime utcNow = await NetworkTime.NowAsync();
-DateTime utcNow = await NetworkTime.NowAsync(timeoutSeconds: 5f, cancellationToken: token);
+public sealed class ClockExample  {
+    public static async UniTask ReadClockAsync(CancellationToken token) {
+        DateTime utcNow = await NetworkTime.NowAsync();
+        DateTime patient = await NetworkTime.NowAsync(timeoutSeconds: 5f, cancellationToken: token);
+    }
+}
 ```
 
 - Returns `DateTime` with `Kind` as `Utc`. If you need local time, change it automatically, for example `utcNow.ToLocalTime()`.

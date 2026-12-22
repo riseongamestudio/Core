@@ -5,9 +5,16 @@
 A serializable direction: `Left`, `Right`, `Up`, `Down`, or `Custom` with an angle in degrees.
 
 ```csharp
-[SerializeField] private DirectionExt shadow = new(Direction.Down);
+using RiseOn.Core;
+using UnityEngine;
 
-var vector = shadow.ToVector2();   // length 1
+public sealed class Shadow : MonoBehaviour {
+    [SerializeField] private DirectionExt shadow = new(Direction.Down);
+
+    private void Start() {
+        var vector = shadow.ToVector2();   // length 1
+    }
+}
 ```
 
 - Angle by mathematical convention and Unity: 0° is right, increasing counterclockwise.

@@ -9,31 +9,35 @@ The picker writer can pass `tooltip:` into `SearchChoice<T>` for interpretation 
 Assign optional metadata using object initializer; Existing constructors stay the same:
 
 ```csharp
-var choice = new SearchChoice<int>("Position", 1, tooltip: "Actor.Position") {
-    SecondaryLabel = "Vector3",
-    BadgeLabel = "private"
-};
-var node = new SearchNode {
-    Label = "Position", SecondaryLabel = "Vector3", BadgeLabel = "private"
-};
+using RiseOn.Core.Editor.SearchWindow;
+
+public sealed class SearchRows  {
+    public static void Build() {
+        var choice = new SearchChoice<int>("Position", 1, tooltip: "Actor.Position") {
+            SecondaryLabel = "Vector3", BadgeLabel = "private"
+        };
+        var node = new SearchNode { Label = "Position", SecondaryLabel = "Vector3", BadgeLabel = "private" };
+    }
+}
 ```
 
 Two properties contain plain text. Core displays the extra column in small, dimmer text than the name and generic label chip 16 pt high (3 pt fillet, 6 pt horizontal padding on each side). Every page measures the widest value; Secondary columns take up a maximum of 35% of the list area. Name shortened by ellipsis first, then sub-column; chip maintains the same width. Page no has metadata that does not leave space for these two columns. When changing the metadata of `SearchNode`, calls `RefreshRows()` to update rows, column widths, and refilter results according to the query on hold. Secondary text uses full legibility when hovering and the text color of the selected line when selecting with keyboard; Font size is still 10 pt, not bold. Search keeps ranking by name, gets additional metadata, and only highlights names. Tooltip adds style and label to full name or individual tooltip. Hover using color hover by Unity; Arrow keys use a custom color.
 
 ```csharp
 using RiseOn.Core.Editor.SearchWindow;
+using UnityEngine;
 
-// Select a component type, the same list and folder as Unity's Add Component.
-if (GUI.Button(buttonRect, "Add")) {
-    ComponentSearchWindow.Open(buttonRect, type => Debug.Log(type), searchText: "Collider");
-}
+public sealed class PickButtons  {
+    public static void Draw(Rect buttonRect) {
+        // Select a component type: the same list and folders as Unity's Add Component.
+        if (GUI.Button(buttonRect, "Add"))
+            ComponentSearchWindow.Open(buttonRect, type => Debug.Log(type), searchText: "Collider");
 
-// Select an object: Scene tab and Assets tab, filter by type.
-if (GUI.Button(buttonRect, "Pick")) {
-    ObjectSearchWindow.Open(buttonRect, "Material",
-        node => Debug.Log(node.Data as Material),
-        filterType: typeof(Material),
-        allowSceneObjects: false);
+        // Select an object: Scene tab and Assets tab, filtered by type.
+        if (GUI.Button(buttonRect, "Pick"))
+            ObjectSearchWindow.Open(buttonRect, "Material", node => Debug.Log(node.Data as Material),
+                filterType: typeof(Material), allowSceneObjects: false);
+    }
 }
 ```
 

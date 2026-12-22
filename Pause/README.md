@@ -55,9 +55,13 @@ Dev keeps handle according to owner's lifetime:
 ```csharp
 using RiseOn.Core.Pause;
 
-using (IGameplayPauseHandler.Pause())
-using (IAudioPauseHandler.Pause()) {
-    // Keep this scope alive while its owner needs both seams paused.
+public sealed class PauseExample  {
+    public static void Run() {
+        using (IGameplayPauseHandler.Pause())
+        using (IAudioPauseHandler.Pause()) {
+            // Keep this scope alive while its owner needs both paused.
+        }
+    }
 }
 ```
 

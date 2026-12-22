@@ -5,6 +5,10 @@
 Odin style selector for field `[SerializeReference]` does not list generic class when Cannot infer parameter from field type. For example, field type `IShape` is never sees `Tagged<T>`. Attach `[AllowGenerics]`, the check box will have those layers added, and select them asks for each parameter that the field does not determine.
 
 ```csharp
+using System;
+using RiseOn.Core;
+using UnityEngine;
+
 public interface IShape { }
 
 [Serializable] public class Circle : IShape { }
@@ -18,6 +22,8 @@ public class Board : MonoBehaviour {
 Mounted in **class or interface**, any field declared in that type is fine, it cannot be used. What should be mounted on:
 
 ```csharp
+using RiseOn.Core;
+
 [AllowGenerics]
 public interface IShape { }
 ```
@@ -54,9 +60,12 @@ Field without `AllowGenerics`, the list remains the same as Odin's.
 Write `GetDisabledReason` to indicate which type, even if suitable for the field, should not be selected. Pay reason is shown in gray with the reason in brackets, and clicking on it has no effect; pay `null` is selectable.
 
 ```csharp
+using System;
+using RiseOn.Core;
+
 internal sealed class AllowFormattedAttribute : AllowGenericsAttribute {
     public override string GetDisabledReason(Type type) {
-        return Formatter.Has(type) ? null : "no formatter";
+        return typeof(IFormattable).IsAssignableFrom(type) ? null : "no formatter";
     }
 }
 ```
@@ -68,6 +77,9 @@ Function to receive closed styles: styles on the first page, or styles that have
 Inherit `AllowGenericsAttribute` and write `Accepts` to narrow down what is filled in generic class parameter selects directly into field. The generic's parameter is nested inside the index filters by its own C# binding.
 
 ```csharp
+using System;
+using RiseOn.Core;
+
 // Only object types, since the shape is dragged in as an object reference.
 internal sealed class AllowObjectTagsAttribute : AllowGenericsAttribute {
     public override bool Accepts(Type parameter, Type argument) {

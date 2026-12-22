@@ -9,16 +9,20 @@ MonoBehaviour only has one version in the game, accessible via class or interfac
 Inherits `Singleton<T>` with `T` as the class itself:
 
 ```csharp
+using RiseOn.Core;
+
 public class GameManager : Singleton<GameManager> {
     protected override void OnAwake() { /* initializes, instead of Awake */ }
 
     protected override void OnDestroy() {
         base.OnDestroy();   // required: unsubscribe
     }
-}
 
-// elsewhere
-GameManager.Ins.StartLevel();
+    public void StartLevel() { }
+
+    // Elsewhere: GameManager.Ins.StartLevel();
+    public static void Play() => GameManager.Ins.StartLevel();
+}
 ```
 
 ## Using an interface
@@ -26,15 +30,18 @@ GameManager.Ins.StartLevel();
 Let the interface inherit from `ISingleton<I>`, then take the interface itself as `T`. Place of use only needs to know the interface:
 
 ```csharp
+using RiseOn.Core;
+
 public interface IAudio : ISingleton<IAudio> {
     void Play(string id);
 }
 
 public class AudioManager : Singleton<IAudio>, IAudio {
     public void Play(string id) { /* ... */ }
-}
 
-IAudio.Ins.Play("click");
+    // Elsewhere
+    public static void Click() => IAudio.Ins.Play("click");
+}
 ```
 
 ## Note

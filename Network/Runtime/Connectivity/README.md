@@ -7,13 +7,15 @@ Check if the device has a network, and can access the real internet or not.
 ## Usage
 
 ```csharp
+using Cysharp.Threading.Tasks;
 using RiseOn.Core.Network;
 
-if (!Connectivity.IsNetworkReachable) {
-    // The device has no connection: ignore request, report offline How does
+public sealed class OnlineExample  {
+    public static async UniTask<bool> IsOnlineAsync() {
+        if (!Connectivity.IsNetworkReachable) return false;   // no connection: skip the request, report offline
+        return await Connectivity.HasNetworkAsync();
+    }
 }
-
-bool online = await Connectivity.HasNetworkAsync();
 ```
 
 ## HasNetworkAsync work?

@@ -26,9 +26,12 @@ For reuse outside the raycaster:
 
 ```csharp
 using RiseOn.Core.Renderer;
+using UnityEngine;
 
-// Negative means a has higher interaction priority than b.
-int order = RenderOrder2DRaycaster.Compare(a.transform, b.transform);
+public sealed class Priority  {
+    // Negative means a has a higher interaction priority than b.
+    public static int Order(Component a, Component b) => RenderOrder2DRaycaster.Compare(a.transform, b.transform);
+}
 ```
 
 ## Use with other UI or raycaster

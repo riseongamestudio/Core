@@ -7,11 +7,17 @@
 Call these APIs on Unity's main thread. `PlatformAlert.Show` always uses `UIAlertController` on iOS and `AlertDialog` on Android. Other players and the Editor use the pack-owned UI Toolkit host, theme and font setup; no EventSystem is created. There is no consumer native/drawn switch or runtime appearance flag.
 
 ```csharp
-PlatformAlert.Show(new PlatformAlertRequest("Delete save?", "This cannot be undone.", new[]
-{
-    new PlatformAlertAction("Cancel", PlatformAlertActionStyle.Cancel),
-    new PlatformAlertAction("Delete", PlatformAlertActionStyle.Destructive)
-}), result => Debug.Log(result.ActionIndex));
+using RiseOn.Core.PlatformKit;
+using UnityEngine;
+
+public sealed class DeleteConfirm  {
+    public static void Ask() {
+        PlatformAlert.Show(new PlatformAlertRequest("Delete save?", "This cannot be undone.", new[] {
+            new PlatformAlertAction("Cancel", PlatformAlertActionStyle.Cancel),
+            new PlatformAlertAction("Delete", PlatformAlertActionStyle.Destructive)
+        }), result => Debug.Log(result.ActionIndex));
+    }
+}
 ```
 
 An alert supports one to three actions and at most one Cancel. The request snapshots its actions. The result is the original action index; `-1` means no native presenter/activity was available. Outside taps and Android Back do not dismiss it. Transport completion is internal. Native dialogs own their sound/haptic moment; do not add feedback for selecting their actions.

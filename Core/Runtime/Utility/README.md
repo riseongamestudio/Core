@@ -24,9 +24,16 @@ Static class `Utility`, all in namespace `RiseOn.Core`. Mostly extension method,
 Swizzle: any ordering of different components, returns new vector. Two ingredients come out `Vector2`, three output `Vector3`, four output `Vector4` (model `Int` output model `Int`). No repeater as `XX`:
 
 ```csharp
-Vector2 ground = position.XZ();      // leave y
-Vector3 flipped = position.ZYX();
-Vector4 reversed = tangent.WZYX();  // tangent is a Vector4
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Swizzle  {
+    public static void Run(Vector3 position, Vector4 tangent) {
+        Vector2 ground = position.XZ();      // leave y
+        Vector3 flipped = position.ZYX();
+        Vector4 reversed = tangent.WZYX();
+    }
+}
 ```
 
 `TransformUtility` corrects one or two components of `position`, `localPosition`, `localScale`, `eulerAngles`, `localEulerAngles`, leave the rest as is:
@@ -34,17 +41,24 @@ Vector4 reversed = tangent.WZYX();  // tangent is a Vector4
 If there are three axes, use the properties directly: `transform.position = v`, `transform.position += v`.
 
 ```csharp
-transform.SetPositionXY(target);            // set x, y, leave z unchanged
-transform.SetLocalPositionXY(Vector2.zero);
-transform.AddPosition(1, 0.5f);             // moves with y
-transform.SetLocalEulerAnglesZ(90);         // xoay 2D
-transform.AddLocalScaleX(-0.1f);
-child.ResetLocalValues();                   // localPosition 0, localRotation identity, localScale 1
+using RiseOn.Core;
+using UnityEngine;
 
-var flat   = transform.position.With(2, 0);    // copy changes z, can be used in expressions
-var ratio  = size.Div(baseSize);               // breaks down each component
-var area   = cell.Mul(gridSize);               // multiplies each component
-var turned = gridSize.YX();                    // Vector2 / Vector2Int inverts x and y
+public sealed class Transforms  {
+    public static void Run(Transform transform, Transform child, Vector2 target, Vector2 size, Vector2 baseSize, Vector2 cell, Vector2Int gridSize) {
+        transform.SetPositionXY(target);            // set x, y, leave z unchanged
+        transform.SetLocalPositionXY(Vector2.zero);
+        transform.AddPosition(1, 0.5f);             // moves x and y
+        transform.SetLocalEulerAnglesZ(90);         // 2D rotation
+        transform.AddLocalScaleX(-0.1f);
+        child.ResetLocalValues();                   // localPosition 0, localRotation identity, localScale 1
+
+        var flat   = transform.position.With(2, 0);    // copy with z changed, usable in expressions
+        var ratio  = size.Div(baseSize);               // divides each component
+        var area   = cell.Mul(gridSize);               // multiplies each component
+        var turned = gridSize.YX();                    // swaps x and y
+    }
+}
 ```
 
 `SwapXY()` directly edits the variable (extension `ref`), so it can only be called on the variable, not on a property.
@@ -54,9 +68,17 @@ var turned = gridSize.YX();                    // Vector2 / Vector2Int inverts x
 `PolygonUtility`. Relax closed polygons, e.g. for `PolygonCollider2D`:
 
 ```csharp
-var path = new List<Vector2> { a, b, c, d };   // top clockwise
-path.Inflate(0.1f);                            // each edge moves 0.1, parallel to the old edge; Negative numbers are collected
-polygon.SetPath(0, path);
+using System.Collections.Generic;
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Polygons  {
+    public static void Run(PolygonCollider2D polygon, Vector2 a, Vector2 b, Vector2 c, Vector2 d) {
+        var path = new List<Vector2> { a, b, c, d };   // top clockwise
+        path.Inflate(0.1f);                            // each edge moves out 0.1; a negative value shrinks
+        polygon.SetPath(0, path);
+    }
+}
 ```
 
 If the vertices are stacked counterclockwise, the polygon will be collapsed.
@@ -66,19 +88,27 @@ If the vertices are stacked counterclockwise, the polygon will be collapsed.
 `CollectionUtility`, `RandomUtility`.
 
 ```csharp
-var clip  = clips.RandomInside();                     // random element of array/list
-var delay = new Vector2(0.5f, 1.5f).RandomInside();   // random number in range
-var spawn = spawnArea.RandomInside();                 // random point in BoxCollider2D (world coordinates)
-var point = center.RandomInCircle(2f);                // random point in circle
-var speed = 3f.RandomSign();                          // 3 or -3
+using System.Collections.Generic;
+using RiseOn.Core;
+using UnityEngine;
 
-if (items.IsEmpty()) { /* ... */ }                    // all collections, including variables of type IList / ICollection
-if (items.TryIndexOf(item, out var index)) { /* ... */ } // IndexOf form Try: not found, then false instead of -1
+public sealed class Randoms  {
+    public static void Run(AudioClip[] clips, BoxCollider2D spawnArea, Vector2 center, List<int> items, int item, int[,] grid, int width, int height) {
+        var clip  = clips.RandomInside();                     // random element of an array or list
+        var delay = new Vector2(0.5f, 1.5f).RandomInside();   // random number in the range
+        var spawn = spawnArea.RandomInside();                 // random point in the collider (world coordinates)
+        var point = center.RandomInCircle(2f);                // random point in a circle
+        var speed = 3f.RandomSign();                          // 3 or -3
 
-foreach (var cell in grid.IEIndex2D())                // browses all cells of the 2-dimensional array, does not allocate
-    grid.ElementAt(cell) = null;                      // ElementAt returns refs, can be assigned directly
+        if (items.IsEmpty()) { /* ... */ }                    // works for any collection
+        if (items.TryIndexOf(item, out var index)) { /* ... */ } // false instead of -1 when not found
 
-foreach (var cell in CollectionUtility.IEIndex2D(0, width, 0, height)) { /* ... */ }
+        foreach (var cell in grid.IEIndex2D())                // all cells of a 2D array, no allocation
+            grid.ElementAt(cell) = 0;                         // ElementAt returns a ref
+
+        foreach (var cell in CollectionUtility.IEIndex2D(0, width, 0, height)) { /* ... */ }
+    }
+}
 ```
 
 Use `IList<T>` as an end-to-end queue:
@@ -90,14 +120,21 @@ With `List<T>`, the leading functions (`PushFront`, `PopFront`) must move all re
 `UndoUtility`. Used when code (Odin button, `OnValidate`, Editor tool) edits internal objects Edit mode:
 
 ```csharp
-target.RecordForUndo();              // before repair
-target.name = "Renamed";
-target.MarkDirty();                  // after repair
+using RiseOn.Core;
+using UnityEngine;
 
-transform.EditUndo(t => t.SetPositionX(1));   // records Undo, edit, mark dirty in one call
-var go = UndoUtility.CreateGameObjectUndo("Anchor");
-go.transform.SetParentUndo(transform);          // as SetParent
-var col = go.AddComponentUndo<BoxCollider2D>();
+public sealed class Undoing  {
+    public static void Run(GameObject target, Transform transform) {
+        target.RecordForUndo();              // before the edit
+        target.name = "Renamed";
+        target.MarkDirty();                  // after the edit
+
+        transform.EditUndo(t => t.SetPositionX(1));   // records Undo, edits, marks dirty in one call
+        var go = UndoUtility.CreateGameObjectUndo("Anchor");
+        go.transform.SetParentUndo(transform);        // like SetParent
+        var col = go.AddComponentUndo<BoxCollider2D>();
+    }
+}
 ```
 
 - `RecordForUndo` / `MarkDirty` ignored during Play and removed from the build with parameters.
@@ -108,14 +145,23 @@ var col = go.AddComponentUndo<BoxCollider2D>();
 `UnityEventUtility`. Add persistent listener (saved to asset and visible in Inspector like when dragging and releasing), has Undo. The first parameter is the object that owns the event:
 
 ```csharp
-[SerializeField] private UnityEvent<bool> onToggle;
-[SerializeField] private UnityEvent onOpened, onClosed;
+using RiseOn.Core;
+using UnityEngine;
+using UnityEngine.Events;
 
-[Sirenix.OdinInspector.Button]
-private void Wire() {
-    onToggle.AddEvent(this, panel.SetActive);            // receives event parameters
-    onOpened.AddBoolEvent(this, panel.SetActive, true);  // fixed parameter
-    onClosed.AddVoidEvent(this, Close);                  // function without parameters
+public sealed class Wiring : MonoBehaviour {
+    [SerializeField] private UnityEvent<bool> onToggle;
+    [SerializeField] private UnityEvent onOpened, onClosed;
+    [SerializeField] private GameObject panel;
+
+    [Sirenix.OdinInspector.Button]
+    private void Wire() {
+        onToggle.AddEvent(this, panel.SetActive);            // receives the event parameter
+        onOpened.AddBoolEvent(this, panel.SetActive, true);  // fixed parameter
+        onClosed.AddVoidEvent(this, Close);                  // method without parameters
+    }
+
+    private void Close() { }
 }
 ```
 
@@ -128,15 +174,19 @@ private void Wire() {
 Draw gizmo with `Handles` right in the runtime code, no need for `#if UNITY_EDITOR`:
 
 ```csharp
-private void OnDrawGizmos() {
-    var size = HandleUtility.GetSize(transform.position); // handle size according to zoom level
-    HandleUtility.Label(transform.position + Vector3.up * size, name, Color.yellow); // centered text
+using RiseOn.Core;
+using UnityEngine;
 
-    var old = HandleUtility.matrix;
-    HandleUtility.matrix = transform.localToWorldMatrix;
-    HandleUtility.DrawRect(new(0, 0), new(1, 0), new(1, 1), new(0, 1),
-        new Color(1, 0, 0, .25f), Color.red);
-    HandleUtility.matrix = old;
+public sealed class Gizmo : MonoBehaviour {
+    private void OnDrawGizmos() {
+        var size = HandleUtility.GetSize(transform.position); // handle size for the zoom level
+        HandleUtility.Label(transform.position + Vector3.up * size, name, Color.yellow); // centered text
+
+        var old = HandleUtility.matrix;
+        HandleUtility.matrix = transform.localToWorldMatrix;
+        HandleUtility.DrawRect(new(0, 0), new(1, 0), new(1, 1), new(0, 1), new Color(1, 0, 0, .25f), Color.red);
+        HandleUtility.matrix = old;
+    }
 }
 ```
 
@@ -149,10 +199,17 @@ In addition to Editor, `GetSize` returns `1`, `matrix` returns `identity`, drawi
 Anti-aliasing line, thickness according to screen pixels:
 
 ```csharp
-HandleUtility.DrawLine(a, b, Color.white);                           // 3 units thick
-HandleUtility.DrawPath(points, Color.cyan, 2, closed: true);         // closes to the starting point
-HandleUtility.DrawWireCircle(center, radius, Color.yellow, cross: true); // comes with two horizontal and vertical diameters
-HandleUtility.DrawWireCapsule(from, to, radius, Color.green);        // two semicircles connecting two straight edges
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Lines  {
+    public static void Run(Vector3 a, Vector3 b, Vector3[] points, Vector3 center, float radius, Vector3 from, Vector3 to) {
+        HandleUtility.DrawLine(a, b, Color.white);                           // 3 units thick
+        HandleUtility.DrawPath(points, Color.cyan, 2, closed: true);         // closes to the start point
+        HandleUtility.DrawWireCircle(center, radius, Color.yellow, cross: true); // with both diameters
+        HandleUtility.DrawWireCapsule(from, to, radius, Color.green);
+    }
+}
 ```
 
 - `width` default `3`, in screen pixels.
@@ -165,9 +222,16 @@ HandleUtility.DrawWireCapsule(from, to, radius, Color.green);        // two semi
 The line overlaps a line wider than the border color, clearly visible on any background:
 
 ```csharp
-HandleUtility.DrawOutlinedLine(a, b, Color.white, Color.black);                    // thickness 3, border 3 on each side
-HandleUtility.DrawOutlinedPath(points, Color.cyan, Color.black, 2, 1, closed: true); // closes to the starting point
-HandleUtility.DrawOutlinedWireCircle(center, radius, Color.yellow, Color.black);   // in the XY plane
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Outlines  {
+    public static void Run(Vector3 a, Vector3 b, Vector3[] points, Vector3 center, float radius) {
+        HandleUtility.DrawOutlinedLine(a, b, Color.white, Color.black);                    // thickness 3, border 3 on each side
+        HandleUtility.DrawOutlinedPath(points, Color.cyan, Color.black, 2, 1, closed: true); // closes to the start point
+        HandleUtility.DrawOutlinedWireCircle(center, radius, Color.yellow, Color.black);   // in the XY plane
+    }
+}
 ```
 
 - `width` and `outlineWidth` default `3`, in screen pixels; Plus trim on each side.
@@ -184,10 +248,17 @@ All line drawing functions:
 Same set of contour functions but drawn with `Gizmos`, so follow `Gizmos.matrix` and node enable/disable Scene view Gizmos:
 
 ```csharp
-private void OnDrawGizmos() {
-    Gizmos.matrix = transform.localToWorldMatrix;
-    GizmoUtility.DrawOutlinedPath(localPoints, Color.green, Color.black, closed: true);
-    GizmoUtility.DrawOutlinedWireCircle(Vector3.zero, 0.5f, Color.yellow, Color.black);
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Outline : MonoBehaviour {
+    [SerializeField] private Vector3[] localPoints;
+
+    private void OnDrawGizmos() {
+        Gizmos.matrix = transform.localToWorldMatrix;
+        GizmoUtility.DrawOutlinedPath(localPoints, Color.green, Color.black, closed: true);
+        GizmoUtility.DrawOutlinedWireCircle(Vector3.zero, 0.5f, Color.yellow, Color.black);
+    }
 }
 ```
 
@@ -199,21 +270,44 @@ private void OnDrawGizmos() {
 ## MathUtility, ValueUtility and StructUtility
 
 ```csharp
-float a = MathUtility.EaseInPower(t, 3);    // t^3: slow then fast (InCubic), t from 0 to 1
-float b = MathUtility.EaseOutPower(t, 3);   // 1 - (1 - t)^3: fast then slow (OutCubic)
-float c = MathUtility.EaseInOutPower(t, 3); // slow at both ends, fast in the middle (InOutCubic)
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Easing  {
+    public static void Run(float t) {
+        float a = MathUtility.EaseInPower(t, 3);    // t^3: slow then fast (InCubic), t from 0 to 1
+        float b = MathUtility.EaseOutPower(t, 3);   // 1 - (1 - t)^3: fast then slow (OutCubic)
+        float c = MathUtility.EaseInOutPower(t, 3); // slow at both ends (InOutCubic)
+    }
+}
 ```
 
 `ValueUtility` includes a static function that receives variables via `ref`, used for all types. `StructUtility` includes extension calls directly on struct variable; Only structs can do it, because C# doesn't allow extensions receives `ref` on reference model.
 
 ```csharp
-ValueUtility.Swap(ref a, ref b);
-var previous = ValueUtility.Exchange(ref currentPanel, next);   // any type: currentPanel = next, return old value
-var oldState = state.Exchange(State.Hidden);                  // struct, enum: as above, call on variable
+using System;
+using RiseOn.Core;
 
-if (bestScore.RaiseTo(score)) SaveRecord();   // bestScore = max(bestScore, score), true if changed
-cooldown.LowerTo(0.5f);                        // cooldown = min(cooldown, 0.5f)
-unlocked.RaiseTo(Stage.Forest);               // enum is also fine
+public enum State { Hidden, Shown }
+public enum Stage { Meadow, Forest }
+
+public sealed class Values {
+    private int a, b, bestScore;
+    private float cooldown;
+    private object currentPanel;
+    private State state;
+    private Stage unlocked;
+
+    public void Run(object next, int score) {
+        ValueUtility.Swap(ref a, ref b);
+        var previous = ValueUtility.Exchange(ref currentPanel, next);   // currentPanel = next, returns the old value
+        var oldState = state.Exchange(State.Hidden);                    // structs and enums: call on the variable
+
+        if (bestScore.RaiseTo(score)) Console.WriteLine("record");  // bestScore = max, true if changed
+        cooldown.LowerTo(0.5f);                                     // cooldown = min(cooldown, 0.5f)
+        unlocked.RaiseTo(Stage.Forest);                             // enums work too
+    }
+}
 ```
 
 The above functions directly edit variables, so they can only pass variables (fields, local variables), not is property. `RaiseTo` / `LowerTo` can be used with numbers, enums and structs installed `IComparable`.
@@ -223,9 +317,16 @@ The above functions directly edit variables, so they can only pass variables (fi
 `StringUtility`: `TagXX()` functions wrap text in rich text tags.
 
 ```csharp
-Debug.Log($"Connection lost: {error}".TagColor(Color.red).TagBold());
-label.text = $"Score {score.ToString().TagSize(48).TagColor("#FFD700")}";
-title.text = name.TagNoParse();              // player names with < signs also appear intact
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Tags  {
+    public static void Run(string error, string name, int score, TMPro.TMP_Text label, TMPro.TMP_Text title) {
+        Debug.Log($"Connection lost: {error}".TagColor(Color.red).TagBold());
+        label.text = $"Score {score.ToString().TagSize(48).TagColor("#FFD700")}";
+        title.text = name.TagNoParse();              // player names with < signs appear intact
+    }
+}
 ```
 
 Console and uGUI Text print TextMeshPro's own tags as lower case. Number recorded is culturally immutable, so `1.5em` does not become `1,5em` on the machine with Vietnamese locale.
@@ -235,10 +336,28 @@ Console and uGUI Text print TextMeshPro's own tags as lower case. Number recorde
 `LogUtility`. The `Debug.Log` function set is written as an extension on the value to be returned: log and then returned returns the same value, so that the early exit of the function has a return value in one line:
 
 ```csharp
-if (panel.IsOpen) return UniTask.CompletedTask.WithLogWarning($"{name} is already open.", this);
-if (!loaded) return false.WithLogError("Config is not loaded.");
-if (count < 0) return 0.WithLogAssertionFormat(this, "Count is {0}.", count);
-catch (Exception e) { return default(Reward).WithLogException(e, this); }
+using System;
+using Cysharp.Threading.Tasks;
+using RiseOn.Core;
+using UnityEngine;
+
+public sealed class Guarded : MonoBehaviour {
+    private bool isOpen, loaded;
+
+    public UniTask Open() {
+        if (isOpen) return UniTask.CompletedTask.WithLogWarning($"{name} is already open.", this);
+        return UniTask.CompletedTask;
+    }
+
+    public bool Read() => loaded || false.WithLogError("Config is not loaded.");
+
+    public int Count(int count) => count < 0 ? 0.WithLogAssertionFormat(this, "Count is {0}.", count) : count;
+
+    public int Parse(string text) {
+        try { return int.Parse(text); }
+        catch (Exception e) { return 0.WithLogException(e, this); }
+    }
+}
 ```
 
 Name is the function name of `Debug` prefixed by `With`, the parameters are identical, and the return value comes first dot. Read in sentences: return `false` with an error log.

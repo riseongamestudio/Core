@@ -5,10 +5,15 @@
 Attribute for Odin: label array elements according to the names of the values ​​of an enum.
 
 ```csharp
+using RiseOn.Core;
+using UnityEngine;
+
 public enum Sfx { Click, Win, Lose }
 
-[EnumLabel(typeof(Sfx))]
-[SerializeField] private AudioClip[] clips;   // elements 0, 1, 2 show labels Click, Win, Lose
+public sealed class SfxTable : MonoBehaviour {
+    [EnumLabel(typeof(Sfx))]
+    [SerializeField] private AudioClip[] clips;   // elements 0, 1, 2 show the labels Click, Win, Lose
+}
 ```
 
 - Only applies to one-dimensional arrays.

@@ -56,23 +56,35 @@ Caller chooses to check connection when it needs to know if the request can go t
 ** Get the time from the network **, for places where players can adjust the computer time to cheat (daily gift, cooldown time, limited event):
 
 ```csharp
+using System;
+using Cysharp.Threading.Tasks;
 using RiseOn.Core.Network;
+using UnityEngine;
 
-try {
-    DateTime utcNow = await NetworkTime.NowAsync();
-} catch (TimeoutException) {
-    // No source responded within 2 seconds
+public sealed class ClockExample  {
+    public static async UniTask ReadClockAsync() {
+        try {
+            DateTime utcNow = await NetworkTime.NowAsync();
+            Debug.Log(utcNow);
+        } catch (TimeoutException) {
+            // No source responded within 2 seconds
+        }
+    }
 }
 ```
 
 **Check the internet**:
 
 ```csharp
-if (!Connectivity.IsNetworkReachable) {
-    // The machine has no connection, do not send requests
-}
+using Cysharp.Threading.Tasks;
+using RiseOn.Core.Network;
 
-bool online = await Connectivity.HasNetworkAsync();
+public sealed class OnlineExample  {
+    public static async UniTask<bool> IsOnlineAsync() {
+        if (!Connectivity.IsNetworkReachable) return false;   // no connection: do not send requests
+        return await Connectivity.HasNetworkAsync();
+    }
+}
 ```
 
 ## Components

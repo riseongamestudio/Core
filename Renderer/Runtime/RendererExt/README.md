@@ -17,12 +17,21 @@ Pivot includes when the sprite is flipped. In the Editor, change the original sp
 From code:
 
 ```csharp
-var ext = GetComponent<SpriteRendererExt>();
-ext.Sprite = newSprite;               // updates position according to pivot immediately
-ext.Pivot  = PivotOverrideMode.Bottom;
-ext.FlipX  = true;
-ext.Size   = new Vector2(2, 1);       // SpriteRendererExt: size when Draw Mode is Sliced / Tiled
-ext.Rdr.color = Color.red;            // renderer con
+using RiseOn.Core.Renderer;
+using UnityEngine;
+
+public sealed class PivotExample : MonoBehaviour {
+    [SerializeField] private Sprite newSprite;
+
+    private void Start() {
+        var ext = GetComponent<SpriteRendererExt>();
+        ext.Sprite = newSprite;               // updates the position for the pivot at once
+        ext.Pivot  = PivotOverrideMode.Bottom;
+        ext.FlipX  = true;
+        ext.Size   = new Vector2(2, 1);       // size when Draw Mode is Sliced or Tiled
+        ext.Rdr.color = Color.red;            // the child renderer
+    }
+}
 ```
 
 ## Note

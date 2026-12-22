@@ -60,6 +60,21 @@ Dev uses renderer controller when needing to change pivot in parent object; Deve
 
 If a subclass reorders hits after `base.Raycast`, update the destination priority keys, `depth` and `index` for this raycaster's appended range. EventSystem sorts the results again. See [Reordering hits in a subclass](Runtime/RenderOrder2DRaycaster/README.md#reordering-hits-in-a-subclass).
 
+```csharp
+using RiseOn.Core.Renderer;
+using UnityEngine;
+
+public sealed class CornerBadge : MonoBehaviour {
+    [SerializeField] private SpriteRendererAnchorer anchorer;
+    [SerializeField] private SpriteRenderer target;
+
+    private void Start() {
+        anchorer.Target = target;
+        anchorer.Anchor = SpriteAlignment.TopRight;   // the object moves to that corner
+    }
+}
+```
+
 ## Components
 
 | Component | Job | Detail |
