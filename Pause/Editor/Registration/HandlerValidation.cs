@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using RiseOn.Core.Editor;
 using UnityEditor;
 using UnityEditor.Callbacks;
 using UnityEditor.Build;
@@ -12,13 +13,8 @@ namespace RiseOn.Core.Pause.Editor {
     internal sealed class HandlerValidation : IPreprocessBuildWithReport {
         static HandlerValidation() {
             AssemblyReloadEvents.beforeAssemblyReload += PauseSession.Reset;
+            PlayCheck.Register("Pause", "Project/RiseOn/Pause", () => new[] { Error() });
             EditorApplication.playModeStateChanged += state => {
-                if (state is PlayModeStateChange.ExitingEditMode) {
-                    string error = Error();
-                    if (error.Length is 0) return;
-                    EditorApplication.isPlaying = false;
-                    Debug.LogError(error);
-                }
                 if (state is PlayModeStateChange.ExitingPlayMode) PauseSession.Reset();
             };
         }
