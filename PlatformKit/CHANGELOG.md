@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.1.0] - 2026-12-23
+
+- Add `PlatformAlert.ShowAsync`, which can be canceled, and `PlatformAlert.Dismiss`.
+- Alerts can offer more than three actions, listed one under another, and an action can be disabled.
+- Add `PlatformAppearance.IsDark`.
+- iOS: an alert opened over another alert or an SDK screen is no longer lost; it opens on top, as on Android. It waits for a screen that is still opening or closing, and shows again when a screen under it closes before the player answers.
+- Requires UniTask.
+
 ## [4.0.0] - 2026-12-23
 
 - **Breaking:** the settings field "Customization prefab" is now "Custom Sheet View" (`customSheetView`); assign it again.

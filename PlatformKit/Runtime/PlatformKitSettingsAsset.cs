@@ -49,6 +49,12 @@ namespace RiseOn.Core.PlatformKit
         }
     }
 
+    /// <summary>What the player chose on the device. The Editor follows its own skin and the preview.</summary>
+    public static class PlatformAppearance
+    {
+        public static bool IsDark => PlatformKitSettings.ResolveTheme() is PlatformTheme.Dark;
+    }
+
     internal static class PlatformKitSettings
     {
         internal const string ResourcePath = "PlatformKitSettings";

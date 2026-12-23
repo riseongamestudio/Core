@@ -79,7 +79,10 @@ namespace RiseOn.Core.PlatformKit.Tests
             var nativeActions = new PlatformAlertRequest("t", "m", new[] { new PlatformAlertAction("Cancel", PlatformAlertActionStyle.Cancel), new PlatformAlertAction("Delete", PlatformAlertActionStyle.Destructive), new PlatformAlertAction("Continue") });
             CollectionAssert.AreEqual(new[] { 1, 2, 0 }, PlatformAlert.ActionOrder(nativeActions, PlatformStyle.Ios));
             CollectionAssert.AreEqual(new[] { 1, 0, 2 }, PlatformAlert.ActionOrder(nativeActions, PlatformStyle.Android));
-            Assert.Throws<ArgumentException>(() => new PlatformAlertRequest("t", "m", new[] { new PlatformAlertAction("1"), new PlatformAlertAction("2"), new PlatformAlertAction("3"), new PlatformAlertAction("4") }));
+            var list = new PlatformAlertRequest("t", "m", new[] { new PlatformAlertAction("Later", PlatformAlertActionStyle.Cancel), new PlatformAlertAction("2", enabled: false), new PlatformAlertAction("3"), new PlatformAlertAction("4") });
+            CollectionAssert.AreEqual(new[] { 1, 2, 3, 0 }, PlatformAlert.ActionOrder(list, PlatformStyle.Android));
+            CollectionAssert.AreEqual(new[] { 1, 2, 3, 0 }, PlatformAlert.ActionOrder(list, PlatformStyle.Ios));
+            Assert.Throws<ArgumentException>(() => new PlatformAlertRequest("t", "m", new[] { new PlatformAlertAction("1", enabled: false) }));
             Assert.Throws<ArgumentException>(() => new PlatformAlertRequest("t", "m", new[] { new PlatformAlertAction("1", PlatformAlertActionStyle.Cancel), new PlatformAlertAction("2", PlatformAlertActionStyle.Cancel) }));
         }
 

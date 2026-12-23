@@ -20,7 +20,11 @@ public sealed class DeleteConfirm  {
 }
 ```
 
-An alert supports one to three actions and at most one Cancel. The request snapshots its actions. The result is the original action index; `-1` means no native presenter/activity was available. Outside taps and Android Back do not dismiss it. Transport completion is internal. Native dialogs own their sound/haptic moment; do not add feedback for selecting their actions.
+`await PlatformAlert.ShowAsync(request, token)` returns the chosen action. Canceling the token closes the alert. While the app has no screen to show it on, it waits for one.
+
+PlatformKit keeps no queue. An alert opens on top of any popup already on the screen, and the player answers it first. Apple and Material advise against an alert over an alert, so open a second one after the first is answered when both are yours. A native alert is always above what the game draws.
+
+An alert needs at least one enabled action and at most one Cancel. More than three actions, or a label with a second line, go one under another. iOS buttons have one line, so there the second line follows the first after a dot. `new PlatformAlertAction(label, enabled: false)` shows an action the player cannot choose. The request snapshots its actions. The result is the original action index; `-1` means no native presenter/activity was available. Outside taps and Android Back do not dismiss it. Transport completion is internal. Native dialogs own their sound/haptic moment; do not add feedback for selecting their actions.
 
 `PlatformSheet.BuildView` provides content navigation and Back/Close/completion. The initial content is always the root, including with the default constructor; each pushed entry owns its content even when page names repeat. Closing removes the built view and emits one terminal result; a closed sheet cannot be reopened. `PlatformBanner.Build` provides a sized image and title/subtitle, anchored to the current safe area in panel units. `PlatformListSheet` provides virtualized rows and loading/empty/error state. `SetRows(rows, selfIndex)` snapshots the data and keeps self identity separate from selection. Replacing rows, loading or errors clear selection in both the model and control; control deselection also updates the model. `ScopeChanged` requests new All/Friend data from the consumer; the pack does not infer friend membership from display strings.
 

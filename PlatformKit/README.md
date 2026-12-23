@@ -19,6 +19,7 @@ Platform-faithful UI stand-ins and system feedback for RiseOn package authors.
 | Unity 6000.7.0f1 or newer | Unity Hub | Editor and builds |
 | [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Editor controls; every RiseOn package requires it |
 | `com.riseon.core` | Automatic, RiseOn registry | Editor settings controls |
+| `com.cysharp.unitask` | Automatic, OpenUPM registry | Async API |
 | `com.unity.modules.uielements` | Automatic, built into Unity | Drawn UI |
 | `com.unity.modules.androidjni` | Automatic, built into Unity | Android bridge |
 
@@ -30,10 +31,11 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
 ```json
 {
   "scopedRegistries": [
-    { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
+    { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] },
+    { "name": "OpenUPM", "url": "https://package.openupm.com", "scopes": ["com.cysharp"] }
   ],
   "dependencies": {
-    "com.riseon.core.platformkit": "4.0.0"
+    "com.riseon.core.platformkit": "4.1.0"
   }
 }
 ```
@@ -71,6 +73,7 @@ Add `view` to your themed UIDocument. See the [component guide](Documentation~/R
 | API | Contract |
 |---|---|
 | PlatformAlert | Native alert or Editor stand-in; original action index on completion |
+| PlatformAppearance | Whether the device uses its dark theme |
 | PlatformSheet | Per-entry content ownership; root/back navigation and one terminal result |
 | PlatformBanner | Safe-area anchored icon and text |
 | PlatformListSheet | Owned row snapshots; synchronized selection, self identity, scope and loading/error state |

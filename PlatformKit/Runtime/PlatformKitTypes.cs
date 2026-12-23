@@ -1,5 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Scripting;
@@ -21,12 +24,15 @@ namespace RiseOn.Core.PlatformKit
     {
         public readonly string Label;
         public readonly PlatformAlertActionStyle Style;
-        public PlatformAlertAction(string label, PlatformAlertActionStyle style = PlatformAlertActionStyle.Default)
+        /// <summary>False shows the action without letting the player choose it.</summary>
+        public readonly bool Enabled;
+        public PlatformAlertAction(string label, PlatformAlertActionStyle style = PlatformAlertActionStyle.Default, bool enabled = true)
         {
             if (string.IsNullOrWhiteSpace(label)) throw new ArgumentException("An alert action needs a label.", nameof(label));
             if (!Enum.IsDefined(typeof(PlatformAlertActionStyle), style)) throw new ArgumentException($"Undefined action style {style}.", nameof(style));
             Label = label;
             Style = style;
+            Enabled = enabled;
         }
     }
 
@@ -37,7 +43,7 @@ namespace RiseOn.Core.PlatformKit
         public IReadOnlyList<PlatformAlertAction> Actions { get; }
         public PlatformAlertRequest(string title, string message, IReadOnlyList<PlatformAlertAction> actions)
         {
-            if (actions == null || actions.Count < 1 || actions.Count > 3) throw new ArgumentException("Native alerts support one to three actions.", nameof(actions));
+            if (actions == null || actions.Count < 1) throw new ArgumentException("An alert needs an action.", nameof(actions));
             var snapshot = new List<PlatformAlertAction>(actions);
             // A default struct skips the constructor's checks.
             for (var i = 0; i < snapshot.Count; i++) if (snapshot[i].Label == null) throw new ArgumentException("An alert action needs a label.", nameof(actions));
@@ -46,8 +52,12 @@ namespace RiseOn.Core.PlatformKit
             if (cancelCount > 1) throw new ArgumentException("Native alerts support at most one cancel action.", nameof(actions));
             Title = title ?? string.Empty;
             Message = message ?? string.Empty;
+            // Without an enabled action the player could never leave the alert.
+            if (!snapshot.Exists(action => action.Enabled)) throw new ArgumentException("An alert needs an enabled action.", nameof(actions));
             Actions = Array.AsReadOnly(snapshot.ToArray());
         }
+        /// <summary>More than three actions, or a label with a second line, go one under another instead of side by side.</summary>
+        internal bool IsList => Actions.Count > 3 || Actions.Any(action => action.Label.Contains('\n'));
     }
 
     public readonly struct PlatformAlertResult
@@ -59,19 +69,56 @@ namespace RiseOn.Core.PlatformKit
     public static class PlatformAlert
     {
 #if UNITY_IOS && !UNITY_EDITOR
-        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void RiseOnPlatformKit_ShowAlert(string title, string message, string[] labels, int[] styles, int count, int requestId);
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void RiseOnPlatformKit_ShowAlert(string title, string message, string[] labels, int[] styles, int[] enabled, int count, int requestId);
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void RiseOnPlatformKit_DismissAlert(int requestId);
 #endif
         static readonly Dictionary<int, Action<PlatformAlertResult>> pending = new Dictionary<int, Action<PlatformAlertResult>>();
         static readonly object pendingGate = new object();
         static int nextRequestId;
         static GameObject editorHost;
+        static readonly Dictionary<int, VisualElement> editorViews = new Dictionary<int, VisualElement>();
         public static bool IsNativeBacked => Application.platform is RuntimePlatform.Android or RuntimePlatform.IPhonePlayer;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetState()
         {
             if (editorHost != null) { UnityEngine.Object.Destroy(editorHost); editorHost = null; }
+            editorViews.Clear();
             lock (pendingGate) { pending.Clear(); nextRequestId = 0; }
+        }
+
+        /// <summary>
+        /// Shows the alert at once and returns the chosen action. It opens on top of any popup already on the screen.
+        /// Canceling the token closes the alert. While the app has no screen to show it on, it waits for one.
+        /// </summary>
+        public static async UniTask<int> ShowAsync(PlatformAlertRequest request, CancellationToken token = default)
+        {
+            while (true)
+            {
+                token.ThrowIfCancellationRequested();
+                var ready = new UniTaskCompletionSource<int>();
+                var id = Show(request, result => ready.TrySetResult(result.ActionIndex));
+                int index;
+                using (token.Register(() => { if (ready.TrySetCanceled(token)) Dismiss(id); })) index = await ready.Task;
+                if (index >= 0) return index;
+                await UniTask.Delay(250, DelayType.Realtime, cancellationToken: token);
+            }
+        }
+
+        /// <summary>Closes an alert without a result.</summary>
+        public static void Dismiss(int id)
+        {
+            lock (pendingGate) pending.Remove(id);
+            if (editorViews.Remove(id, out var view)) view.RemoveFromHierarchy();
+            if (Application.platform is RuntimePlatform.Android)
+            {
+                using (var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                using (var activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
+                using (var bridge = new AndroidJavaClass("com.riseon.platformkit.PlatformKitBridge")) bridge.CallStatic("dismissAlert", activity, id);
+            }
+#if UNITY_IOS && !UNITY_EDITOR
+            RiseOnPlatformKit_DismissAlert(id);
+#endif
         }
 
         public static int Show(PlatformAlertRequest request, Action<PlatformAlertResult> completed = null)
@@ -82,25 +129,30 @@ namespace RiseOn.Core.PlatformKit
             lock (pendingGate) { id = ++nextRequestId; if (completed != null) pending[id] = completed; }
             var labels = new string[request.Actions.Count];
             var styles = new int[labels.Length];
-            for (var i = 0; i < labels.Length; i++) { labels[i] = request.Actions[i].Label; styles[i] = (int)request.Actions[i].Style; }
+            var enabled = new int[labels.Length];
+            for (var i = 0; i < labels.Length; i++) { labels[i] = request.Actions[i].Label; styles[i] = (int)request.Actions[i].Style; enabled[i] = request.Actions[i].Enabled ? 1 : 0; }
             if (Application.platform is RuntimePlatform.Android)
             {
                 using (var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
                 using (var activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
-                using (var bridge = new AndroidJavaClass("com.riseon.platformkit.PlatformKitBridge")) bridge.CallStatic("showAlert", activity, request.Title, request.Message, labels, styles, id);
+                using (var bridge = new AndroidJavaClass("com.riseon.platformkit.PlatformKitBridge")) bridge.CallStatic("showAlert", activity, request.Title, request.Message, labels, styles, enabled, request.IsList, id);
             }
             else if (Application.platform is RuntimePlatform.IPhonePlayer)
             {
 #if UNITY_IOS && !UNITY_EDITOR
-                RiseOnPlatformKit_ShowAlert(request.Title, request.Message, labels, styles, labels.Length, id);
+                RiseOnPlatformKit_ShowAlert(request.Title, request.Message, labels, styles, enabled, labels.Length, id);
 #else
                 Complete(id, -1);
 #endif
             }
             else
             {
-                VisualElement view = null;
-                view = BuildEditorView(request, index => { Complete(id, index); view?.RemoveFromHierarchy(); });
+                var view = BuildEditorView(request, index =>
+                {
+                    if (editorViews.Remove(id, out var shown)) shown.RemoveFromHierarchy();
+                    Complete(id, index);
+                });
+                editorViews[id] = view;
                 EnsureEditorHost().GetComponent<UIDocument>().rootVisualElement.Add(view);
             }
             return id;
@@ -162,10 +214,10 @@ namespace RiseOn.Core.PlatformKit
             var surface = new VisualElement { name = "surface" }; surface.style.width = resolvedStyle is PlatformStyle.Android ? Length.Percent(87.04f) : 320f; surface.style.maxWidth = Length.Percent(100); surface.style.flexShrink = 0; surface.style.paddingLeft = 15; surface.style.paddingRight = 15; surface.style.paddingTop = 24; surface.style.paddingBottom = 16; PlatformMaterial.Apply(surface, theme, resolvedStyle);
             var title = new Label(request.Title) { name = "title" }; title.style.fontSize = resolvedStyle is PlatformStyle.Android ? 20 : 17; title.style.unityFontStyleAndWeight = FontStyle.Bold; title.style.marginLeft = resolvedStyle is PlatformStyle.Android ? 8 : 14; title.style.marginRight = resolvedStyle is PlatformStyle.Android ? 8 : 14; title.style.whiteSpace = WhiteSpace.Normal;
             var message = new Label(request.Message) { name = "message" }; message.style.fontSize = resolvedStyle is PlatformStyle.Android ? 16 : 15; message.style.whiteSpace = WhiteSpace.Normal; message.style.marginLeft = resolvedStyle is PlatformStyle.Android ? 8 : 14; message.style.marginRight = resolvedStyle is PlatformStyle.Android ? 8 : 14; surface.Add(title); surface.Add(message);
-            var actions = new VisualElement { name = "actions" }; actions.style.flexDirection = resolvedStyle is PlatformStyle.Android || request.Actions.Count is 2 ? FlexDirection.Row : FlexDirection.Column; actions.style.justifyContent = resolvedStyle is PlatformStyle.Android ? Justify.FlexEnd : Justify.Center; actions.style.alignItems = Align.Stretch; actions.style.marginTop = 16; actions.AddToClassList("platform-alert__actions");
+            var actions = new VisualElement { name = "actions" }; actions.style.flexDirection = !request.IsList && (resolvedStyle is PlatformStyle.Android || request.Actions.Count is 2) ? FlexDirection.Row : FlexDirection.Column; actions.style.justifyContent = resolvedStyle is PlatformStyle.Android ? Justify.FlexEnd : Justify.Center; actions.style.alignItems = Align.Stretch; actions.style.marginTop = 16; actions.AddToClassList("platform-alert__actions");
             foreach (var i in ActionOrder(request, resolvedStyle))
             {
-                var index = i; var action = request.Actions[i]; var button = new Button(() => selected?.Invoke(index)) { text = action.Label }; button.name = "action-" + i; button.style.minHeight = resolvedStyle is PlatformStyle.Android ? 40 : 48; button.style.marginTop = resolvedStyle is PlatformStyle.Android ? 0 : 8; button.style.marginLeft = resolvedStyle is PlatformStyle.Android ? 8 : 0; button.style.marginRight = resolvedStyle is PlatformStyle.Android ? 8 : 0; button.style.fontSize = resolvedStyle is PlatformStyle.Android ? 14 : 17; button.style.paddingLeft = resolvedStyle is PlatformStyle.Android ? 12 : 0; button.style.paddingRight = resolvedStyle is PlatformStyle.Android ? 12 : 0; button.style.flexGrow = resolvedStyle is PlatformStyle.Ios && request.Actions.Count is 2 ? 1 : 0; button.style.flexBasis = resolvedStyle is PlatformStyle.Ios && request.Actions.Count is 2 ? 0 : StyleKeyword.Auto; button.style.borderTopLeftRadius = 24; button.style.borderTopRightRadius = 24; button.style.borderBottomLeftRadius = 24; button.style.borderBottomRightRadius = 24; if (action.Style is PlatformAlertActionStyle.Destructive) button.style.color = new StyleColor(new Color(0.8f, 0.05f, 0.05f)); actions.Add(button);
+                var index = i; var action = request.Actions[i]; var button = new Button(() => selected?.Invoke(index)) { text = action.Label }; button.name = "action-" + i; button.SetEnabled(action.Enabled); button.style.minHeight = resolvedStyle is PlatformStyle.Android ? 40 : 48; button.style.marginTop = resolvedStyle is PlatformStyle.Android ? 0 : 8; button.style.marginLeft = resolvedStyle is PlatformStyle.Android ? 8 : 0; button.style.marginRight = resolvedStyle is PlatformStyle.Android ? 8 : 0; button.style.fontSize = resolvedStyle is PlatformStyle.Android ? 14 : 17; button.style.paddingLeft = resolvedStyle is PlatformStyle.Android ? 12 : 0; button.style.paddingRight = resolvedStyle is PlatformStyle.Android ? 12 : 0; button.style.flexGrow = resolvedStyle is PlatformStyle.Ios && request.Actions.Count is 2 ? 1 : 0; button.style.flexBasis = resolvedStyle is PlatformStyle.Ios && request.Actions.Count is 2 ? 0 : StyleKeyword.Auto; button.style.borderTopLeftRadius = 24; button.style.borderTopRightRadius = 24; button.style.borderBottomLeftRadius = 24; button.style.borderBottomRightRadius = 24; if (action.Style is PlatformAlertActionStyle.Destructive) button.style.color = new StyleColor(new Color(0.8f, 0.05f, 0.05f)); actions.Add(button);
             }
             if (resolvedStyle is PlatformStyle.Ios && request.Actions.Count is 2) actions[0].style.marginRight = 8;
             surface.Add(actions);
@@ -177,6 +229,7 @@ namespace RiseOn.Core.PlatformKit
         internal static IReadOnlyList<int> ActionOrder(PlatformAlertRequest request, PlatformStyle style)
         {
             var ordered = new List<int>();
+            if (request.IsList) return Enumerable.Range(0, request.Actions.Count).OrderBy(i => request.Actions[i].Style is PlatformAlertActionStyle.Cancel).ToArray();
             if (style is PlatformStyle.Ios)
             {
                 if (request.Actions.Count is 2)
