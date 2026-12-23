@@ -1,6 +1,6 @@
 # RiseOn Core Pause
 
-Dev integrates pause gameplay and audio reading this page. The two seams `IGameplayPauseHandler` and `IAudioPauseHandler` keep independent requirements equal to `IDisposable`; The generator registers an implementation for each seam before loading the scene.
+Read this page to pause gameplay and audio in your game. The two interfaces, `IGameplayPauseHandler` and `IAudioPauseHandler` (called seams here), count their pause requests separately, and each request is an `IDisposable`. The generator registers one implementation per seam before a scene loads.
 
 ## Contents
 
@@ -44,13 +44,13 @@ Local: set the dependency to a `file:` path, `"com.riseon.core.pause": "file:D:/
 
 ## Overview
 
-Dev uses `Pause()` on all platforms. `EditorPause()` uses the same lifetime in the Editor, returns an empty handle outside the Editor; caller calls directly without checking the platform. First handle pause, last handle resume; Disposing a duplicate or part of an old Play session does not affect the current session. Only call API and Dispose on Unity's main thread.
+`Pause()` works on all platforms. `EditorPause()` pauses the same way in the Editor and returns an empty handle elsewhere, so you can call it without checking the platform. The first handle pauses and the last handle resumes. Disposing a handle twice, or a handle from an earlier Play session, does not affect the current session. Call the API and `Dispose` only on Unity's main thread.
 
-Dev has not provided default implementation: gameplay save `Time.timeScale`, set `0`, then restore; audio save `AudioListener.pause`, set `true`, then restore. The two seams do not automatically pause each other. Writing directly causes the default state to be reported as an error when retrieving/dropping the handle; `PAUSE004` warns about where to write in the caller code. Devs with active slow motion can use `#pragma warning disable PAUSE004` locally with reason.
+Without your own implementation, the default applies. Gameplay saves `Time.timeScale`, sets it to `0` and later restores it. Audio saves `AudioListener.pause`, sets it to `true` and later restores it. The two seams do not pause each other. If your code writes these values directly during a pause, the default reports an error when you get or release a handle, and the `PAUSE004` warning marks the write in your code. If you change time scale on purpose, such as for slow motion, you can add `#pragma warning disable PAUSE004` locally with a reason.
 
 ## Quick start
 
-Dev keeps handle according to owner's lifetime:
+Keep each handle as long as its owner needs the pause:
 
 ```csharp
 using RiseOn.Core.Pause;
@@ -65,7 +65,7 @@ public sealed class PauseExample  {
 }
 ```
 
-Dev simulates interruption only in the Editor using `EditorPause()` of both seams and holds two handles until the interruption ends. Developers need to stop gameplay in their own way, providing a top-level class that is not generic, not abstract, and has a public/internal parameterless constructor:
+To simulate an interruption in the Editor only, call `EditorPause()` on both seams and hold both handles until the interruption ends. To stop gameplay your own way, write a top-level class that is not generic or abstract and has a public or internal parameterless constructor:
 
 ```csharp
 using RiseOn.Core.Pause;
@@ -87,23 +87,23 @@ The handler is constructed on the first request and reused within the session. I
 
 Constructor and callback exceptions propagate to the caller. A failed first acquisition resets the request count and returns no handle. On the last release, the handle is consumed before `OnResume` runs, so an exception from `OnResume` does not make that handle reusable. With the default handler, state validation happens before consuming a release; if validation fails, correct the external state and retry `Dispose()` on the same handle. A late-starting owner reads `IsPaused` before starting playback or gameplay. Each adapter preserves and restores the state of the systems it owns.
 
-Dev did not call `RegisterGenerated`; generator generates registration at `AfterAssembliesLoaded`, before the caller loads the scene. Generator blocks unsupported class types and multiple implementations in compilation; Editor checks the entire project before Play/build, including assemblies that do not reference each other. Each implementation must belong to the reference runtime assembly `RiseOn.Core.Pause`. Do not place implementation only in assembly Editor/test. Fixed registration in front of the first caller or `BeforeSceneLoad`; The system resets at each session, even when domain reload is turned off. When Unity reloads the script between Play, the pack resumes the requests that were held before the reload, disables the old handle, and re-registers the existing factories. The owner still needs to pause and must get a new handle after reloading; The callback after reload uses the correct project adapter.
+Do not call `RegisterGenerated`: the generator registers your handler at `AfterAssembliesLoaded`, before a scene loads. The generator rejects unsupported class shapes and several implementations within one compilation. The Editor checks the whole project before Play and before a build, including assemblies that do not reference each other. Each implementation must be in a runtime assembly that references `RiseOn.Core.Pause`; do not put the only implementation in an Editor or test assembly. Registration is closed at the first request or at `BeforeSceneLoad`. The state resets every session, even with domain reload turned off. When Unity reloads scripts during Play, the pack resumes the seams that were paused, disables the old handles and registers the handlers again. An owner that still needs the pause must get a new handle after the reload.
 
-Dev views the currently selected reality at **Project Settings > RiseOn > Pause** and tries each seam in Play. Closing the page or exiting Play will release the preview handles held by the page; The page does not need to create configuration assets.
+**Project Settings > RiseOn > Pause** shows which implementation each seam uses and lets you try each seam in Play mode. Closing the page or leaving Play mode releases the handles the page holds. The page needs no settings asset.
 
 ## Components
 
 | Component | Reader and content |
 |---|---|
-| [Gameplay](Runtime/IGameplayPauseHandler/README.md) | Dev integrated gameplay: default, handle and adapter |
-| [Audio](Runtime/IAudioPauseHandler/README.md) | Audio integration dev: default and playback ownership |
-| [Generator](Generator~/README.md) | Maintainer: build DLL, parity and diagnostic |
-| [Tests](Tests/README.md) | Reviewer: test lifetime EditMode/PlayMode |
+| [Gameplay](Runtime/IGameplayPauseHandler/README.md) | Gameplay programmers: default, handle and adapter |
+| [Audio](Runtime/IAudioPauseHandler/README.md) | Audio programmers: default and playback ownership |
+| [Generator](Generator~/README.md) | Maintainers: building the DLL, parity and diagnostics |
+| [Tests](Tests/README.md) | Reviewers: EditMode and PlayMode lifetime tests |
 
 ## Change log
 
-The upgrader reads [CHANGELOG ](CHANGELOG.md) .
+Before you upgrade, read the [CHANGELOG](CHANGELOG.md).
 
 ## License
 
-Distributor reads [MIT](LICENSE.md).
+For distributors: [MIT](LICENSE.md).

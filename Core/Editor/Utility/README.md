@@ -7,16 +7,16 @@ Namespace `RiseOn.Core.Editor`.
 - [PrefabUtility](#prefabutility)
 - [InspectorPropertyUtility](#inspectorpropertyutility)
 - [RectFieldUtility](#rectfieldutility)
-- [Recursive Foldout](#recursive-foldout)
+- [Recursive foldout](#recursive-foldout)
 - [InlineEditorImitator](#inlineeditorimitator)
 - [Select value: ChoiceFieldUtility](#select-value-choicefieldutility)
-- [Trang settings](#trang-settings)
-  - [Single page frame](#one-page-frame)
-  - [Attribute in data layer](#attribute-in-data-layer)
+- [Settings pages](#settings-pages)
+  - [One-page frame](#one-page-frame)
+  - [Attributes on data fields](#attributes-on-data-fields)
   - [Section](#section)
   - [SectionRows](#sectionrows)
   - [SectionTabs](#sectiontabs)
-- [Paint in pixels: PixelUtility](#pixel-drawing-pixelutility)
+- [Pixel drawing: PixelUtility](#pixel-drawing-pixelutility)
 
 ## PrefabUtility
 
@@ -32,7 +32,7 @@ public sealed class PrefabExample  {
 }
 ```
 
-Returns the original GameObject of the prefab containing the object: the open prefab in the prefab stage, or prefab asset. If the object is in the scene, return `null`.
+Returns the root GameObject of the prefab that contains the object: the prefab open in the prefab stage, or the prefab asset. For an object in a scene, it returns `null`.
 
 ## InspectorPropertyUtility
 
@@ -47,11 +47,11 @@ public sealed class ExpandExample  {
 }
 ```
 
-Only change the state of properties. On the settings page, use it `Section.SetExpandedRecursively(property, true)`: this record always records the folded and opened state and item `Section.Foldout(property, ...)` are kept in the session, so the item has not been drawn yet. opens correctly.
+This changes only the state of the properties. On a settings page, use `Section.SetExpandedRecursively(property, true)` instead. It also records the fold state that `Section.Foldout(property, ...)` keeps for the session, so a section that has not been drawn yet opens correctly too.
 
 ## RectFieldUtility
 
-Draws the value of a `InspectorProperty` on a line, in the given rect, not in layout, for the drawer to automatically divide lines so that the parts must line up to each pixel.
+Draws the value of an `InspectorProperty` on one line, in a rect you give rather than one the layout picks. Use it in a drawer that splits rows by hand and needs the parts to line up to the pixel.
 
 ```csharp
 using RiseOn.Core.Editor;
@@ -67,16 +67,16 @@ public sealed class SplitExample  {
 }
 ```
 
-- `Draw` draws in Unity's scope property, so there is an override mark of the prefab; corrected value ghi qua Odin, yes Undo.
-- Enum drawn with [`ChoiceFieldUtility`](#select-value-choicefieldutility).
-- `CanDraw(type)` indicates whether the type is drawable: number, `bool`, `string`, enum, vector, `Color`, `AnimationCurve`, `Gradient`, `UnityEngine.Object`.
-- `Split` leaves a gap between the two halves to mark the override of the prefab, so the lines divide straight tied together.
+- `Draw` draws inside Unity's property scope, so the prefab override mark shows. The edited value is written through Odin, with Undo.
+- Enums are drawn with [`ChoiceFieldUtility`](#select-value-choicefieldutility).
+- `CanDraw(type)` tells you whether a type can be drawn: numbers, `bool`, `string`, enums, vectors, `Color`, `AnimationCurve`, `Gradient` and `UnityEngine.Object`.
+- `Split` leaves a gap between the two halves for the prefab override mark, so rows split this way line up with each other.
 
 ## Recursive foldout
 
-Alt+clicking any foldout in Odin's Inspector opens or folds the branch below, like Unity Inspector and Hierarchy. `RecursiveFoldoutDrawer` covers all properties: see status The opened/folded state of the property just changed while holding Alt will set the same state for all properties child, via `Section.SetExpandedRecursively`. Foldout of Odin, of lists and items `Section.Foldout(property, ...)` are fine but the drawer doesn't have to do anything.
+Alt+click any foldout in an Odin Inspector to open or close everything under it, as in Unity's Inspector and Hierarchy. `RecursiveFoldoutDrawer` wraps every property. When the fold state of a property changes while Alt is held, it gives every child property the same state through `Section.SetExpandedRecursively`. Odin's foldouts, lists and `Section.Foldout(property, ...)` sections all work without any code in your drawer.
 
-Drawer automatically draws a foldout for a child property, not its own property (like the provider line on the Ads page), then Alt+click down:
+A drawer that draws its own foldout for a child property, not for its own property (such as a provider row on the Ads page), has to pass Alt+click down itself:
 
 ```csharp
 using RiseOn.Core.Editor;
@@ -95,7 +95,7 @@ public sealed class FoldoutExample  {
 
 ## InlineEditorImitator
 
-For Odin drawer writers: draw editor nested like `[InlineEditor]` for a `UnityEngine.Object` is inside the wrapper style, where Odin cannot draw it itself.
+For Odin drawer authors: it draws a nested editor like `[InlineEditor]` for a `UnityEngine.Object` held inside a wrapper type, which Odin cannot draw by itself.
 
 ```csharp
 using System;
@@ -124,19 +124,19 @@ public sealed class RefDrawer<TValue> : OdinValueDrawer<Ref<TValue>>, IDisposabl
 }
 ```
 
-Respect options of `InlineEditorAttribute` (`ObjectFieldMode`, preview, ...). `drawBaseFieldAction` draws the object selection box in the area `rect` is inserted.
+It follows the options of `InlineEditorAttribute` (`ObjectFieldMode`, preview and so on). `drawBaseFieldAction` draws the object field in the `rect` it receives.
 
 ## Select value: ChoiceFieldUtility
 
-Every enum cell, and every `[ValueDropdown]` cell of a value, in the Editor opens the same selection window, drop-down `ChoiceSearchWindow`, which replaces the Unity system menu and Odin checkbox:
+In the Editor, every enum field and every `[ValueDropdown]` field that holds one value opens the same drop-down selection window, `ChoiceSearchWindow`. It replaces Unity's system menu and Odin's selector:
 
-- `ChoiceEnumDrawer` for all enums Odin draws, `[DrawerPriority(0, 0, 0.9995)]`: right on the enum drawer Odin's (0.999), below every other drawer. Attribute draws its own enum (`[EnumToggleButtons]`, `[EnumPaging]`) and drawer written to a specific enum (default priority 1) still draw the way they do.
-- `ValueDropdownChoiceDrawer` for Odin's `[ValueDropdown]` on a value, any type, `[DrawerPriority(0, 0, 2003)]`, right in the Odin drawer: list of attributes (values The regular or the named `ValueDropdownItem`) opens in the selection window. `[ValueDropdown]` is still on the list is from Odin, because there it selects multiple elements to add to the list.
-- `ChoiceEnumPropertyDrawer` for every enum Unity draws: Inspector without Odin, `EditorGUILayout.PropertyField`, element of array and `List`.
+- `ChoiceEnumDrawer` handles every enum Odin draws. It has `[DrawerPriority(0, 0, 0.9995)]`: just above Odin's enum drawer (0.999) and below all other drawers. Attributes that draw enums their own way (`[EnumToggleButtons]`, `[EnumPaging]`) and drawers written for one specific enum (default priority 1) keep drawing their way.
+- `ValueDropdownChoiceDrawer` handles Odin's `[ValueDropdown]` on a single value of any type. It has `[DrawerPriority(0, 0, 2003)]`, just above Odin's drawer: the attribute's list (plain values or named `ValueDropdownItem`s) opens in the selection window. `[ValueDropdown]` on a list is still drawn by Odin, because there it picks several items to add.
+- `ChoiceEnumPropertyDrawer` handles every enum Unity draws: Inspectors without Odin, `EditorGUILayout.PropertyField`, and elements of arrays and `List`s.
 
-From `SearchFrom` (11) selection or higher, the window has a search box. Enum `[Flags]` opens the toggle list each flag, the window stays open. Multiple objects selected at the same time with different values ​​will display `—`. Name is now `[InspectorName]` if present, otherwise the enum name is case-separated.
+With `SearchFrom` (11) or more choices, the window has a search box. A `[Flags]` enum opens a list of toggles, one per flag, and the window stays open. When several selected objects have different values, the field shows `—`. A value shows its `[InspectorName]` if it has one, otherwise the enum name split into words.
 
-The writer of the drawer or settings page hand-draws an enum cell and calls it:
+To draw an enum field by hand in a drawer or settings page:
 
 ```csharp
 using RiseOn.Core.Editor;
@@ -153,17 +153,19 @@ public sealed class EnumExample  {
 }
 ```
 
-List of values with names other than enum (like sorting layer by id) is called `ChoiceFieldUtility.Value(label, choices, current, onPicked)`, or receipt `rect`; `choices` is pairs `(name, value)`, if the value is not in the list, the cell displays itself.
+For a list of named values that is not an enum (such as sorting layers by id), call `ChoiceFieldUtility.Value(label, choices, current, onPicked)` or the overload that takes a `rect`. `choices` are `(name, value)` pairs. A value that is not in the list is shown as it is.
 
-`SerializedProperty` drawn over `ChoiceEnumPropertyDrawer`, should have `[Flags]`, `—` and marks override of prefab. The selected value comes after the page has finished drawing, so you receive the callback (`Enum<T>`, `Enum(Rect, Enum, Action<Enum>)`) write value in callback: read again `SerializedObject` then write, as the parameter type box on the Remote Config page. Value receipt and version `InspectorProperty` has `search: true/false` to capture or remove the search box.
+The `SerializedProperty` overloads draw through `ChoiceEnumPropertyDrawer`, so they support `[Flags]`, `—` and the prefab override mark. A pick arrives after the page has finished drawing. So with the overloads that take a callback (`Enum<T>`, `Enum(Rect, Enum, Action<Enum>)`), write the value inside the callback: read the `SerializedObject` again, then write. The overloads that take a value and the `InspectorProperty` overload accept `search: true/false` to force the search box on or off.
 
-## Trang settings
+<a id="trang-settings"></a>
 
-For writers of the Project Settings page or inspector of a pack. Every page of the packs RiseOn (Ads, Analytics, Consent, Firebase, Remote Config, IAP) and Outline2D inspector, Wipe2D, Transition draw with the parts below, so they are aligned and identical to each part. pixels. To write a new page, follow the frame at [One page frame](#one-page-frame).
+## Settings pages
+
+For authors of a pack's Project Settings page or inspector. The RiseOn packs draw their settings pages with the parts below, so the pages look alike and line up to the pixel. To write a new page, start from the [one-page frame](#one-page-frame).
 
 ### One-page frame
 
-Asset settings is in Resources, asset drawing page via Odin tree: fields carry attributes (`[SectionGroup]`, `[SectionList]`, `[LabelText]`, `[Tooltip]`), the page only draws the message box at the top and non-field part.
+The settings asset is in Resources, and the page draws it through an Odin tree. The fields carry the attributes (`[SectionGroup]`, `[SectionList]`, `[LabelText]`, `[Tooltip]`). The page itself draws only the message boxes at the top and the parts that are not fields.
 
 ```csharp
 using RiseOn.Core.Editor;
@@ -209,21 +211,21 @@ internal sealed class MySettingsInspector : SettingsAssetInspector {
 }
 ```
 
-Dev creates settings at `Assets/RiseOn/<Pack>/Resources/<name>.asset` by manipulating Create an explicit package as an example. Dev uses `SettingsAssetUtility.Find` and `OutsideResources` to find/check existing assets; dev note `DefaultPath`, `LoadOrCreate` and `MoveToResources` use the common folder `Assets/RiseOn/Resources`, which does not mean pack name and does not automatically convert old assets to pack structure.
+A pack creates its settings at `Assets/RiseOn/<Pack>/Resources/<name>.asset` with an explicit Create action, as in the example. Use `SettingsAssetUtility.Find` and `OutsideResources` to find and check an existing asset. `DefaultPath`, `LoadOrCreate` and `MoveToResources` use the shared folder `Assets/RiseOn/Resources`: they do not derive a pack name, and they do not move old assets into a per-pack folder by themselves.
 
-Dev uses `SettingsTree.Draw(asset)` or pair `Begin(asset)`/`End()` to receive labels Long Odin has ellipsis according to column width and indentation level. Dev holds `[LabelText]` Dynamic and `[Tooltip]`: tooltip receives full name on first line, original description below. Dev uses `[ValueDropdown]` to receive and process labels; Inspector usually keeps original field label and tooltip. Dev wraps its own Odin tree in `SettingsPage.Begin()` to receive the same processing; style. style Shared Unity is not changed. Dev uses `Section` to get the same shortening method above regular bar, foldout bar and checkbox bar. Dev draws private labels for use `GUI.Label(rect, new GUIContent(fullName, fullName + "\n" + explanation), Section.CutLabel)`; dev measures text width with `EditorStyles.label`, because `CutLabel.CalcSize` only returns padding.
+With `SettingsTree.Draw(asset)` or the `Begin(asset)`/`End()` pair, long Odin labels are cut with an ellipsis to fit the column width and indent level. Dynamic `[LabelText]` and `[Tooltip]` keep working: the tooltip shows the full name on its first line and the original description below. `[ValueDropdown]` labels are handled the same way. The ordinary Inspector keeps the field's label and tooltip unchanged. To get the same handling for your own Odin tree, wrap it in `SettingsPage.Begin()`. Unity's shared styles are not changed. `Section` shortens titles the same way on plain, foldout and checkbox bars. For a label you draw yourself, use `GUI.Label(rect, new GUIContent(fullName, fullName + "\n" + explanation), Section.CutLabel)`. Measure text with `EditorStyles.label`, because `CutLabel.CalcSize` returns only the padding.
 
-Dev keeps one `SettingsTree` for each site and attaches `Dispose` to `deactivateHandler`, as the example above. Separate control pages between fields use the pair `Begin(asset)` / `End()`; Read the member of the pack itself with `nameof`.
+Keep one `SettingsTree` per page and hook its `Dispose` to `deactivateHandler`, as in the example. A page that draws its own controls between fields uses the `Begin(asset)` / `End()` pair. Refer to the pack's own members with `nameof`.
 
-Dev manually edits out-of-tree assets calling `DeferredSave.Request(asset)` so that burning can wait when the user stops typing and closes the drop-down. Page to find frequently used assets `AssetFindUtility.Paths(filter)` to avoid rescanning the AssetDatabase every time you draw.
+When you edit an asset outside the tree, call `DeferredSave.Request(asset)`. The disk write then waits until the user stops typing and closes the drop-down. A page that looks up assets often should use `AssetFindUtility.Paths(filter)`, which avoids scanning the AssetDatabase on every draw.
 
-Field on the page gets a short label equal to `[LabelText]` when the field name is cut and kept by the label column `[Tooltip]` as explanation. Number limit using Odin's `[MinValue]`: Unity's `[Min]` causes Odin to give the field to Unity's drawer, the field loses its short label and the column is out of place.
+When the label column cuts a field name, give the field a short `[LabelText]` and keep the explanation in `[Tooltip]`. For number limits, use Odin's `[MinValue]`. With Unity's `[Min]`, Odin hands the field to Unity's drawer, so the field loses its short label and falls out of line.
 
-### Attribute in data layer
+### Attributes on data fields
 
-The attributes in `RiseOn.Core` (runtime, Editor only) place the page item directly above the field:
+The attributes in `RiseOn.Core` (runtime assembly, effective only in the Editor) define the page's sections directly on the fields.
 
-Dev uses `Toggle` when needing to fill in settings before enabling features; item remains open and fixes when cell is off. Dev only adds `ToggleShuts` if the setting is meaningless when disabled: disable box closes entire item. The member name in the attribute uses `nameof`.
+Use `Toggle` when the user should be able to fill in the settings before turning the feature on: the section stays usable while the box is off. Add `ToggleShuts` only if the settings mean nothing while the feature is off: unticking the box then closes the whole section. Give member names with `nameof`.
 
 ```csharp
 using RiseOn.Core;
@@ -243,21 +245,21 @@ public sealed class SectionExample : MonoBehaviour {
 }
 ```
 
-Dev draws the list of a wrapper using `Drop` to convert objects into wrappers and `Pick` to select by wrapped object type. Odin expression runs on object containing list; method receives the dragged object via parameter `obj`.
+For a list of wrappers, use `Drop` to turn an object into a wrapper and `Pick` to choose by the wrapped object's type. The Odin expression runs on the object that contains the list. A method receives the dragged object through the `obj` parameter.
 
-Dev drawing a list instead of the object containing it can put a name and a value on the bar equals `TitleField` / `BarField`. The drawer then only draws the property list, leaving the members is already on the bar and does not appear as a separate line. Use `New` when element requires a unique value when added, for example a unique product code.
+A list that stands for its whole parent object can put a name and one value on the bar with `TitleField` / `BarField`. The parent's drawer then draws only the list, so the members on the bar do not appear again as separate rows. Use `New` when a new element needs a unique value, such as a product code.
 
-The list of an enum is a collection: + only include values that do not already exist in the list, the line holds its value, and displays the names and values in the order of the enum, without dragging or swapping.
+A list of an enum is a set: **+** offers only the values the list does not have yet, a row keeps its value and shows its name, values stay in enum order, and rows cannot be dragged.
 
-List of type `UnityEngine.Object`, or list with `Drop`, receiving objects pulled from Project or Hierarchy:
+A list of a `UnityEngine.Object` type, or a list with `Drop`, accepts objects dragged from the Project window or the Hierarchy:
 
-- Drop at the handle, at ×, in the gap between two lines or below the last line, the object will be inserted in that place. While dragging, the lines drift out to open a box with the object's name. Dragging multiple objects will only open one box.
-- Dropping on the title bar will add the object to the bottom of the list; While dragging, the entire item lights up.
-- Drop on the content of a line, that place is the field in the line: object cell under the cursor receives, as the object cell changes its value; If there is no box to accept it, drop it and do nothing.
-- List of a component type that accepts a game object: list takes the first component of its type.
-- Asset only receives assets; Objects in the scene receive objects in the scene.
+- Drop on a drag handle, on a ×, in the gap between two rows or below the last row to insert the object there. While you drag, the rows move apart and show one box with the object's name, even if you drag several objects.
+- Drop on the title bar to add the object to the end of the list. While you drag, the whole section lights up.
+- Over a row's content, the drop belongs to the field in that row: an object field under the cursor takes the object as its value. If no field accepts it, nothing happens.
+- A list of a component type also accepts a GameObject and takes its first component of that type.
+- A list on an asset accepts only assets. A list on a scene object also accepts scene objects.
 
-List of a type `UnityEngine.Object`, or list with `Pick` and `Drop`, opens the object selection window (window of the `SerObject`) when pressing +, like Odin's list object; The selected object is added to the end, select None then adds an empty line (if the list has `New`, add element `New`).
+For a list of a `UnityEngine.Object` type, or a list with `Pick` and `Drop`, **+** opens an object selection window, like Odin's object lists. The picked object is added at the end. Picking None adds an empty item (or the `New` element if the list has `New`).
 
 ```csharp
 using System;
@@ -278,7 +280,7 @@ public sealed class Catalog : MonoBehaviour {
 
 ### Section
 
-An entry drawn with code, for a part of the page that is not a field (config file, local account) or item has its own button on the bar: title bar, border `Radius` (3, equal to Unity's field angle) around bar and content, Odin's group color. The entries are separated by the space between the two fields.
+A section drawn from code, for a part of the page that is not a field (a config file, a local account) or a section with its own button on the bar. It has a title bar and a border with `Radius` corners (3, the same as Unity's fields) around the bar and content, in Odin's group colors. Sections are spaced as far apart as two fields.
 
 ```csharp
 using System.Collections.Generic;
@@ -312,20 +314,20 @@ public sealed class Page  {
 }
 ```
 
-Draw everything on the bar (button, `BarValue`) first, then read `section.Open`: first read begins the content part, which fades and cuts when folded open. Draw the bar then the value on the bar disappears while folding and opening.
+Draw everything on the bar (buttons, `BarValue`) first, then read `section.Open`. The first read starts the content, which fades and clips while the section folds. If you draw the bar controls after it, the value on the bar disappears during the fold animation.
 
-To draw an Odin property, use `Section.Foldout(property, ...)`: folded state belongs to the property itself, so Alt+click on the outer section to open this section. Call `Section.Restore(property)` in the drawer's `Initialize` leaves the item open as it left the page. Parameter `toggle` draws a `bool` as a tick box on the bar, like the `Toggle` option of `[SectionGroup]`; `toggleShuts` completely closes the item when the cell is turned off, like `ToggleShuts`.
+For an Odin property, use `Section.Foldout(property, ...)`. The fold state belongs to the property, so Alt+click on an outer section also folds this one. Call `Section.Restore(property)` in the drawer's `Initialize` so the section opens the way you left it. `toggle` draws a `bool` as a checkbox on the bar, like the `Toggle` option of `[SectionGroup]`. `toggleShuts` closes the section while the box is off, like `ToggleShuts`.
 
-Item shared element:
+Shared parts of a section:
 
-- `Section.IconButton(rect, icon, tooltip)` is an icon button of size `IconSize` (12), color of label, lights up under the mouse, the icon is located between `rect` to each pixel at all screen ratios. All icon buttons of pages drawn with it; Buttons with text (like the edit button in a notification box) are regular Unity buttons.
-- `Section.Icon(rect, icon, lit)` draws icon like `IconButton` without button, for icon only for looks or pulls, like a line handle.
-- `Section.CutLabel` is a one-line label style, narrower than the text, cut with "..." like a label. Unity: let the text on the line be set automatically, because `GUI.Label` does not include a style, the line breaks and overflows. line. Its `CalcSize` indicates padding; Measure letters with `EditorStyles.label`.
-- `Section.TextField(rect, text, icon, tooltip, shown, out clicked)` is a crossword with an icon button is located at the right end of the cell, like the delete button of the search box: for working on the text of the cell, such as returning the default text determined (tracking question of the Consent page). The button appears as `shown`, the text leaves room for it; mouse on button is arrow; Press the button and the box stops typing and `clicked` is `true`.
+- `Section.IconButton(rect, icon, tooltip)` is a one-icon button of size `IconSize` (12), in the label color, lit under the mouse, with the icon centered in `rect` to the pixel at any display scale. All icon buttons on settings pages use it. Buttons with text, such as the edit button in a message box, are ordinary Unity buttons.
+- `Section.Icon(rect, icon, lit)` draws the icon like `IconButton` but without a button, for icons that only show something or are dragged, such as a row handle.
+- `Section.CutLabel` is a one-line label style that cuts long text with "…", like Unity's labels. Use it for text you place in a row yourself, because `GUI.Label` without a style wraps and spills out of the row. Its `CalcSize` returns only the padding, so measure text with `EditorStyles.label`.
+- `Section.TextField(rect, text, icon, tooltip, shown, out clicked)` is a text field with an icon button inside its right end, like the clear button of a search field. Use it for an action on the text, such as restoring a default (the tracking question on the Consent page). The button appears while `shown` is true and the text leaves room for it. The mouse shows an arrow over the button. Clicking it ends text editing and sets `clicked` to `true`.
 
-Dev sets separate control on line using `RowContent`, `RowButton` and `RowHandle` to the same grid as the item's control; Avoid copying the dimensions of `Section` into the drawer. Dev draws the folding part himself under the line and always pairs `BeginFade` with `EndFade`, even when the body is not drawn in that frame.
+To place your own controls on a row, use `RowContent`, `RowButton` and `RowHandle` so they share the grid of the section's controls. Do not copy `Section`'s sizes into your drawer. When you draw a part that folds under a row, always pair `BeginFade` with `EndFade`, even when the body is not drawn in that frame.
 
-The height requested from the layout is always an integer number, like Unity's control: Unity's layout is set every element is in integer point, so odd height makes the distance between items at 1, sometimes 2, sometimes 3 points. Aligning to pixels is only done when drawing (`PixelUtility`).
+Heights requested from the layout are whole points, like Unity's controls: Unity places every element on a whole point, so fractional heights would make the gaps between sections uneven (1, 2 or 3 points). Snapping to pixels happens only when drawing (`PixelUtility`).
 
 #### Editable item titles
 
@@ -337,7 +339,9 @@ Within `SectionRows`, set `marksFirstRow: true` so the drag handle and remove bu
 
 ### SectionRows
 
-Lines of a list in section `padded: false`, for code-drawn list (list field, use `[SectionList]`, it is drawn with `SectionRows`). Alternating stripes like the list of Odin, does not light up under mouse; Items within a line keep their own background, the line's stripe leaves it alone. `Shaded = false` removes stripes, for lines where each line is a separate item. `isSelected` fills the selected line with Unity's selected line color; `select` accepts the click and controls it in the line is not received, with modifier keys (Ctrl, Cmd, Shift), allowing the caller to keep multiple line selections. Empty list showing a suggested sentence. The replaceable line has a handle at the left end, the erasable line has × at the right end; two squares are equal, symmetrical across the middle of the bar, across the first line of the element. Pull the handle and the element follows mouse, other elements slide to open where it will fall. The list has `takes` and `drop` open such a place for objects to drag in from outside, unless the cursor is over the content of an element: that place is for the field in the element.
+The rows of a list inside a `padded: false` section, for lists drawn from code. For a list field, use `[SectionList]`, which draws with `SectionRows` itself. Rows are striped like Odin's lists and do not light up under the mouse. A section inside a row keeps its own background, and the stripe goes around it. `Shaded = false` removes the stripes, for rows that are sections of their own. `isSelected` fills a selected row with Unity's selection color. `select` receives a click that no control in the row took, with the modifier keys (Ctrl, Cmd, Shift), so you can keep a multi-row selection. An empty list shows a hint.
+
+A movable row has a drag handle at its left end, and a removable row has a × at its right end. Both are squares of the same size, mirrored across the bar and level with the item's first row. Drag the handle and the item follows the mouse while the others slide apart where it will land. A list with `takes` and `drop` opens the same gap for objects dragged in from outside, except over an item's content, where the fields of that item take the drop.
 
 ```csharp
 using System.Collections.Generic;
@@ -360,15 +364,15 @@ public sealed class Rows  {
 }
 ```
 
-If the drag ends in another view, this view will not receive any more drag events. `SectionRows.HasDragEnded(type)` indicates that the event being processed indicates that the drag is completed (mouse moves, click, release, leave the window, or once draw when there is no object to drag): any area that automatically lights up the object when pulled in, use it to turn it off.
+If a drag ends in another view, this view receives no more drag events. `SectionRows.HasDragEnded(type)` tells you from the current event that the drag is over (a mouse move, press or release, the mouse leaving the window, or a repaint with nothing dragged). Use it to turn off anything you light up during a drag.
 
-Swap and delete run after the list is finished drawing, so elements don't change midway. Every listing The drawing needs a separate `SectionRows`, because it holds the drag over events. Click to add
+Moves and removals run after the list is drawn, so items do not change halfway. Each drawn list needs its own `SectionRows`, because it keeps the drag between events.
 
-`SectionRows.AddButton(section, slot, what, choices, add)` places a + button on the header when `choices` is `null`; if `choices` is supplied, open the selection window (there is a search box when there are more than 12 options); out of options When selecting , the button is dimmed, the tooltip says all `what` are already in the list.
+`SectionRows.AddButton(section, slot, what, choices, add)` puts a **+** button on the bar. If `choices` is `null`, a click adds. Otherwise a click opens the selection window (with a search box when there are more than 12 choices). When no choice is left, the button is disabled and its tooltip says that every `what` is already in the list.
 
 ### SectionTabs
 
-Horizontal tab in a section `padded: false`, such as the platform tab on the Player page: the currently selected tab is the same background color with other items and tabs is darker. Changing tabs causes the page to slide horizontally and the height gradually changes.
+Horizontal tabs in a `padded: false` section, like the platform tabs on the Player page. The selected tab has the same background as the section and the other tabs are darker. Changing tabs slides the page sideways and animates the height.
 
 ```csharp
 using RiseOn.Core.Editor;
@@ -386,40 +390,40 @@ public sealed class Tabs  {
 
 ## Pixel drawing: PixelUtility
 
-- `PixelUtility.Snap(rect)` places the edge of the rect on the screen's pixel grid, so the two rects are adjacent neither opens nor overlaps a pixel at 125%, 150%; `PixelUtility.Pixel` is a pixel in points, thickness of thin line.
+- `PixelUtility.Snap(rect)` puts the edges of a rect on the screen's pixel grid, so two adjacent rects neither leave a gap nor overlap by a pixel at 125% or 150%. `PixelUtility.Pixel` is one screen pixel in points, the width of a thin line.
 
-## Alt+click for SessionState item
+## Alt+click for SessionState items
 
-Dev draws self-managed foldouts using `Section.Foldout(..., onFold: (open, alt) => { ... })`. Callback runs when the bar changes state; `alt` tells dev to transmit `open` to all children, including its own PropertyTree. Items without children do not need a callback. Foldout received `InspectorProperty` continues to use Odin's status and global drawer.
+For a foldout you manage yourself, use `Section.Foldout(..., onFold: (open, alt) => { ... })`. The callback runs when the bar changes state. When `alt` is true, pass `open` on to all children, including those in your own PropertyTree. A section without children needs no callback. A foldout that receives an `InspectorProperty` uses Odin's fold state and the global drawer instead.
 
-## Refactor enum is generated
+## Refactor a generated enum
 
-Dev calls `CodeRename.Preview(typeof(T), renames)` before regenerating T, display `plan.Paths`, then provide a separate Refactor node called `CodeRename.Apply(plan)`. Helper only records scripts in Assets and embedded packages; string, regular comment and another model with the same name remains unchanged. Preview the identity of the Roslyn symbol on all names, includes `using static`, alias, generic/nested, `nameof`, argument of attribute and XML `cref`. Alias ​​keeps its own name; The reference to the target member of the alias remains unchanged. Dev choosing an enum nested in a closed generic type will change members on every construction of the same enum definition. Dev changes source after preview and must get new preview. Language unification helper scene Editor, Player and script removed from current assembly; any combination of conditions in the file has a maximum of 10 symbols that are checked. Preview refuses binding and does not resolve. Compiler/tool ​​error reported to caller, not replaced by regex.
+Call `CodeRename.Preview(typeof(T), renames)` before you regenerate T, show `plan.Paths`, then offer a separate Refactor button that calls `CodeRename.Apply(plan)`. The helper writes only scripts in Assets and embedded packages. Strings, ordinary comments and other types with the same name stay unchanged. Preview matches every name by its Roslyn symbol, including `using static`, aliases, generic and nested types, `nameof`, attribute arguments and XML `cref`. An alias keeps its own name, but its reference to the renamed member is updated. Renaming an enum nested in a closed generic type changes the member on every construction of that enum definition. If the source changes after a preview, make a new preview. The helper combines the Editor, Player and excluded-from-assembly script contexts. It checks every combination of conditional symbols, up to 10 symbols per file. Preview refuses to continue if a binding does not resolve. Compiler and tool errors are reported to the caller; there is no regex fallback.
 
-Dev calls Preview and sees a progress bar with a Cancel button in the Editor. Cancel end and revoke process before reporting `OperationCanceledException`; Preview does not record project script. Batchmode does not open the progress bar. Compiler and scanner continue runs for unlimited total time while CPU time or stdout/stderr is incremented; scanner generates output at the point where the assembly, context, and script are actually processed.
+In the Editor, Preview shows a progress bar with a Cancel button. Cancel ends the process and cleans it up before `OperationCanceledException` is thrown, and Preview never writes project scripts. Batchmode shows no progress bar. The compiler and scanner have no total time limit while CPU time or stdout/stderr output keeps growing. The scanner prints output as it reaches each assembly, context and script.
 
-Dev calls Preview to handle `TimeoutException` when the process does not have both CPU and output progresses over 300 seconds. The message states the PID, time and final output. If not cannot terminate the process, `InvalidOperationException.InnerException` contains the original error. The process exits at the checking boundary and returns the actual exit code and output.
+Handle `TimeoutException` from Preview: it is thrown when the process shows no progress in either CPU time or output for 300 seconds. The message gives the PID, the elapsed time and the last output. If the process cannot be terminated, `InvalidOperationException.InnerException` holds the original error. A process that exits on its own at that point returns its real exit code and output.
 
-The maintainer considers 300 seconds to be an inactivity detection policy, not confirms that every deadlock is recognized: infinite CPU spinning requires human uses Cancel. This number is four times the 72.15 second cold-read sample measured on December 7, 2026. (288.6 seconds, rounded up to 300), so that a slow paging/I/O is not immediately considered a hangs. Each CPU signal or output refreshes the entire silence. This is the choice chooses techniques based on the project's measurements, not timeouts specified by Unity. API [CPU time](https://learn.microsoft.com/dotnet/api/system.diagnostics.process.totalprocessortime), [Refresh](https://learn.microsoft.com/dotnet/api/system.diagnostics.process.refresh), [drain output after exit](https://learn.microsoft.com/dotnet/api/system.diagnostics.process.waitforexit) and [Cancel by Editor](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/EditorUtility.DisplayCancelableProgressBar.html) is used directly.
-
-
-Dev uses `plan.Renames` to compare catalogs before Refactor. `Apply(plan)` checks bytes and full Assets/embedded script set, restores recorded files if errors occur. Dev needs to reverse the pending refactor through reload calling `Apply(plan, inversePath)`, then `Revert(inversePath, reverseRenames)` or `Accept(inversePath)` after successfully applying the catalog. Inverse rejects any scripts changed after refactoring.
+The 300 seconds are a policy for detecting inactivity, not a guarantee that every deadlock is found: a process spinning the CPU forever needs the user to press Cancel. The number is four times a 72.15 second cold-read sample measured on December 7, 2026 (288.6 seconds, rounded up to 300), so that one slow paging or I/O pause is not treated as a hang. Any CPU or output progress restarts the whole quiet period. This is an engineering choice based on the project's measurement, not a Unity timeout. The APIs [CPU time](https://learn.microsoft.com/dotnet/api/system.diagnostics.process.totalprocessortime), [Refresh](https://learn.microsoft.com/dotnet/api/system.diagnostics.process.refresh), [drain output after exit](https://learn.microsoft.com/dotnet/api/system.diagnostics.process.waitforexit) and the [Editor's Cancel](https://docs.unity3d.com/6000.7/Documentation/ScriptReference/EditorUtility.DisplayCancelableProgressBar.html) are used directly.
 
 
-| Error when tool writer refactors | CodeRename behavior |
+Use `plan.Renames` to compare with your catalog before refactoring. `Apply(plan)` checks the file bytes and the full set of Assets and embedded scripts, and restores the files it wrote if an error occurs. To keep a pending refactor reversible across a domain reload, call `Apply(plan, inversePath)`, then `Revert(inversePath, reverseRenames)`, or `Accept(inversePath)` after the catalog is applied successfully. Revert refuses if any script changed after the refactor.
+
+
+| Error while refactoring from your tool | What CodeRename does |
 |---|---|
-| Binding not resolved, identity conflict between branches or more than 10 conditional symbols in file | Preview error, source not recorded |
-| Script or any bytes changed after Preview | Apply preview stale before writing |
-| Target read-only | Apply reports IOException before writing |
-| Write source or save inverse failed | Apply restores bytes and reports AggregateException; recovery error with path |
-| Inverse wrong rename pairs or changed script | Revert reject before writing; inverse also lets the tool writer handle |
+| Unresolved binding, identity conflict between conditional branches, or more than 10 conditional symbols in a file | Preview fails; no source is written |
+| A script or any byte changed after Preview | Apply reports a stale preview before writing |
+| A target file is read-only | Apply throws IOException before writing |
+| Writing source or saving the inverse fails | Apply restores the bytes and throws AggregateException; restore errors include the path |
+| The inverse has the wrong rename pairs, or a script changed | Revert refuses before writing; the inverse file stays for your tool to handle |
 
-The maintainer uses a compiler runner at `CodeRename~/Rename.cs` for every pack. The Runner only builds semantic compilation if the metadata indicates that the input contains or references the correct target assembly (not guessing by the DLL file name). Files with the same define set share the same compilation; metadata and source content are read together in one Preview. These optimizations keep the symbol/alias/generic/cref check and the conditional branch union; they do not replace semantics with string substitution.
-
-
-Dev refactor key with the same overload group name in `nameof` receive analysis of all candidates: fix only when all candidates are target members, keep unchanged when all candidates are unrelated, and refuse mixed groups or different bindings between conditional branches. Unresolved or ambiguous bindings still block Preview.
+All packs share one compiler runner, `CodeRename~/Rename.cs`. It builds a semantic compilation only when the metadata shows that the input contains or references the target assembly (it does not guess from the DLL file name). Files with the same set of defines share a compilation, and each Preview reads metadata and source once. These optimizations keep the symbol, alias, generic and cref checks and the union of conditional branches. They do not replace semantic analysis with text substitution.
 
 
-Scanner maintainer uses `AssemblyMetadata.CreateFromFile(...).GetReference(...)` to share metadata by file during each run. Roslyn keeps file-based metadata instead of copying the entire PE (IL/resources) of each DLL; The process finishes first when Preview returns, the file lock is released before the dev applies the refactor. See [source code Roslyn](https://github.com/dotnet/roslyn/blob/main/src/Compilers/Core/Portable/MetadataReference/MetadataReference.cs).
+When `nameof` names an overload group that contains the renamed member, all candidates are analyzed: the name changes only if every candidate is a renamed member, stays unchanged if no candidate is related, and the refactor is refused for a mixed group or for bindings that differ between conditional branches. Unresolved or ambiguous bindings also block Preview.
 
-Maintainers run tests on new projects in two batchmode steps with separate timeouts: import/compile with `-batchmode -nographics -quit`, save log and exit code; after Successful preparation steps to run EditMode or PlayMode suite for full duration of the suite. The test needs graphics to run through HiddenDesk with `-force-d3d11`. Every hold separate receipt; A broken turn or no completed XML should be investigated first accepted.
+
+The scanner loads metadata with `AssemblyMetadata.CreateFromFile(...).GetReference(...)`, sharing it per file within a run. Roslyn then keeps file-backed metadata instead of copying each DLL's whole PE image (IL and resources). The process ends before Preview returns, so file locks are released before you apply the refactor. See the [Roslyn source](https://github.com/dotnet/roslyn/blob/main/src/Compilers/Core/Portable/MetadataReference/MetadataReference.cs).
+
+Maintainers run the tests on a new project in two batchmode steps with separate timeouts. First import and compile with `-batchmode -nographics -quit`, and save the log and exit code. Only after that step succeeds, run the EditMode or PlayMode suite with the suite's full time limit. Tests that need graphics run through HiddenDesk with `-force-d3d11`. Keep a separate receipt for each run. Investigate an interrupted run, or one without a completed XML file, before you accept the result.
