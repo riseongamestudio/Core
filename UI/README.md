@@ -31,6 +31,7 @@ For an animated or pooled surface, author a dedicated CanvasGroup on a distinct 
 | [Odin Inspector](https://odininspector.com) 4.1 | By hand from the Asset Store, before this package | Component Inspectors |
 | `com.riseon.core` | Automatic, RiseOn registry | Undo, extensions and Inspector tools |
 | `com.cysharp.unitask` | Automatic, OpenUPM registry | Frame waits in `AspectRatioFitterElement` |
+| `com.unity.ugui` | Automatic, built into Unity | The components this package extends |
 
 ## Installation
 
@@ -44,7 +45,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "OpenUPM", "url": "https://package.openupm.com", "scopes": ["com.cysharp"] }
   ],
   "dependencies": {
-    "com.riseon.core.ui": "3.0.5"
+    "com.riseon.core.ui": "3.0.6"
   }
 }
 ```

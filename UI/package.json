@@ -1,17 +1,18 @@
 {
   "name": "com.riseon.core.ui",
-  "version": "3.0.5",
+  "version": "3.0.6",
   "displayName": "RiseOn Core UI",
   "description": "UGUI utilities: safe-area content containers, layout helpers, raycast blockers and Image color utilities.",
   "unity": "6000.7",
   "unityRelease": "0f1",
-  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.ui/3.0.5/UI/README.md",
+  "documentationUrl": "https://github.com/riseongamestudio/Core/blob/com.riseon.core.ui/3.0.6/UI/README.md",
   "author": {
     "name": "RiseOn"
   },
   "dependencies": {
     "com.riseon.core": "8.0.19",
-    "com.cysharp.unitask": "2.5.11"
+    "com.cysharp.unitask": "2.5.11",
+    "com.unity.ugui": "2.7.0"
   },
   "repository": {
     "type": "git",

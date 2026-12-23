@@ -4,6 +4,10 @@ Any significant changes to `com.riseon.core.ui` are noted here. Format according
 
 ## [Unreleased]
 
+## [3.0.6] - 2026-12-23
+
+- Fixed: the package compiles in a project that does not have uGUI; it is now a declared dependency.
+
 ## [3.0.5] - 2026-12-19
 
 - Fix the invalid JSON trailing comma in the Core UI package metadata.
