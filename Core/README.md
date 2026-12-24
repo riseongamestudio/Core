@@ -44,7 +44,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
   "dependencies": {
-    "com.riseon.core": "9.0.0"
+    "com.riseon.core": "9.1.0"
   }
 }
 ```
@@ -176,6 +176,10 @@ The maintainer runs `RiseOn.Core.Tests` in EditMode and `RiseOn.Core.PlayMode.Te
 | *Replace Type* (right-click field `[SerializeReference]`) | Change value to another type, including generic class, keep common data |
 
 How to use each tool: [Tool in Editor](Editor/Tools/README.md).
+
+### iOS build with CocoaPods
+
+Xcode 27 refuses to build a pod that names an iOS version below 15, as many SDKs still do ("The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 12.0…"). An iOS build with a Podfile therefore raises every pod to the *Target minimum iOS Version* of the Player Settings. The lines go into the `post_install` hook of the Podfile, also when another package already wrote one, as CocoaPods allows only one. There is nothing to set up.
 
 ## Components
 

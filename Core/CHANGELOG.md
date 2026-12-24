@@ -1,5 +1,9 @@
 # Change log
 
+## [9.1.0] - 2026-12-25
+
+- An iOS build raises every pod to the game's minimum iOS version, as Xcode 27 refuses pods that name one below iOS 15.
+
 ## [9.0.0] - 2026-12-24
 
 - **Breaking:** `com.riseon.core.platformkit` is gone. Its dialogs are `PlatformSdk.ShowAlertAsync` in the new package `com.riseon.platform`.
