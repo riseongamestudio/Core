@@ -1,5 +1,10 @@
 # Change log
 
+## [9.0.0] - 2026-12-24
+
+- **Breaking:** `com.riseon.core.platformkit` is gone. Its dialogs are `PlatformSdk.ShowAlertAsync` in the new package `com.riseon.platform`.
+- **Breaking:** `PlannedLeave` only holds the mark: `Begin` and `IsActive`. `During` and `Next` are gone, as they guessed when the player came back. Open a web page, the store page or any other outside screen with `PlatformSdk`, which marks it and knows when the player is back.
+
 ## [8.1.0] - 2026-12-23
 
 - Add `Result<TCode>`, `Result<T, TCode>` and `ResultError`, which the async calls of every RiseOn pack return.

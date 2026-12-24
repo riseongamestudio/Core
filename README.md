@@ -9,7 +9,6 @@ This repository contains seven independent Unity Package Manager packages. Each 
 | [Renderer](Renderer/README.md) | `com.riseon.core.renderer` | SpriteRenderer, SpriteMask and 2D sorting utilities |
 | [Network](Network/README.md) | `com.riseon.core.network` | Network time and internet reachability checks |
 | [Pause](Pause/README.md) | `com.riseon.core.pause` | Independent gameplay and audio pause handles |
-| [PlatformKit](PlatformKit/README.md) | `com.riseon.core.platformkit` | Platform-faithful UI stand-ins and system feedback |
 | [LitMotion](LitMotion/README.md) | `com.riseon.core.litmotion` | LitMotion helpers, including `EaseExt` |
 
 ## Dependencies

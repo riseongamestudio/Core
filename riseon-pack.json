@@ -24,11 +24,6 @@
       "namespace": "RiseOn.Core.Pause"
     },
     {
-      "name": "com.riseon.core.platformkit",
-      "path": "PlatformKit",
-      "namespace": "RiseOn.Core.PlatformKit"
-    },
-    {
       "name": "com.riseon.core.renderer",
       "path": "Renderer",
       "namespace": "RiseOn.Core.Renderer"

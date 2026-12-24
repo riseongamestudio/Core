@@ -44,7 +44,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
   "dependencies": {
-    "com.riseon.core": "8.1.0"
+    "com.riseon.core": "9.0.0"
   }
 }
 ```
@@ -213,6 +213,3 @@ MIT; see [LICENSE.md](LICENSE.md).
 ### Naming shared helpers
 
 Use the singular suffix `Utility` for a static group of related operations, including extension methods. Keep overloads and paired conversions together regardless of whether their first parameter uses `this`. For example, `UndoUtility` owns both the single-object extension and the multi-object overload. The package and namespace are `Core`.
-
-
-
