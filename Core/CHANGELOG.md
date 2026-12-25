@@ -1,5 +1,9 @@
 # Change log
 
+## [9.2.0] - 2026-12-25
+
+- `GeneratedText` compares a generated file with what a pack would write now, and counts CRLF and LF as the same.
+
 ## [9.1.0] - 2026-12-25
 
 - An iOS build raises every pod to the game's minimum iOS version, as Xcode 27 refuses pods that name one below iOS 15.

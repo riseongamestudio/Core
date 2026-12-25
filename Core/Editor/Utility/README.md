@@ -219,6 +219,8 @@ Keep one `SettingsTree` per page and hook its `Dispose` to `deactivateHandler`, 
 
 When you edit an asset outside the tree, call `DeferredSave.Request(asset)`. The disk write then waits until the user stops typing and closes the drop-down. A page that looks up assets often should use `AssetFindUtility.Paths(filter)`, which avoids scanning the AssetDatabase on every draw.
 
+To check whether a generated file is still current, call `GeneratedText.Matches(path, expected)`. Git may change its line endings on any checkout, so a byte comparison reports edits nobody made.
+
 When the label column cuts a field name, give the field a short `[LabelText]` and keep the explanation in `[Tooltip]`. For number limits, use Odin's `[MinValue]`. With Unity's `[Min]`, Odin hands the field to Unity's drawer, so the field loses its short label and falls out of line.
 
 ### Attributes on data fields
