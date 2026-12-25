@@ -15,6 +15,7 @@ Package `com.riseon.core`, namespace `RiseOn.Core`.
   - [Utility](#utility)
   - [Edit data in Editor](#edit-data-in-editor)
   - [Tool Editor](#tool-editor)
+- [Package updates](#package-updates)
 - [Components](#components)
 - [UI Toolkit control themes](#ui-toolkit-control-themes)
 - [Change log](#change-log)
@@ -44,7 +45,7 @@ Install Odin Inspector first. Then add this to `Packages/manifest.json`. Keep th
     { "name": "RiseOn", "url": "https://upm.riseongamestudio.com", "scopes": ["com.riseon"] }
   ],
   "dependencies": {
-    "com.riseon.core": "9.2.0"
+    "com.riseon.core": "9.3.0"
   }
 }
 ```
@@ -180,6 +181,20 @@ How to use each tool: [Tool in Editor](Editor/Tools/README.md).
 ### iOS build with CocoaPods
 
 Xcode 27 refuses to build a pod that names an iOS version below 15, as many SDKs still do ("The iOS deployment target 'IPHONEOS_DEPLOYMENT_TARGET' is set to 12.0…"). An iOS build with a Podfile therefore raises every pod to the *Target minimum iOS Version* of the Player Settings. The lines go into the `post_install` hook of the Podfile, also when another package already wrote one, as CocoaPods allows only one. There is nothing to set up.
+
+## Package updates
+
+When RiseOn packages in the project have newer versions in the registry, the Editor lists them once each time it opens. The window does not block your work:
+
+| Button | What it does |
+|---|---|
+| **Update** | Opens **Project Settings > RiseOn**, which updates one package or all of them |
+| **Later** | Asks again the next time the Editor opens. Closing the window does the same |
+| **Skip these versions** | Asks again once a package has a version newer than these |
+
+Every build also logs one warning with the same list. Only packages installed from a registry count, and nothing is shown while the registry cannot be reached.
+
+To turn both off, clear **Warn about old packages** in **Project Settings > RiseOn**. The choice and the skipped versions are in `ProjectSettings/RiseOnPackageUpdates.asset`; commit it to share them with the team. From the CLI, use the action `core.updates.set`, for example `{"warn":true,"skip":["<package>@<version>"]}`. It replaces both values.
 
 ## Components
 

@@ -65,7 +65,7 @@ namespace RiseOn.Core.Editor {
         public async Task<ActionPlan> PreviewAsync(string json) {
             if (!prepareDependencies) return Preview(json);
             var input = Parse(json);
-            return Plan(await PackageInstallPreparation.Prepare(json ?? "{}", input, true));
+            using (PackageJobs.Reading()) return Plan(await PackageInstallPreparation.Prepare(json ?? "{}", input, true));
         }
 
         ActionPlan Plan(PreparedPackageChange prepared) => new() {

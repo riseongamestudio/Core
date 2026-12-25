@@ -15,7 +15,9 @@ namespace RiseOn.Core.Editor {
         RootOverviewSession session;
         RootCatalogSession catalog;
         RootDeferredCommands commands;
-        readonly SectionRows owners = new SectionRows(), issues = new SectionRows(), actions = new SectionRows(), sorting = new SectionRows();
+        readonly SectionRows owners = new SectionRows(), issues = new SectionRows(), actions = new SectionRows(), sorting = new SectionRows(), updateRows = new SectionRows();
+        RootCatalogSnapshot updatesOf;
+        List<PackageUpdate> updates = new List<PackageUpdate>();
         readonly Dictionary<string, bool> sortingFolds = new Dictionary<string, bool>(StringComparer.Ordinal);
         readonly SectionRows catalogRows = new SectionRows();
         readonly Dictionary<string, SectionRows> catalogVersionRows = new Dictionary<string, SectionRows>(StringComparer.Ordinal);
@@ -28,7 +30,7 @@ namespace RiseOn.Core.Editor {
             activateHandler = (_, root) => Activate();
             deactivateHandler = Deactivate;
             guiHandler = _ => Draw();
-            keywords = new[] { "RiseOn", "packages", "dependencies", "issues", "sorting", "overview" };
+            keywords = new[] { "RiseOn", "packages", "dependencies", "issues", "sorting", "overview", "updates", "outdated" };
         }
         [SettingsProvider] static SettingsProvider Create() => new RootSettingsOverviewProvider();
         [MenuItem("RiseOn/Settings overview", false, 0)] static void Open() => SettingsService.OpenProjectSettings(Page);
@@ -44,14 +46,14 @@ namespace RiseOn.Core.Editor {
             session.Changed += Changed;
             catalog.Changed += CatalogChanged;
             EditorApplication.projectChanged += ProjectChanged;
-            Undo.undoRedoPerformed += ProjectChanged;
+            Undo.undoRedoPerformed += UndoRedone;
             PackageEvents.registeredPackages += PackagesChanged;
             AssemblyReloadEvents.beforeAssemblyReload += Deactivate;
             session.Activate();
             catalog.Activate();
         }
         void Deactivate() {
-            EditorApplication.projectChanged -= ProjectChanged; Undo.undoRedoPerformed -= ProjectChanged;
+            EditorApplication.projectChanged -= ProjectChanged; Undo.undoRedoPerformed -= UndoRedone;
             PackageEvents.registeredPackages -= PackagesChanged; AssemblyReloadEvents.beforeAssemblyReload -= Deactivate;
             commands?.Dispose(); commands = null;
             session?.Dispose(); session = null;
@@ -59,6 +61,7 @@ namespace RiseOn.Core.Editor {
             catalogVersionRows.Clear(); catalogDependencyRows.Clear();
         }
         void ProjectChanged() => session?.Invalidate();
+        void UndoRedone() { PackageUpdateSettings.instance.SaveChanges(); session?.Invalidate(); }
         void PackagesChanged(PackageRegistrationEventArgs _) { session?.InvalidatePackages(); RootOverviewRegistry.Invalidate(); catalog?.InvalidateInstalled(); }
         void Changed() => UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
         void CatalogChanged() => UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
@@ -74,7 +77,7 @@ namespace RiseOn.Core.Editor {
             if (session.Pending) HelpBoxUtility.Draw("Refreshing overview...", MessageType.Info);
             if (!string.IsNullOrWhiteSpace(session.Error)) HelpBoxUtility.Draw(session.Error, MessageType.Error);
             if (!string.IsNullOrWhiteSpace(commands.Error)) HelpBoxUtility.Draw(commands.Error, MessageType.Error);
-            DrawIssues(); DrawActions(); DrawOwners(); DrawSorting();
+            DrawUpdates(); DrawIssues(); DrawActions(); DrawOwners(); DrawSorting();
             DrawCatalog();
         }
 
@@ -91,6 +94,29 @@ namespace RiseOn.Core.Editor {
         static void Navigate(RootOverviewContribution owner, Object fieldAsset = null, string fieldPath = null) {
             SettingsService.OpenProjectSettings(owner.SettingsPath);
             if (fieldAsset && !string.IsNullOrWhiteSpace(fieldPath)) SettingsFocus.Request(fieldAsset, fieldPath);
+        }
+        void DrawUpdates() {
+            if (!ReferenceEquals(updatesOf, catalog.Snapshot)) { updatesOf = catalog.Snapshot; updates = PackageUpdates.Find(updatesOf.Packages); }
+            using var section = Section.Foldout("RiseOn.Root.Updates", "Updates (" + updates.Count + ")", "Installed RiseOn packages with a newer version in the registry.", open: true, padded: false, barValue: true);
+            var all = new GUIContent("Update All", updates.Count == 0 ? "Every RiseOn package is on its newest version" : "Update " + string.Join(", ", updates.Select(update => update.Title)));
+            var width = EditorStyles.miniButton.CalcSize(all).x; var bar = section.BarValue;
+            if (PackageJobs.Button(new Rect(Mathf.Max(bar.x, bar.xMax - width), bar.y, Mathf.Min(width, Mathf.Max(0, bar.width)), bar.height), all, "RiseOn.Root/Update All", updates.Count > 0)) {
+                PackageUpdates.Install(updates); GUIUtility.ExitGUI();
+            }
+            if (section.Open) updateRows.Draw(updates.Count + 1, i => {
+                var settings = PackageUpdateSettings.instance; var row = Line();
+                if (i == 0) {
+                    var warn = EditorGUI.ToggleLeft(row, SettingsLabels.Fit(new GUIContent("Warn about old packages", "Lists them once each time the Editor opens, and logs a warning in every build. Saved in ProjectSettings for the whole team."), Mathf.Max(0, row.width - 18), EditorStyles.label), settings.Warn);
+                    if (warn != settings.Warn) settings.SetWarn(warn);
+                    return;
+                }
+                var update = updates[i - 1]; var skipped = settings.IsSkipped(update.Package, update.Latest);
+                var skip = Tail(ref row, 62); var value = Tail(ref row, row.width * .55f);
+                Label(row, new GUIContent(update.Title + (skipped ? " (skipped)" : ""), update.Package), Section.CutLabel);
+                PackageRow.Draw(value, new PackageRow(update.Title, update.Installed, update.Latest, () => PackageUpdates.Install(new[] { update }), null, outdated: true));
+                if (!GUI.Button(skip, skipped ? new GUIContent("Unskip", "Warn about this version again") : new GUIContent("Skip", "Do not warn until a version newer than " + update.Latest))) return;
+                if (skipped) settings.Unskip(update.Package); else settings.Skip(new[] { (update.Package, update.Latest) });
+            });
         }
         void DrawOwners() {
             var data = session.Snapshot.Owners;

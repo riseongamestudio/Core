@@ -114,6 +114,30 @@ namespace RiseOn.Core.Editor {
             return currentJob;
         }
 
+        /// <summary>Marks the button pressed as busy while a change's versions are read, which takes seconds; the change itself then takes over.</summary>
+        internal static IDisposable Reading() {
+            var button = pressed;
+            return new ReadingLease(Begin("Reading package versions"), button);
+        }
+
+        private sealed class ReadingLease : IDisposable {
+            private readonly object job;
+            private readonly string button;
+
+            internal ReadingLease(object job, string button) {
+                this.job    = job;
+                this.button = button;
+            }
+
+            public void Dispose() {
+                // Another change was running already.
+                if (job == null || job != currentJob) return;
+
+                End();
+                pressed = button;
+            }
+        }
+
         public static void End() {
             // Only an external SDK lease can be released by its caller. A UPM request owns
             // its journal until terminal persistence, including across a domain reload.

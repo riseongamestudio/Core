@@ -20,7 +20,7 @@ namespace RiseOn.Core.Editor {
     internal static class PackageInstallPreparation {
         internal static async Task<PreparedPackageChange> Prepare(string requestedJson, PackageChangeInput input, bool allowCatalog) {
             var graph = new SortedDictionary<string, string>(StringComparer.Ordinal);
-            var visited = new Dictionary<string, string>(StringComparer.Ordinal);
+            var visited = new Dictionary<string, List<string>>(StringComparer.Ordinal);
             var packages = new Dictionary<string, RootCatalogPackage>(StringComparer.Ordinal);
             var registryNames = new HashSet<string>(StringComparer.Ordinal);
             Task<RootCatalogSourceResult> catalog = null;
@@ -32,9 +32,9 @@ namespace RiseOn.Core.Editor {
             // Resolve local file edges by their validated identity/version before reusing catalog routing.
             var snapshot = new RootCatalogSnapshot(packages.Values.Select(p => new RootCatalogPackage(p.Name, p.Name, p.RegistryUrl, null, null,
                 p.Versions.Select(v => new RootCatalogVersion(v.Version, v.Dependencies.Select(d =>
-                    packages.TryGetValue(d.Name, out var child) ? new RootCatalogDependency(d.Name, child.Versions[0].Version) : d))), null)), "");
-            var required = packages.Values.SelectMany(p => RootRegistryScopes.Required(
-                new RootCatalogOperationRequest(RootCatalogOperationKind.Install, p.Name, p.Versions[0].Version, null, null), snapshot))
+                    d.RequestedVersion.StartsWith("file:", StringComparison.Ordinal) && packages.TryGetValue(d.Name, out var child) ? new RootCatalogDependency(d.Name, child.Versions[0].Version) : d))), null)), "");
+            var required = packages.Values.SelectMany(p => p.Versions.SelectMany(v => RootRegistryScopes.Required(
+                new RootCatalogOperationRequest(RootCatalogOperationKind.Install, p.Name, v.Version, null, null), snapshot)))
                 .Where(name => !packages.ContainsKey(name) || registryNames.Contains(name)).Distinct(StringComparer.Ordinal).OrderBy(name => name, StringComparer.Ordinal).ToArray();
             return new PreparedPackageChange { requestedJson = requestedJson, unityVersion = Application.unityVersion,
                 add = add.ToArray(), remove = input.remove, registryPackages = required,
@@ -84,14 +84,16 @@ namespace RiseOn.Core.Editor {
                 if (!name.StartsWith("com.riseon.", StringComparison.Ordinal)) return request;
                 if (input.remove.Contains(name, StringComparer.Ordinal))
                     throw new ArgumentException("Cannot remove a package required by the install graph: " + name);
-                if (visited.TryGetValue(name, out var previous)) {
-                    if (previous != resolved) throw new ArgumentException("Conflicting package graph identities: " + name);
-                    return resolved;
-                }
-                visited.Add(name, resolved);
+                if (!visited.TryGetValue(name, out var found)) visited.Add(name, found = new List<string>());
+                if (found.Contains(resolved)) return resolved;
+                // Packs ask for the lowest version each works with, so one package may come up at several; the Package Manager takes the highest. A folder is one exact source.
+                if (found.Count > 0 && found.Append(resolved).Any(value => value.StartsWith("file:", StringComparison.Ordinal)))
+                    throw new ArgumentException("Conflicting package graph identities: " + name);
+                found.Add(resolved);
                 graph.Add(resolved, metadata);
-                packages.Add(name, new RootCatalogPackage(name, name, null, null, null,
-                    new[] { new RootCatalogVersion(version, dependencies.Select(d => new RootCatalogDependency(d.Key, d.Value))) }, null));
+                var known = packages.TryGetValue(name, out var package) ? package.Versions : Array.Empty<RootCatalogVersion>();
+                packages[name] = new RootCatalogPackage(name, name, null, null, null,
+                    known.Append(new RootCatalogVersion(version, dependencies.Select(d => new RootCatalogDependency(d.Key, d.Value)))), null);
                 foreach (var dependency in dependencies.OrderBy(d => d.Key, StringComparer.Ordinal)) {
                     if (!dependency.Key.StartsWith("com.riseon.", StringComparison.Ordinal)) continue;
                     if (string.IsNullOrEmpty(dependency.Value)) throw new ArgumentException("Missing dependency version: " + dependency.Key);

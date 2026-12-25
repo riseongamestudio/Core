@@ -1,5 +1,12 @@
 # Change log
 
+## [9.3.0] - 2026-12-25
+
+- The Editor tells you when RiseOn packages in the project have newer versions: a window once each time it opens, and a log warning in every build. Skip a version, or turn the warning off, in Project Settings > RiseOn or with the action `core.updates.set`.
+- Project Settings > RiseOn lists the packages to update first, with **Update All**.
+- Fix a change of several packages, or of one whose dependencies ask for different versions of the same RiseOn package, that stopped with "Conflicting package graph identities". The Package Manager takes the highest version.
+- The button of a package change is busy from the click, not only once the versions are read.
+
 ## [9.2.0] - 2026-12-25
 
 - `GeneratedText` compares a generated file with what a pack would write now, and counts CRLF and LF as the same.
