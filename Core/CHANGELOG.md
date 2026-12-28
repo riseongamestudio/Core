@@ -1,5 +1,9 @@
 # Change log
 
+## [9.4.0] - 2026-12-28
+
+- Add `EditorDevice`, for the Editor only: what the phone and the store that the Editor stands in for remember about the game, such as a permission or a purchase. Each developer has their own for each project, in `UserSettings/RiseOn/Device.json`, outside the game's data and Git.
+
 ## [9.3.0] - 2026-12-25
 
 - The Editor tells you when RiseOn packages in the project have newer versions: a window once each time it opens, and a log warning in every build. Skip a version, or turn the warning off, in Project Settings > RiseOn or with the action `core.updates.set`.
