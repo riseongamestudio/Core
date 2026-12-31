@@ -1,5 +1,9 @@
 # Change log
 
+## [9.4.1] - 2026-12-31
+
+- Installing a package that needs the Adjust SDK adds its registry scope on OpenUPM.
+
 ## [9.4.0] - 2026-12-28
 
 - Add `EditorDevice`, for the Editor only: what the phone and the store that the Editor stands in for remember about the game, such as a permission or a purchase. Each developer has their own for each project, in `UserSettings/RiseOn/Device.json`, outside the game's data and Git.

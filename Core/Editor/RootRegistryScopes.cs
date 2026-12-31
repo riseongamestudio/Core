@@ -18,6 +18,7 @@ namespace RiseOn.Core.Editor {
             ("com.google.firebase", RiseOn, "RiseOn"),
             ("com.apple.unityplugin", RiseOn, "RiseOn"),
             ("appsflyer-unity-plugin", RiseOn, "RiseOn"),
+            ("com.adjust", OpenUpm, "OpenUPM"),
             ("com.google", OpenUpm, "OpenUPM"),
             ("com.cysharp", OpenUpm, "OpenUPM"),
             ("com.annulusgames", OpenUpm, "OpenUPM"),

@@ -17,14 +17,14 @@ namespace RiseOn.Core.Tests {
         [Test] public void MissingScopesAreResolvedAcrossNestedPackagesAndCycles() {
             var graph = new RootCatalogSnapshot(new[] {
                 Package(A, B, "com.unity.ugui"), Package(B, A, "com.google.firebase.app", "com.applovin.mediation.ads",
-                    "com.apple.unityplugin.gamekit", "appsflyer-unity-plugin", "com.cysharp.unitask", "com.annulusgames.lit-motion")
+                    "com.apple.unityplugin.gamekit", "appsflyer-unity-plugin", "com.adjust.sdk", "com.cysharp.unitask", "com.annulusgames.lit-motion")
             }, "");
             var names = RootRegistryScopes.Required(Install(), graph).ToArray();
             Assert.That(names, Does.Contain("com.google.external-dependency-manager"));
             Assert.That(names.Count(x => x == A), Is.EqualTo(1));
             var after = RootRegistryScopes.Prepare("{}", names);
             foreach (var scope in new[] { "com.riseon", "com.google", "com.google.firebase", "com.applovin", "com.apple.unityplugin",
-                "appsflyer-unity-plugin", "com.annulusgames", "com.cysharp" })
+                "appsflyer-unity-plugin", "com.adjust", "com.annulusgames", "com.cysharp" })
                 Assert.That(after, Does.Contain("\"" + scope + "\""));
             Assert.That(after, Does.Not.Contain("com.unity"));
             Assert.That(RootRegistryScopes.Prepare(after, names), Is.EqualTo(after));
